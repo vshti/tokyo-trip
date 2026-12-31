@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#111317);--ink:light-dark(#14161a,#f3f3f1);--soft:light-dark(#50555e,#b4b9c2);--line:light-dark(#d5d8dd,#343942);--know:light-dark(#f1f2f4,#1f232a);--k:#14161a;
---A:#ff93b4;--B:#6cc4f7;--C:#bda9f3;--D:#ffd51f;--E:#ff9f43;--N:#6fca86;--F:#dfae7c;--G:#f49be6;--FU:#93a9ff;--IZ:#8fe3ef;--NA:#b9e25c;--NB:#b9e25c;--anime:#ff8172;--quiet:#66d4b6;--places:#66d4b6;--food:#d3d6db;--home:#fff}
+--A:#ff93b4;--B:#6cc4f7;--C:#bda9f3;--D:#ffd51f;--E:#ff9f43;--N:#6fca86;--F:#dfae7c;--G:#f49be6;--H:#f5786b;--FU:#93a9ff;--IZ:#8fe3ef;--NA:#b9e25c;--NB:#b9e25c;--anime:#ff8172;--quiet:#66d4b6;--places:#66d4b6;--food:#d3d6db;--home:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
@@ -133,13 +133,13 @@ a.tag{min-height:44px;border-radius:22px;padding-inline:16px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:18px 0 40px;margin-top:20px}
 @media(min-width:700px){h1{font-size:52px}.head h1{font-size:40px}}
 </style>
-<link rel="stylesheet" href="map.css?v=876135c3">
+<link rel="stylesheet" href="map.css?v=d8430442">
 </head>
 <body>
 <nav class="top" aria-label="Days and areas"><ul id="tabs"></ul><div class="ar"><b id="arl">Areas</b><ul id="atabs" aria-labelledby="arl"></ul></div></nav>
 <main id="main">
 <section data-v="home" id="home">
-  <div class="rail" aria-hidden="true"><i style="background:var(--A)"></i><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--D)"></i><i style="background:var(--E)"></i><i style="background:var(--F)"></i><i style="background:var(--G)"></i><i style="background:var(--N)"></i><i style="background:var(--FU)"></i><i style="background:var(--IZ)"></i><i style="background:var(--NA)"></i></div>
+  <div class="rail" aria-hidden="true"><i style="background:var(--A)"></i><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--D)"></i><i style="background:var(--E)"></i><i style="background:var(--F)"></i><i style="background:var(--G)"></i><i style="background:var(--H)"></i><i style="background:var(--N)"></i><i style="background:var(--FU)"></i><i style="background:var(--IZ)"></i><i style="background:var(--NA)"></i></div>
   <div class="sign"><div class="w"><h1>Tokyo trip</h1><p>Tap a day to see its places, or open the map to see where everything is and how far it is from you. Where a place has no photo here, tap its Photos button. Food places with a YouTube video show it, and a tap opens it.</p></div></div>
   <div id="bands"></div>
   <div class="w sec" style="padding-bottom:0">
@@ -149,7 +149,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
   </div>
   <div class="w sec">
     <h2>Which day when</h2>
-    <p><b>Days A to G, Nikko, Mount Fuji and Izu can go in any order.</b> Each one shows which weekdays work. The two Narita days go last.</p>
+    <p><b>Days A to H, Nikko, Mount Fuji and Izu can go in any order.</b> Each one shows which weekdays work. The two Narita days go last.</p>
   </div>
   <div class="w sec" style="padding-top:0">
     <h2>Where the days start</h2>
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <div id="views"></div>
 </main>
 <nav class="bar" aria-label="Main"><ul id="bar"></ul></nav>
-<footer><div class="w">Places and hours checked December 26, 2026, and Days F and G, the Sumida River stops, Nikko, Mount Fuji, Izu and Narita on December 27, Zoff and Tamahide on December 28, and Kameido Tenjin, the Tokyo Station snack shops, Mister Donut and the Takeshiba deck on December 29. Look again the day before you go. Train times are from Google Maps, and walking times between stops are estimates. All times are Tokyo time. Photos are from Wikimedia Commons, made smaller, with each photographer and license named below the photo or under Photo credits. Video pictures and titles are from YouTube, and each one opens its video. Pin positions are from Overture Maps and © OpenStreetMap contributors. Your location is used only on your phone. This page never saves it or sends it anywhere.</div></footer>
+<footer><div class="w">Places and hours checked December 26, 2026, and the Sumida River stops, Nikko, Mount Fuji, Izu and Narita on December 27, Zoff and Tamahide on December 28, and Kameido Tenjin, the Tokyo Station snack shops, Mister Donut and the Takeshiba deck on December 29, and Days F, G and H on December 31. Look again the day before you go. Train times are from Google Maps, and walking times between stops are estimates. All times are Tokyo time. Photos are from Wikimedia Commons, made smaller, with each photographer and license named below the photo or under Photo credits. Video pictures and titles are from YouTube, and each one opens its video. Pin positions are from Overture Maps and © OpenStreetMap contributors. Your location is used only on your phone. This page never saves it or sends it anywhere. The street map and the places in Nearby load from OpenFreeMap for the part of the map you look at.</div></footer>
 <script src="added.js"></script>
 <script>
 {
@@ -374,7 +374,7 @@ const days=[
  {h:'9:00 AM',p:['Tsukiji Outer Market','ChIJW2cLzSGLGGARXAKXv6EkbqI'],n:'Tsukiji Outer Market',r:'gin',c:'fs',w:'Seafood stalls and small bites to share',k:'Busiest from 9 AM to 1 PM.',d:'Leave room for lunch.',o:'Closed Wednesday and Sunday.',l:['About 25 minutes on foot, or look up a train.','transit']},
  {h:'11:15 AM',p:['Bento Kawano','ChIJDT0iUsGLGGARcX-NV-uhp5g'],n:'Bento Kawano',r:'gin',c:'f',w:'Lunch boxes to take away. Fried chicken is the favourite.',k:'Cash only and takeaway only. Weekdays 10:30 AM to 2:30 PM, so go before the noon rush.',l:['About 10 minutes on foot.','walking']},
  {h:'12:00 PM',p:['Hama-rikyu Gardens','ChIJwfegutyLGGARGjiY-L2eSps'],n:'Hama-rikyu Gardens',r:'gin',c:'s',w:'Eat your lunch on a bench, then have tea on the pond',k:'300 yen. Open 9 AM to 5 PM, last entry 4:30 PM.',l:['About 20 minutes on foot into Ginza.','walking']},
- {h:'2:30 PM',p:['GINZA SIX','ChIJAQAsR--LGGAR_AmB8WMDy88'],n:'Ginza shops',r:'gin',c:'s',w:'A slow walk through the shops. The map button goes to Ginza Six.',k:'Ginza Six opens 10:30 AM to 8:30 PM and has a bookshop and a free roof garden. Tokyo Tower is on Day F.',l:['About 10 minutes on foot.','walking']},
+ {h:'2:30 PM',p:['GINZA SIX','ChIJAQAsR--LGGAR_AmB8WMDy88'],n:'Ginza shops',r:'gin',c:'s',w:'A slow walk through the shops. The map button goes to Ginza Six.',k:'Ginza Six opens 10:30 AM to 8:30 PM and has a bookshop and a free roof garden. Tokyo Tower is on Day H.',l:['About 10 minutes on foot.','walking']},
  {h:'5:30 PM',p:['Ginza Nitto Corner 1948','ChIJP4PzMueLGGARahB8bMfAsfc'],n:'Ginza Nitto Corner 1948',r:'gin',c:'f',w:'Old-style cabbage rolls and hamburger steak',k:'Dinner from 5:30 PM, Monday to Saturday.'}],
  back:'Toei Asakusa line from Takaracho, direct. About 17 minutes.',
  ch:'Kamekou, the oden place in the first plan, is listed as permanently closed. Nitto Corner was the other choice there. The stops are also further apart than first planned, about an hour of walking in all.'},
@@ -417,29 +417,33 @@ const days=[
  {h:'5:00 PM',p:['Toriyoshi Nakameguro','ChIJIet-TkiLGGARXCtjpLWwA8M'],n:'Toriyoshi',r:'nak',c:'f',w:'Grilled chicken skewers from a master in their 70s',k:'No bookings, and bring cash. The full set was about 12,000 yen each.',x:{t:'Or, for a cheaper dinner',p:['Taruya Shibuya','ChIJUzYoiqmMGGARQkAcUH4NpTk'],n:'Taruya, Shibuya',r:'nak',c:'f',w:'Savoury pancakes from about 750 yen. Closed Sunday, book ahead, and people may smoke inside.'}}],
  back:'Hibiya line to Higashi-Ginza, then the Toei Asakusa line. About 40 minutes.',
  ch:'Zoff is new, so lunch and the afternoon stops are about an hour later than before. Skip it and the day still works.'},
-{k:'F',t:'Nezu, Yanaka and Tokyo Tower',names:'Nezu Shrine, Kayaba Coffee, Yanaka Ginza, TAYORI, Hie Shrine, Tokyo Tower, Sarashina Horii, Takeshiba deck',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'Kayaba is closed on Mondays and TAYORI on Mondays and Tuesdays. Weekends work too, but Yanaka Ginza is busier.',
+{k:'F',t:'A slow morning in Nezu and Yanaka',names:'Nezu Shrine, Kayaba Coffee, Yanaka Ginza, TAYORI',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'Kayaba is closed on Mondays and TAYORI on Mondays and Tuesdays. Weekends work too, but Yanaka Ginza is busier.',
  out:['Leave about 8:25 AM. JR Sobu line two stops to Ochanomizu, a short walk to Shin-Ochanomizu, then the Chiyoda line to Nezu. About 30 to 35 minutes.'],
  s:[
  {h:'9:00 AM',p:['Nezu Shrine','ChIJ-X4hzjKMGGARDSsGeHOACgw'],n:'Nezu Shrine',r:'yan',c:'s',w:'A leafy old shrine with a tunnel of small red gates',k:'Free. Open 6 AM to 5 PM.',d:'Early on a weekday the gate path is calmest.',l:['About 17 minutes on foot.','walking']},
  {h:'10:00 AM',p:['Kayaba Coffee','ChIJrdgn_9KNGGAR51pQCSVxBbI'],n:'Kayaba Coffee',r:'yan',c:'f',w:'Egg sandwiches and coffee in an old wooden corner house',k:'Open 8 AM to 6 PM. Closed Monday.',d:'Upstairs has tatami seats. Share a sandwich, because lunch is two hours away.',l:['About 14 minutes on foot.','walking']},
  {h:'11:15 AM',p:['Yanaka Ginza','ChIJPYwFnNGNGGARYEeXwiYQPe8'],n:'Yanaka Ginza',r:'yan',c:'s',w:'Old-fashioned shopping lane with about 60 small shops and snack stalls',k:'Free to wander. Calmest on a weekday before lunch, busy on weekend afternoons.',d:'The snack to try is menchi katsu, a hot fried meat patty from the butchers.',l:['About 1 minute on foot, down a side alley.','walking']},
- {h:'12:00 PM',p:['TAYORI Yanaka','ChIJl0Dxc9GNGGAR4zIf-DuIs38'],n:'TAYORI',r:'yan',c:'f',w:'Set meals with lots of vegetables, in a quiet alley',k:'Opens at noon Wednesday to Saturday, 11 AM Sunday. Closed Monday and Tuesday. About 1,000 to 2,000 yen each.',l:['Chiyoda line from Sendagi, direct to Kokkai-gijido-mae, then walk. About 27 minutes.','transit'],x:{t:'Or, for udon by a garden',p:['Nezu Kamachiku','ChIJcRRPoS6MGGARe-LEXkndq_s'],n:'Nezu Kamachiku',r:'yan',c:'f',w:'Thick handmade noodles in a 1910 storehouse. Lunch 11:30 AM to 2:30 PM every day. It is by Nezu Station, on the same Chiyoda line.'}},
- {h:'2:15 PM',p:['Hie Shrine','ChIJF0MR5MSmH2ARj3x0ov0aQ-8'],n:'Hie Shrine',r:'tow',c:'s',w:'Hilltop shrine among office towers, with a long stair of red gates on one side',k:'Free. Open 6 AM to 5 PM. An outdoor escalator goes up, so nobody has to climb.',d:'Weekday afternoons are calmer than weekends.',l:['Chiyoda line one stop to Kasumigaseki, then the Hibiya line to Kamiyacho, then walk. About 22 minutes.','transit']},
- {h:'3:45 PM',p:['Tokyo Tower','ChIJCewJkL2LGGAR3Qmk0vCTGkg'],n:'Tokyo Tower',r:'tow',c:'s',w:'The red and white tower, with a viewing deck at 150 metres',k:'1,500 yen for the main deck. 9 AM to 11 PM, last entry 10:30 PM.',d:'This is before the sunset crowd. It gets dark at about 7 PM, so you see the tower lit up from the last stop, after dinner.',l:['About 22 minutes on foot, or about the same by bus.','walking']},
- {h:'5:30 PM',p:['Sarashina Horii','ChIJOVajM56LGGARz8yztBKxm0I'],n:'Sarashina Horii',r:'tow',c:'f',w:'Fine white soba and tempura, from a shop that began in 1789',k:'Weekdays 11:30 AM to 3:30 PM and 5 to 8:30 PM. Weekends 11 AM to 8:30 PM. About 2,000 to 3,000 yen each.',d:'It can have a line, so book if you can. Leave by about 6:35 PM to catch the last light at the next stop.',l:['Oedo line from Azabu-Juban to Daimon, then about 6 minutes on foot. About 17 to 20 minutes.','transit']},
- {h:'7:00 PM',p:['Hamamatsucho Station Takeshiba Pier Pedestrian Deck','ChIJ06vkVaKLGGARBXghQBDKzB8'],n:'Takeshiba deck',r:'tow',c:'s',w:'Raised walkway by Hamamatsucho Station, where trains and the Shinkansen pass right in front of Tokyo Tower',k:'Free, no booking. It is a public walkway, and no closing hours are listed.',d:'Take the lift or escalator to the top level and stand at the station end. The sun sets at about 6:50 PM and it is dark by about 7:20, so you get both the blue sky and the lit tower. The station next to it is being rebuilt, with a new passage over the tracks due in spring 2027, so look at recent photos on the map before you go.'}],
- back:'About 6 minutes on foot to Daimon, then the Toei Asakusa line, direct. About 20 minutes.',
- post:[['Walking','About 7 to 8 km over the day. A taxi from Hie Shrine to Tokyo Tower takes about 12 minutes if you want a rest.']]},
-{k:'G',t:'Ikebukuro and Nakano Broadway',names:'Pokémon Center, animate, Kitchen ABC, Mister Donut, Nakano Broadway, Okajoki',wk:'Monday, Tuesday, Thursday or Friday',on:'1101100',why:'Some Nakano shops close on Wednesdays, and both areas are much busier on weekends.',
+ {h:'12:00 PM',p:['TAYORI Yanaka','ChIJl0Dxc9GNGGAR4zIf-DuIs38'],n:'TAYORI',r:'yan',c:'f',w:'Set meals with lots of vegetables, in a quiet alley',k:'Opens at noon Wednesday to Saturday, 11 AM Sunday. Closed Monday and Tuesday. About 1,000 to 2,000 yen each.',x:{t:'Or, for udon by a garden',p:['Nezu Kamachiku','ChIJcRRPoS6MGGARe-LEXkndq_s'],n:'Nezu Kamachiku',r:'yan',c:'f',w:'Thick handmade noodles in a 1910 storehouse. Lunch 11:30 AM to 2:30 PM every day. It is back by Nezu Station.'}}],
+ back:'About 10 minutes on foot to Nippori Station, JR to Akihabara, then one stop on the JR Sobu line. About 25 minutes.',
+ post:[['The afternoon','Free from about 1:15 PM. If you want more, the garden at Kyu-Furukawa and the shopping street at Sugamo are close by. Both are in the Yanaka tab.']]},
+{k:'G',t:'Anime shops and lunch in Ikebukuro',names:'Pokémon Center, animate, Kitchen ABC, Mister Donut',wk:'Monday to Friday',on:'1111100',why:'Ikebukuro is much busier on weekends. Of the second choices here, Jiyu Gakuen closes on Mondays and Milky Way Cafe on Tuesdays.',
  out:['Leave about 9:30 AM. JR Sobu line, then the Yurakucho line to Higashi-Ikebukuro. About 37 minutes.'],
  s:[
  {h:'10:10 AM',p:['Sunshine City','ChIJU9ZPE2-NGGARwiJyx0Id61E'],n:'Sunshine City and the Pokémon Center',r:'ike',c:'s',a:1,w:'Big indoor mall with the Pokémon Center Mega Tokyo on the second floor of its shops',k:'Shops open 10 AM to 8 PM. The Pokémon Center can change its hours, so check that week.',d:'Go right at opening, before it fills up.',l:['About 7 minutes on foot.','walking']},
  {h:'11:15 AM',p:['animate Ikebukuro Flagship Store','ChIJi0VhQ2-NGGARGsbajebyPVA'],n:'animate',r:'ike',c:'s',a:1,w:'One of the biggest anime shops in the world, floor after floor of manga and character goods',k:'Open 10 AM to 9 PM. Weekday mornings are calmest.',l:['About 9 minutes on foot.','walking'],x:{t:'Or, for somewhere calm',p:['Jiyu Gakuen Myonichikan','ChIJwd8fs1yNGGARq4MyvrPEIZI'],n:'Jiyu Gakuen Myonichikan',r:'ike',c:'s',w:'A low, elegant 1921 school by Frank Lloyd Wright, on the other side of the station. Tuesday to Sunday, 10 AM to 4 PM. It hosts weddings, so check that day.'}},
  {h:'12:15 PM',p:['Kitchen ABC Ikebukuro Higashiguchi','ChIJV_mvMGiNGGAR8kbdEsv0AjM'],n:'Kitchen ABC',r:'ike',c:'f',w:'Old-style Japanese diner plates, like black curry, cutlets and croquettes',k:'Open 11 AM to 9:30 PM every day. Cash only, no bookings. About 1,000 to 2,000 yen each.',l:['About 10 minutes on foot, across to the west side of the station.','walking'],x:{t:'Or, for a pretty parfait',p:['Milky Way Cafe Ikebukuro','ChIJMftav2iNGGARZZGixN87nNo'],n:'Milky Way Cafe',r:'ike',c:'f',w:'A parfait for each star sign, and simple lunches. Kaneki and Rize\'s date in Tokyo Ghoul, episode 1, is set here. From 11:30 AM on weekdays, closed Tuesday.'}},
- {h:'1:10 PM',p:['Mister Donut Ikebukuro Metropolitan Exit','ChIJiwocAF2NGGAR4PCOQ5LQgTE'],n:'Mister Donut',r:'ike',c:'f',w:'A much-loved doughnut chain, best known for the Pon de Ring, a soft and chewy ring of little balls',k:'Open 9 AM to 9 PM every day, no booking. A Pon de Ring or a French cruller is about 185 yen, and most others are under 200 yen.',d:'It is by the Metropolitan exit, on your way to the train. Seats can fill up, so take a box with you if it is busy. Leave by 1:30 PM for Nakano.',l:['JR from Ikebukuro to Shinjuku, then the Chuo line to Nakano. About 30 minutes.','transit']},
- {h:'2:00 PM',p:['Nakano Broadway','ChIJg-7dspDyGGARvvDv4E5-tuE'],n:'Nakano Broadway',r:'nkn',c:'s',a:1,w:'Floors of small shops for manga, figures and old toys. More relaxed than Akihabara.',k:'Most shops open noon to 8 PM. Some close on Wednesday.',d:'Mandarake, the best known, has shops all over the building and opens every day.',l:['About 3 minutes on foot.','walking']},
- {h:'5:00 PM',p:['Okajoki Nakano','ChIJo4391pbyGGARWL1JBYTrZ0w'],n:'Okajoki',r:'nkn',c:'f',w:'Whole fish grilled around a big open hearth',k:'Dinner 4 to 9 PM every day. Book ahead, above all Friday to Sunday.',d:'Ask for the ground floor counter, around the hearth.'}],
- back:'JR Sobu line from Nakano, direct to Asakusabashi. About 35 minutes.'},
+ {h:'1:10 PM',p:['Mister Donut Ikebukuro Metropolitan Exit','ChIJiwocAF2NGGAR4PCOQ5LQgTE'],n:'Mister Donut',r:'ike',c:'f',w:'A much-loved doughnut chain, best known for the Pon de Ring, a soft and chewy ring of little balls',k:'Open 9 AM to 9 PM every day, no booking. A Pon de Ring or a French cruller is about 185 yen, and most others are under 200 yen.',d:'It is by the Metropolitan exit, so your train home is right there. Seats can fill up, so take a box with you if it is busy.'}],
+ back:'JR Yamanote line to Akihabara, then one stop on the JR Sobu line. About 30 minutes.',
+ post:[['The afternoon','Free from about 1:45 PM. Nakano Broadway, with more anime shops, is an extra idea in the Nakano tab now, because it is about 30 minutes further on by train.']]},
+{k:'H',t:'Hie Shrine, Tokyo Tower and trains at dusk',names:'Hie Shrine, Tokyo Tower, Sarashina Horii, Takeshiba deck',wk:'Any day, calmer on weekdays',on:'1111111',why:'Everything here is open every day. It starts after lunch, so the last stop comes as Tokyo Tower lights up.',
+ out:['Leave about 1:40 PM. Toei Asakusa line to Nihombashi, the Ginza line to Tameike-Sanno, then a short walk. About 26 minutes.'],
+ s:[
+ {h:'2:15 PM',p:['Hie Shrine','ChIJF0MR5MSmH2ARj3x0ov0aQ-8'],n:'Hie Shrine',r:'tow',c:'s',w:'Hilltop shrine among office towers, with a long stair of red gates on one side',k:'Free. Open 6 AM to 5 PM. An outdoor escalator goes up, so nobody has to climb.',d:'Weekday afternoons are calmer than weekends.',l:['Chiyoda line one stop to Kasumigaseki, then the Hibiya line to Kamiyacho, then walk. About 22 minutes.','transit']},
+ {h:'3:45 PM',p:['Tokyo Tower','ChIJCewJkL2LGGAR3Qmk0vCTGkg'],n:'Tokyo Tower',r:'tow',c:'s',w:'The red and white tower, with a viewing deck at 150 metres',k:'1,500 yen for the main deck. 9 AM to 11 PM, last entry 10:30 PM.',d:'This is before the sunset crowd. It gets dark at about 7 PM, so you see the tower lit up from the last stop, after dinner.',l:['About 22 minutes on foot, or about the same by bus.','walking']},
+ {h:'5:30 PM',p:['Sarashina Horii','ChIJOVajM56LGGARz8yztBKxm0I'],n:'Sarashina Horii',r:'tow',c:'f',w:'Fine white soba and tempura, from a shop that began in 1789',k:'Weekdays 11:30 AM to 3:30 PM and 5 to 8:30 PM. Weekends 11 AM to 8:30 PM. About 2,000 to 3,000 yen each.',d:'It can have a line, so book if you can. Leave by about 6:35 PM to catch the last light at the next stop.',l:['Oedo line from Azabu-Juban to Daimon, then about 6 minutes on foot. About 17 to 20 minutes.','transit']},
+ {h:'7:00 PM',p:['Hamamatsucho Station Takeshiba Pier Pedestrian Deck','ChIJ06vkVaKLGGARBXghQBDKzB8'],n:'Takeshiba deck',r:'tow',c:'s',w:'Raised walkway by Hamamatsucho Station, where trains and the Shinkansen pass right in front of Tokyo Tower',k:'Free, no booking. It is a public walkway, and no closing hours are listed.',d:'Take the lift or escalator to the top level and stand at the station end. The sun sets at about 6:50 PM and it is dark by about 7:20, so you get both the blue sky and the lit tower. The station next to it is being rebuilt, with a new passage over the tracks due in spring 2027, so look at recent photos on the map before you go.'}],
+ back:'About 6 minutes on foot to Daimon, then the Toei Asakusa line, direct. About 20 minutes.',
+ post:[['The morning','Free, for a slow start.'],['If you want a rest','A taxi from Hie Shrine to Tokyo Tower takes about 12 minutes.']]},
 {k:'N',nm:'Nikko',t:'Nikko: a quiet villa, a river path and the great shrines',names:'Tamozawa Villa, soba and yuba, Kanmangafuchi, Taiyuin, Toshogu',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'You start on the calm west side and leave the famous shrine for late afternoon, when it empties a little.',
  pre:[['Best days','Wednesday, Thursday or Friday. The villa and the soba shop close on Tuesday, the coffee house on Monday, and weekends are busiest.'],
   ['Reserve','Seats on the SPACIA X express, both ways. They go on sale one month before, and every seat is reserved. The Nikko Pass World Heritage Area (3,000 yen each, bring passports) covers the basic train fare and the town buses. The express ticket is extra, 1,940 yen each way.'],
@@ -609,6 +613,7 @@ const food=[
  ['Yoku Moku','ChIJubIuDfyLGGARgEpBh1vqqmE','Rolled butter cookies, and a cookie shake sold only here','Outside the gates. 9 AM to 8:30 PM. The shake, Couche, comes back on January 15 in chocolate for a limited time, 920 yen, so it may be over by the time you go. It needs a ticket from the shop on the LINE app, given out at 7 PM the evening before.'],
  ['Kayanoya','ChIJC73LZPmLGGAROIH6I7VPq1A','Hot cups of Japanese soup stock to go','Outside the gates. 9 AM to 9 PM. Onion soup is 250 yen, egg soup is 400 yen.']]],
 ['nkn',[
+ ['Okajoki','ChIJo4391pbyGGARWL1JBYTrZ0w','Whole fish grilled around a big open hearth','Dinner 4 to 9 PM every day. Book ahead, above all Friday to Sunday, and ask for the ground floor counter. About 3 minutes on foot from Nakano Broadway.'],
  ['Coffee Zingaro','ChIJ4zcoSZfyGGARASHfP8sHuMY','Retro cafe by the artist Takashi Murakami, inside Nakano Broadway','Opens at noon. Closed Tuesday.']]],
 ['asa',[
  ['Tansoan Kenjiro','ChIJu2F89eqOGGARAMSvhE4Q90M','Handmade soba','Book ahead. Tuesday is dinner only. Closed Sunday and Monday.'],
@@ -655,7 +660,7 @@ const zones=[
 ];
 
 // Places added later live in added.js. Each one joins the lists of its area as an extra idea.
-const sights={},addedIds=new Set();
+const sights={nkn:[['Nakano Broadway','ChIJg-7dspDyGGARvvDv4E5-tuE','Floors of small shops for manga, figures and old toys. More relaxed than Akihabara.','Most shops open noon to 8 PM, and some close on Wednesday. Mandarake, the best known, opens every day. JR Sobu line, direct from Asakusabashi, about 35 minutes.',1]]},addedIds=new Set();
 (self.ADDED||[]).forEach(a=>{const z=zones.find(z=>z[0]===a.area);if(!z||addedIds.has(a.id))return;addedIds.add(a.id);
  const t=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),p=[t(a.name),a.id,t(a.what),t(a.know)],f=a.kind==='food',own=z[4].includes(z[0])||z[0]==='out',at=z[0]==='out'?'Further out':z[0];
  if(own&&!f){(sights[z[0]]=sights[z[0]]||[]).push(p);return}
@@ -726,7 +731,7 @@ const zone=([z,,,,gs])=>{
  const seen=new Set(),once=(id,h)=>seen.has(id)?[]:(seen.add(id),[h]);
  const mine=stops.filter(o=>o.x.r===z&&o.x.c!=='-');
  const qs=quiet.filter(g=>gs.includes(g[0])),ex=(l,g)=>l.flatMap(p=>once(p[1],exIt(p,g.replace('Day trip: ',''))));
- const A=[...animeAll.filter(x=>x.r===z).flatMap(x=>once(x.p[1],an(x))),...mine.filter(o=>o.x.a).flatMap(o=>once(o.x.p[1],`<li class="shop">${dayIt(o).slice(4)}`))];
+ const A=[...animeAll.filter(x=>x.r===z).flatMap(x=>once(x.p[1],an(x))),...mine.filter(o=>o.x.a).flatMap(o=>once(o.x.p[1],`<li class="shop">${dayIt(o).slice(4)}`)),...(sights[z]||[]).filter(p=>p[4]).flatMap(p=>once(p[1],`<li class="shop">${exIt(p).slice(4)}`))];
  const F=[...mine.filter(o=>o.x.c.includes('f')).flatMap(o=>once(o.x.p[1],dayIt(o))),...food.filter(g=>gs.includes(g[0])).flatMap(g=>ex(g[1],g[0].length>3?g[0]:'')),...qs.flatMap(g=>ex(g[4].filter(p=>p[4]),g[0]))];
  const P=[...mine.flatMap(o=>once(o.x.p[1],dayIt(o))),...ex(sights[z]||[],''),...qs.flatMap(g=>ex(g[4],g[0]))];
  return {A,F,P,qs,days:[...new Set(mine.map(o=>o.d))],ids:[...seen]}};
@@ -741,8 +746,8 @@ const zoneView=z=>{const [id,,t,w]=z,{A,F,P,qs,days:ds,ids}=zone(z);
 const nameOf=Object.fromEntries([...quiet.flatMap(g=>g[4]),...food.flatMap(g=>g[1]),...Object.values(sights).flat()].map(p=>[p[1],p[0]]).concat(animeAll.map(x=>[x.p[1],x.n]),stops.map(o=>[o.x.p[1],o.x.n])));
 $('views').innerHTML=days.map(dayView).join('')
  +head('anime','ア','Anime places','The photos show the real places. See the scene opens a page with the picture from the anime. Suzume, Steins;Gate and Love Live! are in Day D, and Love Live! Sunshine!! is in the Izu day.')+anime.map(([g,l])=>`<h2 class="grp">${g}</h2><ul>${l.map(an).join('')}</ul>`).join('')
- +`<h2 class="grp">Anime shops and a cafe in your days</h2><ul class="it">${stops.filter(o=>o.x.a||o.x.n==='Eorzea Cafe').map(dayIt).join('')}</ul>`
- +credits(stops.filter(o=>o.x.a).map(o=>[o.x.n,o.x.p[1]]))+'</div></section>'
+ +`<h2 class="grp">Anime shops and a cafe</h2><ul class="it">${stops.filter(o=>o.x.a||o.x.n==='Eorzea Cafe').map(dayIt).join('')}${Object.values(sights).flat().filter(p=>p[4]).map(exIt).join('')}</ul>`
+ +credits([...stops.filter(o=>o.x.a).map(o=>[o.x.n,o.x.p[1]]),...Object.values(sights).flat().filter(p=>p[4])])+'</div></section>'
  +head('food','食','Food',`${inDay('f').length} places are in your days. Tap the coloured day tag to open that stop. The rest are extra ideas. Tap a video picture to watch it on YouTube.`)
  +jump('food',[...short,['food-more','More areas']])+group('food','f')
  +`<h2 class="grp" id="food-more">More areas, extra ideas only</h2><p class="note">Nearest to Asakusabashi first. Tap an area to see its food.</p>`
@@ -763,7 +768,7 @@ addEventListener('scroll',()=>{if(cur)pos[cur]=scrollY},{passive:true});
 // The map's own code loads the first time it is opened
 window.TRIP={days,food,quiet,sights,addedIds,anime,zones,photos,videos,pic,vid,esc,place,dir,H};
 let mapCode=null;
-const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=876135c3';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
+const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=d8430442';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
  mapCode.then(()=>tripMap.open(h)).catch(()=>0)};
 // The top bar steps aside while reading down, and comes back on the way up
 let last=0;

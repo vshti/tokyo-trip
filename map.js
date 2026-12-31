@@ -5,6 +5,8 @@
 //             #map-a          one day
 //             #map-a-3        one stop of that day (#map-a-3x is its second choice)
 //             #map-p-PLACEID  one place on the map of everything
+//             #map-near       what else is around, from the street map's own list (near.js)
+//             #map-n-LAT,LNG  one of those
 //
 // Your location is used in this browser only. This page never saves it or sends it anywhere.
 {
@@ -32,7 +34,7 @@ const TYPES={
  station:['Stations','#46546a','M7.500 4h9A2.500 2.500 0 0 1 19 6.500V14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.500A2.500 2.500 0 0 1 7.500 4zM5 11h14M9 17l-2 4M15 17l2 4']
 };
 const glyph=t=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="${TYPES[t][2]}"/></svg>`;
-const dot=(t,n)=>`<i class="td" style="background:${TYPES[t][1]}">${glyph(t)}${n?`<em>${n}</em>`:''}</i>`;
+const dot=(t,n,quiet)=>`<i class="td" style="${quiet?'color':'background'}:${TYPES[t][1]}">${glyph(t)}${n?`<em>${n}</em>`:''}</i>`;
 
 // ---- every place, once, with where it is used
 let POS={};
@@ -74,14 +76,17 @@ const origin=()=>from==='me'?(me&&near?me.at:null):from==='base'?base().at:null;
 const howFar=(o,long)=>{
  const p=origin();if(!p)return '';
  const m=meters(p,o.at),who=from==='me'?'you':H[0];
- if(from==='me'&&m<Math.max(40,Math.min(me.acc,80)))return 'You are here';
+ if(from==='me'&&!o.near&&m<Math.max(40,Math.min(me.acc,80)))return 'You are here';
  if(from==='base'&&m<40)return '';
  if(m>LONGWALK)return long?`${far(m)} from ${who} in a straight line. Too far to walk, so tap Directions for the train and its time.`:far(m);
  return long?`About ${walk(m)} min on foot from ${who}, ${far(m)} in a straight line. This is an estimate, so tap Directions for the real way and time.`:`${far(m)}, about ${walk(m)} min on foot`;
 };
 // No starting point in the link, so Google Maps starts from where the phone is
-const goLink=o=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.p[0])}&destination_place_id=${o.id}${me&&near?`&travelmode=${meters(me.at,o.at)<1500?'walking':'transit'}`:''}`;
+const goLink=o=>`https://www.google.com/maps/dir/?api=1&destination=${o.near?o.at[1]+','+o.at[0]:encodeURIComponent(o.p[0])+'&destination_place_id='+o.id}${me&&near?`&travelmode=${meters(me.at,o.at)<1500?'walking':'transit'}`:''}`;
 
+
+// A place from the street map has no Google id, so this looks for its name (as on the sign) right where it stands
+const lookUp=o=>`https://www.google.com/maps/search/${encodeURIComponent(plain(o.sign||o.n))}/@${o.at[1]},${o.at[0]},18z`;
 
 // ---- the parts of the screen
 const icon={
@@ -96,15 +101,16 @@ box.innerHTML=`<div id="mapbox"></div>
 <div class="mtools"><button id="mloc" type="button" aria-pressed="false" aria-label="Where am I?">${icon.me}</button><button id="mfit" type="button" aria-label="Show everything">${icon.fit}</button></div>
 <p id="mmsg" role="status"></p></div>
 <section id="mpanel" data-at="half" aria-labelledby="mtitle"><div id="mhead"><button id="mgrip" type="button" aria-label="Make the list bigger"></button><div class="mname"><div><h2 id="mtitle" tabindex="-1"></h2><p id="msub"></p></div><button class="mx" type="button" aria-label="Close" hidden>${icon.x}</button></div></div>
-<ul class="mdays" id="mdays" aria-label="Show on the map">${[['','All','ink'],...days.map(d=>[d.k.toLowerCase(),d.l||d.nm||d.k,d.k])].map(([k,t,c])=>`<li><a href="#map${k&&'-'+k}" data-k="${k}" style="--c:var(--${c})"${t.length<2?` aria-label="Day ${t}"`:''}>${t}</a></li>`).join('')}</ul>
+<ul class="mdays" id="mdays" aria-label="Show on the map">${[['','All','ink'],['near','Nearby','ink'],...days.map(d=>[d.k.toLowerCase(),d.l||d.nm||d.k,d.k])].map(([k,t,c])=>`<li><a href="#map${k&&'-'+k}" data-k="${k}" style="--c:var(--${c})"${t.length<2?` aria-label="Day ${t}"`:''}>${t}</a></li>`).join('')}</ul>
 <div id="mbody"></div></section>`;
 const panel=$('mpanel'),body=$('mbody'),closer=panel.querySelector('.mx');
 let msgT=0;
 const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},7000)};
 
 // ---- what is shown now
-let day=null,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0,zoomedIn=false;
-const here=()=>'#map'+(day?'-'+day.k.toLowerCase():'');
+let day=null,around=false,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0,zoomedIn=false;
+const mode=()=>day?day.k.toLowerCase():around?'near':'';
+const here=()=>'#map'+(mode()&&'-'+mode());
 const addr=o=>o?'#map-'+(day||o.extra?o.key:'p-'+o.id):here();
 const num=o=>o.extra?'':day?(o.alt?'or':String(o.i)):o.d.k.length<2?o.d.k:'';
 const about=d=>plain(d.t).replace(/^(Nikko|Izu|Narita): (.)/,(m,a,b)=>b.toUpperCase());
@@ -131,6 +137,7 @@ const row=(o,time)=>{const f=howFar(o);
 const leg=o=>o.next?`<li class="ml">${o.next.m==='walking'?icon.walk:glyph('station')}<span>${o.next.t}</span></li>`:'';
 const head2=t=>`<li class="mh"><h3>${t}</h3></li>`;
 const list=()=>{
+ if(around){aroundList();return}
  const l=visible(),p=origin();
  $('mtitle').textContent=day?dayName(day):type?TYPES[type][0]:'All places';
  $('msub').textContent=day?about(day)+(type?` (${TYPES[type][0].toLowerCase()} only)`:''):`${l.length} places${p?', nearest first':''}`;
@@ -146,7 +153,56 @@ const list=()=>{
  }
  body.innerHTML=h+'</ul>'+(l.length?'':`<p class="mnone">Nothing of this kind here. Tap the button at the top again to see everything.</p>`);
 };
+// ---- what else is around: places from the street map that are not in the days or the ideas
+const nearBy=new Map(); // every one seen so far, by key
+let shownNear=[],nearState='wait',nearTurn=0,listedAt=null;
+const NEARLIST=14,NEARDOTS=16; // how close the map has to be, in Nearby and everywhere else
+const eye=()=>{const p=room(),c=map.unproject([(box.clientWidth+p.left-p.right)/2,(box.clientHeight+p.top-p.bottom)/2]);return [c.lng,c.lat]};
+const inView=a=>{const q=map.project(a),h=box.clientHeight-heights().half;return q.x>0&&q.y>0&&q.x<box.clientWidth&&q.y<h};
+const nearSpot=()=>me&&near&&inView(me.at)?me.at:eye();
+// Skip one that is already a pin here
+const known=o=>allPlaces().some(x=>{const m=meters(x.at,o.at);if(m>150)return false;if(m<12&&x.type===o.type)return true;
+ const a=plain(x.n).toLowerCase(),b=o.name.toLowerCase();return a.includes(b)||b.includes(a)});
+const loadNear=async()=>{
+ if(!ready||!shown)return;
+ const turn=++nearTurn,close=map.getZoom()>=(around?NEARLIST:NEARDOTS)-.01;
+ if(!close){shownNear=[];nearState='far';put('near',none);if(around&&!sel)list();return}
+ if(around&&!shownNear.length&&!sel){nearState='wait';list()}
+ try{
+  if(!window.nearPlaces)await need('script',{src:'near.js?'+V});
+  const b=map.getBounds(),l=await nearPlaces([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);
+  if(turn!==nearTurn)return;
+  const [w,s,e,n]=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
+  shownNear=l.filter(o=>o.at[0]>w&&o.at[0]<e&&o.at[1]>s&&o.at[1]<n).filter(o=>{if(!('known'in o))o.known=known(o);return !o.known});
+  shownNear.forEach(o=>nearBy.has(o.key)||nearBy.set(o.key,o));nearState='ok';
+ }catch(err){if(turn!==nearTurn)return;console.warn(err);nearState='bad'}
+ drawNear();
+ if(around&&!sel){const at=nearSpot(),t=listedAt&&meters(listedAt,at)<120?body.scrollTop:0;listedAt=at;list();body.scrollTop=t}
+};
+const nearNow=()=>shownNear.filter(o=>type?o.type===type:!o.minor);
+const drawNear=()=>{if(ready)put('near',nearState==='ok'?some(nearNow().map(o=>pt(o.at,{key:o.key,img:'near|'+o.type,n:o.name,rank:o.rank}))):none)};
+const nearRow=(o,m,mine)=>`<li class="mr${o.near?' nr':''}"><button type="button" data-key="${o.key}">${dot(o.type,o.near?'':num(o),o.near)}<span class="mt"><b>${o.n}</b><span><strong>${mine?howFar(o):far(m)}</strong><br>${o.near?o.kind+(o.sign?', '+o.sign:''):(o.d?'In '+(o.d.k.length<2?dayName(o.d):'the '+dayName(o.d)+' day'):'One of your extra ideas')+'. '+o.w}</span></span></button></li>`;
+const aroundList=()=>{
+ const mine=ready&&me&&near&&inView(me.at),p=ready?nearSpot():null;
+ $('mtitle').textContent=type?TYPES[type][0]+' nearby':'Nearby';
+ $('msub').textContent=mine?'Around you, nearest first':'Around the middle of the map, nearest first';
+ const l=nearState==='ok'&&p?[...nearNow(),...allPlaces().filter(inType)].map(o=>[meters(p,o.at),o]).filter(x=>x[0]<1500).sort((a,b)=>a[0]-b[0]).slice(0,60):[];
+ const why={far:'Zoom in on the map to see what is there.',wait:'Looking for places.',bad:'The places didn\'t load. Check your connection, then move the map a little to try again.'}[nearState]||(type==='station'?'Stations are on the map itself. Pick another kind to see places.':'Nothing of this kind on this part of the map. Move the map to look further.');
+ body.innerHTML=`<div class="mfrom">${mine?'':'<button type="button" data-from="me">Near me</button>'}${nearState==='far'?'<button type="button" data-in="1">Zoom in</button>':''}<span>Move the map to look somewhere else.</span></div>`
+  +(l.length?`<ul class="mlist">${l.map(([m,o])=>nearRow(o,m,mine&&from==='me')).join('')}</ul>`:`<p class="mnone">${why}</p>`);
+};
+const nearDetail=o=>{
+ const f=howFar(o,1);
+ $('mtitle').textContent=plain(o.n);$('msub').textContent=o.kind+', not in your days';
+ body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${lookUp(o)}" target="_blank" rel="noopener">Google Maps</a></div>
+ ${f?`<p class="maway">${f}</p>`:''}${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}<p class="know">This one comes from the street map, which only has its name and kind. Google Maps has its photos, rating and hours.</p></div>`;
+};
+// Nearby opens on you, or where the map already is, or at the station where the days start
+const toNear=slow=>{if(!ready)return;
+ const z=map.getZoom(),at=me&&near?me.at:z>=12.5?eye():base().at;
+ go(at,Math.max(z>=12.5||me?z:0,15.3),slow)};
 const detail=o=>{
+ if(o.near){nearDetail(o);return}
  const f=howFar(o,1),t=o.d&&'#day-'+o.d.k.toLowerCase()+'-'+o.i,s=day?inDay(day):[],i=s.indexOf(o);
  $('mtitle').textContent=plain(o.n);
  $('msub').textContent=o.extra?plain(o.h)+(o.zone?', '+o.zone[1]:''):o.alt?`${dayName(o.d)}. ${plain(o.h)}`:`${dayName(o.d)}, ${plain(o.h)}`;
@@ -163,7 +219,7 @@ const select=(o,zoom)=>{
  zoomedIn=!!zoom;
  if(!sel)listTop=body.scrollTop;
  sel=o;follow=false;paint();body.scrollTop=0;size('half');drawSel();paintLoc();
- if(ready)map.easeTo({center:o.at,zoom:zoom?Math.max(15.5,map.getZoom()):Math.max(map.getZoom(),14.5),padding:room(),duration:calm()||zoom?0:450});
+ if(ready)go(o.at,zoom?Math.max(15.5,map.getZoom()):Math.max(map.getZoom(),14.5),!zoom,450);
 };
 const unselect=()=>{if(!sel)return;sel=null;paint();body.scrollTop=listTop;size(panel.dataset.at==='full'?'full':'half');drawSel();if(zoomedIn){zoomedIn=false;fit(1)}};
 const tap=o=>{if(!o)return;
@@ -174,15 +230,21 @@ closer.onclick=shut;
 addEventListener('keydown',e=>{if(shown&&sel&&e.key==='Escape')shut()});
 body.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.from&&around){me&&near?(from='me',toMe(),drawRings()):locate();return}
  if(b.dataset.from){choose(from===b.dataset.from?null:b.dataset.from);return}
- if(b.dataset.key)tap(byKey.get(b.dataset.key))});
+ if(b.dataset.in){toNear(1);return}
+ if(b.dataset.key)tap(byKey.get(b.dataset.key)||nearBy.get(b.dataset.key))});
 $('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  type=type===b.dataset.t?'':b.dataset.t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===type));
  if(sel){pushed=false;history.replaceState(null,'',here());sel=null}
- paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();fit(1)});
+ paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();drawNear();if(!around)fit(1)});
 
 // the part of the map that the panel doesn't cover
 const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'half':panel.dataset.at];return {top:92,left:34,right:76,bottom:Math.min(p+26,h*.72)}};
+
+// Move so that a point sits in the middle of the part you can see. Passed as an offset on purpose:
+// the map keeps a padding for good and adds the next one to it, until nothing fits any more.
+const go=(at,zoom,slow,ms=600)=>{const p=room();map.easeTo({center:at,zoom,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],duration:slow&&!calm()?ms:0})};
 
 // ---- map
 const label=['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
@@ -198,6 +260,7 @@ const readStyle=async()=>{
    else if(l.id==='landuse_residential')p['fill-color']='#ebe8e1';
    else if(/_(major|transit)_rail$/.test(l.id)){p['line-color']='#7d8391';p['line-width']=['interpolate',['linear'],['zoom'],10,.7,14,1.6,18,3]} // trains are how you get around
    else if(l.id==='poi_transit'){l.filter=['match',['get','class'],['airport','rail'],true,false];l.layout['text-font']=FONT;l.layout['text-size']=13;p['text-color']='#1f4e79'}});
+  s.layers=s.layers.filter(l=>l['source-layer']!=='poi'||l.id==='poi_transit'); // near.js draws these, so that they can be tapped
   // English names first, with the Japanese name under it, to match the signs
   s.layers.forEach(l=>{const f=l.layout&&l.layout['text-field'];if(f&&JSON.stringify(f).includes('name'))
    l.layout['text-field']=l.layout['symbol-placement']==='line'?label:['case',['all',['has','name:en'],['has','name'],['!=',['get','name:en'],['get','name']]],['concat',['get','name:en'],'\n',['get','name']],label]});
@@ -225,14 +288,20 @@ const pinPic=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canv
  x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
  if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.8;x.strokeStyle=INK;x.stroke();x.fillStyle=INK;x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
  return c};
-const drawPin=(t,n)=>{const c=pinPic(t,n);return c.getContext('2d').getImageData(0,0,c.width,c.height)};
+// The small quiet dot of a place that is not in the days
+const nearPic=t=>{const S=3,W=24,c=Object.assign(document.createElement('canvas'),{width:W*S,height:W*S}),x=c.getContext('2d');x.scale(S,S);
+ x.beginPath();x.arc(12,12,10.5,0,7);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=2*S;x.fill();x.shadowColor='transparent';
+ x.lineWidth=1.5;x.strokeStyle=TYPES[t][1];x.stroke();
+ x.translate(5.400,5.400);x.scale(.55,.55);x.lineWidth=2.700;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));return c};
+const drawPin=(t,n,small)=>{const c=small?nearPic(t):pinPic(t,n);return c.getContext('2d').getImageData(0,0,c.width,c.height)};
 const layers=()=>{
  const halo='#ffffff',txt=INK;
  const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none,tolerance:.1},o));
- ['rings','ringn','acc','line','me','sel'].forEach(k=>src(k));
+ ['rings','ringn','acc','near','line','me','sel'].forEach(k=>src(k));
  src('pins',{cluster:true,clusterRadius:34,clusterMaxZoom:14,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
  map.addLayer({id:'acc',type:'fill',source:'acc',paint:{'fill-color':ME,'fill-opacity':.16}});
  map.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':txt,'line-width':1.8,'line-opacity':.6}});
+ map.addLayer({id:'near',type:'symbol',source:'near',layout:{'icon-image':['get','img'],'icon-padding':1,'symbol-sort-key':['get','rank'],'text-field':['step',['zoom'],'',16,['get','n']],'text-font':['Noto Sans Regular'],'text-size':12.5,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.1,'text-justify':'auto','text-max-width':8,'text-optional':true},paint:{'text-color':'#3a3f47','text-halo-color':halo,'text-halo-width':1.6}});
  map.addLayer({id:'line-edge',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':6.5,'line-opacity':.7}});
  map.addLayer({id:'line',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':4}});
  map.addLayer({id:'ring-n',type:'symbol',source:'ringn',layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-allow-overlap':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
@@ -264,20 +333,22 @@ const start=async()=>{
   catch(e){console.warn(e);map=null;say('This browser can\'t draw the map. The days and Directions still work.',1);return}
  }
  map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
- map.on('styleimagemissing',e=>{if(map.hasImage(e.id))return;const [k,t,n]=e.id.split('|');if(k==='pin'&&TYPES[t])map.addImage(e.id,drawPin(t,n),{pixelRatio:3});else map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
+ map.on('styleimagemissing',e=>{if(map.hasImage(e.id))return;const [k,t,n]=e.id.split('|');if((k==='pin'||k==='near')&&TYPES[t])map.addImage(e.id,drawPin(t,n,k==='near'),{pixelRatio:3});else map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
  let slow=setTimeout(()=>say('The street map is slow to load. Your places still work below.'),12000);
  map.once('idle',()=>clearTimeout(slow));
- map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawMe();const t=todo;todo=null;t&&t()});
+ map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawMe();const t=todo;todo=null;t&&t();loadNear()});
  map.on('click',async e=>{
-  const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','pin','group']});
+  const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','pin','group','near']});
   if(!f.length){if(sel)shut();return}
-  const d=x=>{const q=map.project(x.geometry.coordinates);return Math.hypot(q.x-p.x,q.y-p.y)};
+  const d=x=>{const q=map.project(x.geometry.coordinates);return Math.hypot(q.x-p.x,q.y-p.y)+(x.layer.id==='near'?6:0)};
   const g=f.sort((a,b)=>d(a)-d(b))[0];
   if(g.layer.id==='sel'){size('half');return}
   if(g.layer.id==='pin'){tap(byKey.get(g.properties.key));return}
+  if(g.layer.id==='near'){tap(nearBy.get(g.properties.key));return}
   const z=await map.getSource('pins').getClusterExpansionZoom(g.properties.cluster_id);
-  follow=false;paintLoc();map.easeTo({center:g.geometry.coordinates,zoom:Math.min(z+.6,17),padding:room(),duration:calm()?0:450});
+  follow=false;paintLoc();go(g.geometry.coordinates,Math.min(z+.6,17),1,450);
  });
+ let settle=0;map.on('moveend',()=>{clearTimeout(settle);settle=setTimeout(loadNear,120)});
  map.on('dragstart',()=>{follow=false;paintLoc();if(panel.dataset.at==='full')size('half')});
 };
 
@@ -292,14 +363,15 @@ const choose=k=>{ // where distances are counted from
  if(k==='me'&&!(me&&near)){locate();return}
  if(k!=='me'&&from==='me'&&!k)turnOff();
  from=k;redo();if(!sel)body.scrollTop=0;drawRings();
- if(k==='me')toMe();else if(k==='base'&&ready&&!day)map.easeTo({center:base().at,zoom:12.3,padding:room(),duration:calm()?0:600});
+ if(k==='me')toMe();else if(k==='base'&&ready&&!day)go(base().at,12.3,1);
 };
 const toMe=()=>{
  if(!me||!near)return;follow=true;paintLoc();if(!ready)return;
+ if(around&&!sel){go(me.at,Math.max(map.getZoom(),15.3),1);return}
  const l=visible().slice().sort((a,b)=>meters(me.at,a.at)-meters(me.at,b.at)),to=sel||l[0];
  // you, with the place you're heading to if it's close enough to share the screen
  if(to&&meters(me.at,to.at)<12000)map.fitBounds(boundsOf([me.at,to.at]),{padding:room(),maxZoom:16,duration:calm()?0:600});
- else map.easeTo({center:me.at,zoom:14.5,padding:room(),duration:calm()?0:600});
+ else go(me.at,14.5,1);
 };
 const stopWatch=()=>{if(watch!==null)gps.clearWatch(watch);watch=null};
 const turnOff=()=>{asked=false;stopWatch();me=null;follow=false;if(from==='me')from=null;drawMe();paintLoc()};
@@ -314,7 +386,7 @@ const startWatch=()=>{
    say(trial?'This is a trial with a made-up position.':'');from='me';drawMe();redo();if(!sel)body.scrollTop=0;toMe();return}
   drawMe();
   if(from==='me'&&(!was||meters(was.at,me.at)>25))redo();
-  if(follow&&ready&&was&&meters(was.at,me.at)>8)map.easeTo({center:me.at,padding:room(),duration:calm()?0:500});
+  if(follow&&ready&&was&&meters(was.at,me.at)>8)go(me.at,map.getZoom(),1,500);
   paintLoc();
  },e=>{
   if(e.code===1){turnOff();say('Location is off for this site. Allow it in your browser\'s settings for this page, then tap the arrow again. Directions still starts from where you are.',1)}
@@ -331,32 +403,37 @@ const locate=()=>{
 $('mloc').onclick=locate;
 
 // ---- days
-$('mdays').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));setDay(a.dataset.k);follow=false;paintLoc();fit(1)});
-$('mfit').onclick=()=>{follow=false;paintLoc();if(panel.dataset.at==='full')size('half');fit(1)};
+$('mdays').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));setDay(a.dataset.k);follow=around&&!!me;paintLoc();around?toNear(1):fit(1)});
+$('mfit').onclick=()=>{if(around){history.replaceState(null,'','#map');setDay('')}follow=false;paintLoc();if(panel.dataset.at==='full')size('half');fit(1)};
 const setDay=k=>{
- day=days.find(d=>d.k.toLowerCase()===k)||null;sel=null;listTop=0;
+ day=days.find(d=>d.k.toLowerCase()===k)||null;around=k==='near';sel=null;listTop=0;
  if(from==='base'&&day&&meters(base().at,inDay(day)[0].at)>30000)from=null;
- [...$('mdays').querySelectorAll('a')].forEach(a=>{const on=a.dataset.k===(day?k:'');on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const u=$('mdays');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
- paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawRings();
+ [...$('mdays').querySelectorAll('a')].forEach(a=>{const on=a.dataset.k===mode();on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const u=$('mdays');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
+ paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawRings();loadNear();
 };
 
 // ---- opened and closed by index.html
 const route=h=>{
  let r=h.replace(/^map-?/,''),o=null,k='';
+ if(r.startsWith('n-'))return {k:mode()||'near',o:nearBy.get(r)||null,find:nearBy.has(r)?'':r};
+ if(r==='near')return {k:r,o:null};
  if(r.endsWith('-i'))r=r.slice(0,-2)
  if(r.startsWith('p-'))o=byKey.get(r)||byId.get(r.slice(2));
  else{o=byKey.get(r)||null;k=o?o.d.k.toLowerCase():r}
  return {k,o:o&&o.at?o:null}};
 const open=h=>{
- const {k,o}=route(h),was=day?day.k.toLowerCase():'',same=shown&&was===k&&!!$('mdays').querySelector('[aria-current]');
+ const {k,o,find}=route(h),was=mode(),same=shown&&was===k&&!!$('mdays').querySelector('[aria-current]');
  shown=true;
  if(!same)setDay(k);else if(!o&&sel){pushed=false;unselect()}
  if(o&&o!==sel){if(ready)select(o,!same);else{sel=o;paint();size('half',false)}}
- const move=()=>{map&&map.resize();if(sel)select(sel,1);else fit()};
- if(!ready)todo=move;else{map.resize();if(!same&&!o)fit()}
+ const move=()=>{map&&map.resize();if(sel)select(sel,1);else if(find)seek(find);else if(around)toNear();else fit()};
+ if(!ready)todo=move;else{map.resize();if(find)seek(find);else if(!same&&!o)around?toNear():fit()}
  size(panel.dataset.at,same);
  if(asked&&watch===null)startWatch();
 };
+// A link to one of the places around, opened fresh: go there, then find it in the map's list
+const seek=async r=>{const [y,x]=r.slice(2).split('~')[0].split(',').map(Number);if(!isFinite(x)||!isFinite(y))return;
+ go([x,y],16);await loadNear();const o=nearBy.get(r);if(o&&location.hash==='#map-'+r)select(o,1)};
 const close=()=>{shown=false;pushed=false;stopWatch();paintLoc()};
 document.addEventListener('visibilitychange',()=>{if(!shown||!asked)return;document.hidden?stopWatch():watch===null&&startWatch()});
 
@@ -369,7 +446,7 @@ const boot=()=>going=going||(async()=>{
  await need('link',{rel:'stylesheet',href:'lib/maplibre-gl.css'}).catch(()=>0);
  say('Tap a pin or a place in the list for details.');
 })();
-window.tripMap={pinPic,open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
+window.tripMap={pinPic,nearPic,open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
  if(!map&&!start.done){start.done=1;await need('script',{src:'lib/maplibre-gl.js'}).catch(()=>0);start()}},
  close,items,byKey};
 }
