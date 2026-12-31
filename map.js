@@ -167,7 +167,7 @@ const fit=slow=>{if(ready)map.fitBounds(boundsOf(frame()),{padding:room(),maxZoo
 const start=async()=>{
  const style=await readStyle();
  try{map=new maplibregl.Map({container:'mapbox',style,center:[139.76,35.69],zoom:11,minZoom:5,maxZoom:19,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:150})}
- catch(err){console.warn(err);say('This browser can\'t draw the map. Swipe the places below, and Directions still opens Google Maps.',1);return}
+ catch(err){console.warn(err);if(/debug/.test(location.search)){say('Map error: '+String(err&&err.message||err).slice(0,300),1);return}say('This browser can\'t draw the map. Swipe the places below, and Directions still opens Google Maps.',1);return}
  map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
  map.addControl(new maplibregl.AttributionControl({compact:true}),'top-left');
  map.on('styleimagemissing',e=>{if(!map.hasImage(e.id))map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
