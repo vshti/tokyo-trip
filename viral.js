@@ -1,4 +1,4 @@
-// Places that went viral, for Nearby on the map. None of them is in the days.
+// Places that went viral, for Viral on the map. None of them is in the days.
 // One line each: Google place id, position (Overture Maps), name, name on the sign, type, area, what it is, what went viral and when,
 // a link to the post or article, then line, hours, cost, booking and a tip where known. "count" is the page the view numbers were read on.
 // Posts and view numbers were read on December 31, 2026.
@@ -50,7 +50,7 @@ window.VIRAL=[
 {"id":"ChIJY-do8UWLGGARigu1QkQVVSk","lat":35.64725,"lng":139.70173,"n":"Gohanya Isshin Daikanyama","j":"ごはんや一芯 代官山","type":"food","area":"Daikanyama","what":"Basement rice restaurant with good set lunches and free rice refills.","went":"A video has 580,000 views on TikTok.","when":"July 2023","url":"https://www.tiktok.com/@salty_gourmets/video/7256335179264888065","by":"TikTok","line":"Up to an hour at lunch.","hours":"11:30 AM to 2 PM and 5 to 11 PM","cost":"Lunch about ¥1,200","book":"Dinner only","count":"https://buzz-spot.com/shop/bs1122/"},
 {"id":"ChIJ0YIlOSmNGGARNvUq2_y70Rk","lat":35.69906,"lng":139.69761,"n":"Chiisana Curry-ya","j":"牛すじカレー 小さなカレー家","type":"food","area":"Okubo","what":"Tiny counter that has served cheap beef-tendon curry since 2000.","went":"A video has 1.3 million views on TikTok.","when":"November 2024","url":"https://www.tiktok.com/@meiten_gourmet/video/7435205166946897170","by":"TikTok","line":"A line every lunch. Come right at 11.","hours":"Mon, Tue, Thu and Fri 11 AM to about 1 PM","cost":"About ¥650. Cash only.","count":"https://buzz-spot.com/shop/bs230/"}
 ];
-// Areas people tag their food videos with, and where each one is (roughly its station). Nearby uses the closest one for its TikTok and YouTube links.
+// Areas people tag their food videos with, and where each one is (roughly its station). Viral uses the closest one for its TikTok and YouTube links.
 window.VIRALAREAS=[
 ["Asakusabashi","浅草橋",35.6974,139.7856],
 ["Kuramae","蔵前",35.7031,139.7906],

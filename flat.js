@@ -10,8 +10,8 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
  const src={},paint={},on={},g=L.layerGroup().addTo(m);let seen=[],groups=[];
  const feats=id=>{const d=src[id];return !d?[]:d.type==='FeatureCollection'?d.features:[d]};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:cls==='viral'?500:cls==='near'?-1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
- const pics={},pin=p=>{const [w,t,n]=p.img.split('|');const k=w+t+n;pics[k]=pics[k]||(w==='near'?tripMap.nearPic(t):tripMap.pinPic(t,n)).toDataURL();return `<img src="${pics[k]}" alt="">`};
+ const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:cls==='viral'?500:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
+ const pics={},pin=p=>{const [,t,n]=p.img.split('|');const k=t+n;pics[k]=pics[k]||tripMap.pinPic(t,n).toDataURL();return `<img src="${pics[k]}" alt="">`};
  // pins closer than this many pixels share one circle
  const cluster=(l,z)=>{const out=[];l.forEach(f=>{const p=m.project(ll(f.geometry.coordinates),z+Z),near=z<15&&out.find(c=>Math.hypot(c.p.x-p.x,c.p.y-p.y)<34);near?near.l.push(f):out.push({p,l:[f]})});return out};
  const label=l=>{const q=l.map(f=>f.properties);if(!q[0].dm)return l.length;const n=q.map(p=>p.lo),lo=Math.min(...n),hi=Math.max(...n),one=q.reduce((a,p)=>a+p.one,0);return lo===hi?lo:one===hi-lo+1?lo+'–'+hi:lo+'+'};
@@ -22,12 +22,6 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
   feats('line').forEach(f=>{const c=f.geometry.coordinates.map(ll);[['#14161a',7],[paint['line/line-color'],4]].forEach(([color,weight])=>L.polyline(c,{color,weight,interactive:false}).addTo(g))});
   feats('ringn').forEach(f=>put(f.geometry.coordinates,40,'',f.properties.n,'ring'));
   const z=api.getZoom(),names=z>=14,chosen=feats('sel')[0];
-  // places around: small, and thinned out where they would touch
-  const took=[],size=m.getSize();
-  feats('near').slice().sort((a,b)=>a.properties.rank-b.properties.rank).forEach(f=>{const q=api.project(f.geometry.coordinates);
-   if(q.x<-20||q.y<-20||q.x>size.x+20||q.y>size.y+20||took.some(p=>Math.abs(p.x-q.x)<24&&Math.abs(p.y-q.y)<24)||chosen&&chosen.properties.key===f.properties.key)return;
-   took.push(q);const tall=z>=16.5&&!took.some(p=>p!==q&&Math.abs(p.x-q.x)<80&&Math.abs(p.y-q.y)<44);
-   put(f.geometry.coordinates,24,pin(f.properties),tall?f.properties.n:'','near');seen.push({layer:{id:'near'},geometry:f.geometry,properties:f.properties})});
   cluster(feats('pins'),z).forEach(c=>{
    if(c.l.length<2){const f=c.l[0],p=f.properties;if(chosen&&chosen.properties.key===p.key)return;put(f.geometry.coordinates,46,pin(p),names?p.n:'');seen.push({layer:{id:'pin'},geometry:f.geometry,properties:p});return}
    const at=[0,1].map(i=>c.l.reduce((a,f)=>a+f.geometry.coordinates[i],0)/c.l.length);
@@ -52,6 +46,6 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
   fitBounds([a,b],{padding:p,maxZoom,duration}){m.fitBounds([ll(a),ll(b)],{paddingTopLeft:[p.left,p.top],paddingBottomRight:[p.right,p.bottom],maxZoom:Math.round(maxZoom+Z),animate:!!duration})},
   queryRenderedFeatures([a,b]){const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return seen.filter(f=>{const q=api.project(f.geometry.coordinates);return Math.hypot(q.x-x,q.y-y)<28})}
  };
- m.on('zoomend',soon);m.on('moveend',()=>{if((src.near||{features:[]}).features.length)soon();fire('moveend')});m.on('dragstart',()=>fire('dragstart'));m.on('click',e=>fire('click',{point:e.containerPoint}));
+ m.on('zoomend',soon);m.on('moveend',()=>fire('moveend'));m.on('dragstart',()=>fire('dragstart'));m.on('click',e=>fire('click',{point:e.containerPoint}));
  setTimeout(()=>{fire('load');fire('idle')});
  return api};
