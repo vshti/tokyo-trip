@@ -8,6 +8,7 @@
 //             #map-viral      every place, with the viral ones (viral.js) turned on. #map-near is its old address
 //             #map-v-PLACEID  one of those
 // Viral is a layer: it stays on or off while you change days, and lies under the trip's own places.
+// Near me turns it on and lists only the viral places, nearest to you first.
 //
 // Your location is used in this browser only. This page never saves it or sends it anywhere.
 // The TikTok and YouTube links under Viral are plain links with an area's or a place's name in them, opened only when tapped.
@@ -98,7 +99,7 @@ const icon={
  walk:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.500"/><path d="M12.500 8.500 11 14l3.500 3L16 21.500M11 14l-1.500 4L7 21.500M12.500 8.500 9 10.500 8 14M12.500 8.500 15 12l3 1"/></svg>'};
 const box=$('map');
 box.innerHTML=`<div id="mapbox"></div>
-<div class="mtopbar"><ul id="mtypes" aria-label="Kind of place">${Object.entries(TYPES).map(([k,[n]])=>`<li${k==='viral'?' class="mvl"':''}><button type="button" data-t="${k}" aria-pressed="false">${dot(k)}${n}</button></li>`).join('')}</ul>
+<div class="mtopbar"><ul id="mtypes" aria-label="Kind of place">${Object.entries(TYPES).map(([k,[n]])=>`<li${k==='viral'?' class="mvl"':''}><button type="button" data-t="${k}" aria-pressed="false">${dot(k)}${n}</button>${k==='viral'?`<button type="button" id="mnear" aria-pressed="false" aria-label="Viral places near me"><i class="td" style="background:${ME};color:#fff">${icon.me}</i>Near me</button>`:''}</li>`).join('')}</ul>
 <div class="mtools"><button id="mloc" type="button" aria-pressed="false" aria-label="Where am I?">${icon.me}</button><button id="mfit" type="button" aria-label="Show everything">${icon.fit}</button></div>
 <p id="mmsg" role="status"></p></div>
 <section id="mpanel" data-at="half" aria-labelledby="mtitle"><div id="mhead"><button id="mgrip" type="button" aria-label="Make the list bigger"></button><div class="mname"><div><h2 id="mtitle" tabindex="-1"></h2><p id="msub"></p></div><button class="mx" type="button" aria-label="Close" hidden>${icon.x}</button></div></div>
@@ -109,7 +110,7 @@ let msgT=0;
 const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},7000)};
 
 // ---- what is shown now
-let day=null,viralOn=false,everyViral=false,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0,zoomedIn=false;
+let day=null,viralOn=false,everyViral=false,nearMe=false,noMe='',type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0,zoomedIn=false;
 const mode=()=>day?day.k.toLowerCase():'';
 const here=()=>'#map'+(day?'-'+mode():viralOn?'-viral':'');
 const addr=o=>o?'#map-'+(o.viral||day||o.extra?o.key:'p-'+o.id):here();
@@ -138,12 +139,13 @@ const row=(o,time)=>{const f=howFar(o);
 const leg=o=>o.next?`<li class="ml">${o.next.m==='walking'?icon.walk:glyph('station')}<span>${o.next.t}</span></li>`:'';
 const head2=t=>`<li class="mh"><h3>${t}</h3></li>`;
 const list=()=>{
+ if(nearMe){nearList();return}
  const l=visible(),p=origin();
  $('mtitle').textContent=day?dayName(day):type?TYPES[type][0]:'All places';
  $('msub').textContent=day?about(day)+(type?` (${TYPES[type][0].toLowerCase()} only)`:''):`${l.length} places${viralOn?` and ${viralNow().length} viral`:''}${p?', nearest first':''}`;
  const canBase=!day||meters(base().at,inDay(day)[0].at)<30000;
  const by=[['me','Me'],...(canBase?[['base','Asakusabashi']]:[])];
- let h=`<div class="mfrom"><span id="mfl">Distance from</span>${by.map(([k,t])=>`<button type="button" data-from="${k}" aria-describedby="mfl" aria-pressed="${from===k}">${t}</button>`).join('')}</div>${viralOn&&!day&&!p?viralPart():''}<ul class="mlist">`;
+ let h=(viralOn?liveBox():'')+`<div class="mfrom"><span id="mfl">Distance from</span>${by.map(([k,t])=>`<button type="button" data-from="${k}" aria-describedby="mfl" aria-pressed="${from===k}">${t}</button>`).join('')}</div>${viralOn&&!day&&!p?viralPart():''}<ul class="mlist">`;
  if(day)h+=l.map(o=>row(o,o.alt?'':o.h)+(type?'':(()=>{const n=l[l.indexOf(o)+1];return o.alt||!(n&&n.alt)?leg(o.alt?byKey.get(o.key.slice(0,-1)):o):''})())).join('');
  else if(p)h+=byFar(p,viralOn?l.concat(viralNow()):l).map(([m,o])=>o.viral?viralRow(o,howFar(o)||far(m)):row(o)).join('');
  else{
@@ -151,7 +153,7 @@ const list=()=>{
   const g=new Map();l.filter(o=>o.extra).forEach(o=>{const k=o.zone?o.zone[1]:'More';g.has(k)?g.get(k).push(o):g.set(k,[o])});
   g.forEach((s,k)=>h+=head2('More in '+k)+s.map(o=>row(o)).join(''));
  }
- body.innerHTML=h+'</ul>'+(l.length?'':`<p class="mnone">None of your places here are of this kind. Tap the button at the top again to see everything.</p>`)+(viralOn&&day?viralPart():viralOn&&p?liveRow(p):'');
+ body.innerHTML=h+'</ul>'+(l.length?'':`<p class="mnone">None of your places here are of this kind. Tap the button at the top again to see everything.</p>`)+(viralOn&&day?viralPart():'');
 };
 // ---- places that went viral (viral.js). They are in no day. Viral puts them on the map around whatever is shown
 let virals=[];
@@ -159,7 +161,7 @@ const viralBy=new Map(); // by key
 const eye=()=>{const p=room(),c=map.unproject([(box.clientWidth+p.left-p.right)/2,(box.clientHeight+p.top-p.bottom)/2]);return [c.lng,c.lat]};
 const readViral=()=>{virals=(window.VIRAL||[]).filter(v=>!byId.has(v.id)).map(v=>{
   const o={key:'v-'+v.id,id:v.id,viral:1,extra:1,type:'viral',like:v.type,at:[v.lng,v.lat],p:[v.j||v.n,v.id],name:v.n,n:esc(v.n),sign:v.j?esc(v.j):'',w:esc(v.what),v};
-  viralBy.set(o.key,o);return o})};
+  if(v.photo)photos[v.id]=v.photo;viralBy.set(o.key,o);return o})};
 const viralNow=()=>virals.filter(o=>!type||o.like===type); // the kinds at the top count for these too
 const byFar=(p,l)=>l.map(o=>[meters(p,o.at),o]).sort((a,b)=>a[0]-b[0]);
 const drawViral=()=>{if(ready)put('viral',viralOn?some(viralNow().map(o=>pt(o.at,{key:o.key,img:'pin|viral|',n:o.name}))):none)};
@@ -168,7 +170,9 @@ const out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}<
 const tag=t=>'https://www.tiktok.com/tag/'+encodeURIComponent(t),tube=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t);
 const areaAt=p=>{const l=(window.VIRALAREAS||[]).map(a=>[meters(p,[a[3],a[2]]),a]).sort((a,b)=>a[0]-b[0])[0];return l&&l[0]<12000?l[1]:null};
 const liveRow=p=>{const a=p&&areaAt(p);if(!a)return '';const [en,ja]=a;
- return `<div class="mlive"><h3>On TikTok now: ${esc(en)}</h3><p>${out(tag(ja+'グルメ'),'Food')}${out(tag(ja+'カフェ'),'Cafes')}${out(tag(en.toLowerCase().replace(/[^a-z]/g,'')),'In English')}${out(tube(ja+' グルメ'),'YouTube')}</p></div>`};
+ return `<p class="mlive"><b>Search ${esc(en)}</b>${out(tag(ja+'グルメ'),'TikTok food')}${out(tag(ja+'カフェ'),'TikTok cafes')}${out(tag(en.toLowerCase().replace(/[^a-z]/g,'')),'TikTok in English')}${out(tube(ja+' グルメ'),'YouTube')}</p>`};
+// These follow the map: the area around you under Near me, else the area in the middle of the map
+const liveBox=()=>`<div class="mlb">${liveRow(nearMe&&fromMe()?me.at:ready?eye():day?inDay(day)[0].at:base().at)}</div>`;
 const videosOf=t=>`<p class="mvids">Videos of it: ${out('https://www.tiktok.com/search?q='+encodeURIComponent(t),'TikTok')} ${out(tube(t),'YouTube')}</p>`;
 // ---- clips. Pictures of YouTube clips come from YouTube's own address. TikTok's and Instagram's stop working after a while, so those get a plain card
 const BY={yt:['YouTube','#c4302b'],tt:['TikTok','#111111'],ig:['Instagram','#a02c7d']};
@@ -180,28 +184,44 @@ const PLAY='<i class="mpl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fil
 const snap=(c,big)=>`<span class="msn${c.s?' up':''}"><img src="${still(c,big)}" width="${big?480:320}" height="${big?360:180}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""></span>`;
 const pictured=o=>(o.v.clips||[]).find(c=>c.p==='yt');
 const clipRow=o=>{const l=o.v.clips||[];if(!l.length)return '';
- return `<div class="mplay" hidden></div><ul class="mclips" aria-label="Clips of ${o.n}">${l.map((c,i)=>`<li><button type="button" data-clip="${i}" aria-label="Play: ${esc(c.t)}, on ${BY[c.p][0]}${c.v?', '+viewsOf(c):''}"><span class="mth" style="--b:${BY[c.p][1]}">${c.p==='yt'?snap(c,1):`<b>${BY[c.p][0]}</b>`}${PLAY}</span><b>${esc(c.t)}</b><span>${viewsOf(c)}${viewsOf(c)?'<br>':''}${c.p==='yt'?`${esc(c.by)} on YouTube`:c.by?`${esc(c.by)} on TikTok`:'On '+BY[c.p][0]}${c.ad?'. Marked as a promotion':''}</span></button></li>`).join('')}</ul>`};
+ return `<div class="mplay" hidden></div><ul class="mclips" aria-label="Clips of ${o.n}">${l.map((c,i)=>[c,i]).sort((a,b)=>(b[0].p==='yt')-(a[0].p==='yt')).map(([c,i])=>`<li><button type="button" data-clip="${i}" aria-label="Play: ${esc(c.t)}, on ${BY[c.p][0]}${c.v?', '+viewsOf(c):''}"><span class="mth" style="--b:${BY[c.p][1]}">${c.p==='yt'?snap(c,1):`<b>${BY[c.p][0]}</b>`}${PLAY}</span><b>${esc(c.t)}</b><span>${viewsOf(c)}${viewsOf(c)?'<br>':''}${c.p==='yt'?`${esc(c.by)} on YouTube`:c.by?`${esc(c.by)} on TikTok`:'Instagram. It may open there to play'}${c.ad?'. Marked as a promotion':''}</span></button></li>`).join('')}</ul>`};
 // Only now does anything of the player's own site load
 const playClip=(o,i)=>{const c=o.v.clips[i],x=body.querySelector('.mplay');if(!c||!x)return;
- x.hidden=false;x.className='mplay '+(c.p==='yt'&&!c.s?'wide':c.p);
+ x.hidden=false;x.className='mplay '+(c.p==='yt'?c.s?'':'wide':c.p==='ig'?'insta':'');
  x.innerHTML=`<iframe src="${player(c)}" title="${esc(c.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>${out(watch2(c),'Open in '+BY[c.p][0])}<button type="button" data-stop="1">Close the clip</button></p>`;
  [...body.querySelectorAll('[data-clip]')].forEach(b=>b.setAttribute('aria-current',+b.dataset.clip===i));
  size('full');x.scrollIntoView({block:'start',behavior:calm()?'auto':'smooth'})};
 const stopClip=()=>{const x=body.querySelector('.mplay');if(!x)return;x.innerHTML='';x.hidden=true;[...body.querySelectorAll('[data-clip]')].forEach(b=>b.removeAttribute('aria-current'))};
 
-const viralRow=(o,f)=>{const c=pictured(o),top=(o.v.clips||[])[0];
- return `<li class="mr vr"><button type="button" data-key="${o.key}">${c?`<span class="mpic">${snap(c)}${dot('viral')}</span>`:dot('viral')}<span class="mt"><b>${o.n}</b><span><strong>${f}</strong>${top&&top.v?` · ${top.v} views`:''}<br>${o.w}</span></span></button></li>`};
+const viralRow=(o,f,go)=>{const c=pictured(o),top=(o.v.clips||[])[0];
+ return `<li class="mr vr"><button type="button" data-key="${o.key}">${c?`<span class="mpic">${snap(c)}${dot('viral')}</span>`:dot('viral')}<span class="mt"><b>${o.n}</b><span><strong>${f}</strong>${top&&top.v?` · ${top.v} views`:''}<br>${o.w}</span></span></button>${go?`<a class="mgo" href="${goLink(o)}" target="_blank" rel="noopener" aria-label="Directions to ${o.n}">${icon.go}</a>`:''}</li>`};
+// Near me: from where you are, or from the middle of the map while your place isn't known
+const fromMe=()=>from==='me'&&me&&near;
+const nearList=()=>{const mine=fromMe(),p=mine?me.at:ready?eye():base().at,l=byFar(p,viralNow());
+ $('mtitle').textContent=mine?'Viral near you':'Viral near the middle of the map';
+ $('msub').textContent=`${l.length} places${type?` (${TYPES[type][0].toLowerCase()} only)`:''}, nearest first`;
+ body.innerHTML=liveBox()+(mine?'':`<p class="note mfall">${noMe||'Looking for you. Until then, distances are from the middle of the map.'}</p>`)
+  +(l.length?`<ul class="mlist">${l.map(([m,o])=>viralRow(o,mine?howFar(o):far(m),1)).join('')}</ul>`:`<p class="mnone">${virals.length?'No viral places of this kind.':'The viral places didn\'t load. Check your connection and open the map again.'}</p>`)};
+const fitNear=()=>{const l=byFar(me.at,viralNow()).slice(0,4).map(x=>x[1].at);map.fitBounds(boundsOf([me.at,...l]),{padding:room(),maxZoom:15.5,duration:calm()?0:600})};
+const paintNear=()=>$('mnear').setAttribute('aria-pressed',nearMe);
+const lost=t=>{noMe=t+' So distances here are from the middle of the map. Move the map to look around.';if(nearMe&&!sel)redo()};
+const goNear=on=>{
+ nearMe=on;noMe='';if(on&&!viralOn)setViral(true);if(!on)from=null;paintNear();
+ if(sel){pushed=false;sel=null;drawSel()}history.replaceState(null,'',here());
+ if(on&&me&&near)from='me';
+ paint();body.scrollTop=0;size('half');drawRings();
+ if(on)me&&near?toMe():locate()};
 const NEARDAY=2000,FIRST=8;
 // The stop of a day that a viral place is closest to
 const byStop=(o,s)=>s.map(x=>[meters(x.at,o.at),x]).sort((a,b)=>a[0]-b[0])[0];
 const fromStop=([m,x])=>`${x.alt?'':`Stop ${x.i}, `}${plain(x.n)}: ${m<LONGWALK?walk(m)+' min walk':far(m)}`;
 const viralPart=()=>{
- let l,t,p;
- if(day){const s=inDay(day);l=viralNow().map(o=>[byStop(o,s),o]).filter(x=>x[0][0]<=NEARDAY).sort((a,b)=>a[0][0]-b[0][0]).map(([a,o])=>[fromStop(a),o]);t='Viral near this day';p=l.length?l[0][1].at:s[0].at}
- else{p=ready?eye():base().at;l=byFar(p,viralNow()).map(([m,o])=>[esc(o.v.area),o]);t=ready?'Viral, nearest to the middle of the map':'Viral places'}
+ let l,t;
+ if(day){const s=inDay(day);l=viralNow().map(o=>[byStop(o,s),o]).filter(x=>x[0][0]<=NEARDAY).sort((a,b)=>a[0][0]-b[0][0]).map(([a,o])=>[fromStop(a),o]);t='Viral near this day'}
+ else{l=byFar(ready?eye():base().at,viralNow()).map(([m,o])=>[esc(o.v.area),o]);t=ready?'Viral, nearest to the middle of the map':'Viral places'}
  const few=everyViral?l:l.slice(0,FIRST);
  return `<h3 class="mvh">${t}</h3>${l.length?`<ul class="mlist">${few.map(([f,o])=>viralRow(o,f)).join('')}</ul>${few.length<l.length?`<button type="button" class="btn alt mall" data-all="1">Show all ${l.length} viral places</button>`:''}`
-  :`<p class="mnone">${!virals.length?'The viral places didn\'t load. Check your connection and open the map again.':day?`No viral ${type?TYPES[type][0].toLowerCase():'places'} within ${NEARDAY/1000} km of this day's stops.`:'No viral places of this kind.'}</p>`}${liveRow(p)}${day?'':'<h3 class="mvh">Your places</h3>'}`;
+  :`<p class="mnone">${!virals.length?'The viral places didn\'t load. Check your connection and open the map again.':day?`No viral ${type?TYPES[type][0].toLowerCase():'places'} within ${NEARDAY/1000} km of this day's stops.`:'No viral places of this kind.'}</p>`}${day?'':'<h3 class="mvh">Your places</h3>'}`;
 };
 // A place that went viral. Its words come from viral.js
 const viralDetail=o=>{
@@ -254,12 +274,13 @@ body.addEventListener('click',e=>{
  if(b.dataset.key)tap(byKey.get(b.dataset.key)||viralBy.get(b.dataset.key))});
 const showType=t=>{type=t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='viral'?viralOn:x.dataset.t===type))};
 // Viral on or off, remembered until the browser tab closes
-const setViral=on=>{viralOn=on;try{on?sessionStorage.setItem('viral',1):sessionStorage.removeItem('viral')}catch{}showType(type);drawViral()};
+const setViral=on=>{viralOn=on;if(!on&&nearMe){nearMe=false;from=null;paintNear();drawRings()}try{on?sessionStorage.setItem('viral',1):sessionStorage.removeItem('viral')}catch{}showType(type);drawViral()};
 $('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='mnear'){goNear(!nearMe);return}
  const v=b.dataset.t==='viral';v?setViral(!viralOn):showType(type===b.dataset.t?'':b.dataset.t);
  if(sel){pushed=false;sel=null}history.replaceState(null,'',here());
  paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();
- if(!v){drawViral();fit(1);return} // Viral leaves the map where it is
+ if(!v){drawViral();nearMe&&fromMe()&&viralNow().length?fitNear():nearMe||fit(1);return} // Viral leaves the map where it is
  const h=viralOn&&day&&body.querySelector('.mvh');if(h)say(body.querySelector('.vr')?'Viral places are on the map, and in the list under the stops.':'No viral places near this day. They\'re on the map elsewhere.')});
 
 // the part of the map that the panel doesn't cover
@@ -354,7 +375,7 @@ const start=async()=>{
  map.on('styleimagemissing',e=>{if(map.hasImage(e.id))return;const [k,t,n]=e.id.split('|');if(k==='pin'&&TYPES[t])map.addImage(e.id,drawPin(t,n),{pixelRatio:3});else map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
  let slow=setTimeout(()=>say('The street map is slow to load. Your places still work below.'),12000);
  map.once('idle',()=>clearTimeout(slow));
- map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawViral();drawMe();const t=todo;todo=null;t&&t();if(viralOn&&!day&&!sel)redo()});
+ map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawViral();drawMe();const t=todo;todo=null;t&&t();if(nearMe&&fromMe())toMe();if(viralOn&&(nearMe||!day)&&!sel)redo()});
  map.on('click',async e=>{
   const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','viral','pin','group']});
   if(!f.length){if(sel)shut();return}
@@ -366,7 +387,7 @@ const start=async()=>{
   const z=await map.getSource('pins').getClusterExpansionZoom(g.properties.cluster_id);
   follow=false;paintLoc();go(g.geometry.coordinates,Math.min(z+.6,17),1,450);
  });
- let settle=0,dragged=false;map.on('moveend',()=>{clearTimeout(settle);settle=setTimeout(()=>{if(shown&&viralOn&&!day&&!sel&&!origin()){redo();if(dragged)body.scrollTop=0}dragged=false},120)}); // viral ones nearest first, from where the map is now
+ let settle=0,dragged=false;map.on('moveend',()=>{clearTimeout(settle);settle=setTimeout(()=>{if(shown&&viralOn&&!sel&&(nearMe?!fromMe():!day&&!origin())){redo();if(dragged)body.scrollTop=0}else if(shown&&viralOn&&!sel){const x=body.querySelector('.mlb');if(x)x.outerHTML=liveBox()}dragged=false},120)}); // viral ones nearest first, from where the map is now
  map.on('dragstart',()=>{dragged=true;follow=false;paintLoc();if(panel.dataset.at==='full')size('half')});
 };
 
@@ -385,6 +406,7 @@ const choose=k=>{ // where distances are counted from
 };
 const toMe=()=>{
  if(!me||!near)return;follow=true;paintLoc();if(!ready)return;
+ if(nearMe&&!sel&&viralNow().length){fitNear();return}
  const l=byFar(me.at,viralOn&&!day?visible().concat(viralNow()):visible()).map(x=>x[1]),to=sel||l[0];
  // you, with the place you're heading to if it's close enough to share the screen
  if(to&&meters(me.at,to.at)<12000)map.fitBounds(boundsOf([me.at,to.at]),{padding:room(),maxZoom:16,duration:calm()?0:600});
@@ -399,21 +421,21 @@ const startWatch=()=>{
   const d=Math.min(...allPlaces().map(o=>meters(me.at,o.at)));near=d<AWAY;
   if(first){
    first=false;
-   if(!near){say(`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so this starts working once you're in Japan.`);turnOff();return}
+   if(!near){say(`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so this starts working once you're in Japan.`);turnOff();lost(`You're about ${Math.round(d/1000).toLocaleString('en')} km away. Once you're in Japan, this starts from where you are.`);return}
    say(trial?'This is a trial with a made-up position.':'');from='me';drawMe();redo();if(!sel)body.scrollTop=0;toMe();return}
   drawMe();
   if(from==='me'&&(!was||meters(was.at,me.at)>25))redo();
   if(follow&&ready&&was&&meters(was.at,me.at)>8)go(me.at,map.getZoom(),1,500);
   paintLoc();
  },e=>{
-  if(e.code===1){turnOff();say('Location is off for this site. Allow it in your browser\'s settings for this page, then tap the arrow again. Directions still starts from where you are.',1)}
-  else if(!me)say(e.code===3?'Still looking for you. It can take a while indoors or underground.':'Your phone can\'t find its location right now. Check that location is on.');
+  if(e.code===1){turnOff();say('Location is off for this site. Allow it in your browser\'s settings for this page, then tap the arrow again. Directions still starts from where you are.',1);lost('Location is off for this page.')}
+  else if(!me){lost('Your phone hasn\'t found you yet.');say(e.code===3?'Still looking for you. It can take a while indoors or underground.':'Your phone can\'t find its location right now. Check that location is on.')}
   paintLoc();
  },{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
  paintLoc();
 };
 const locate=()=>{
- if(!gps||!isSecureContext){say('This browser can\'t share your location. Directions still starts from where you are.');return}
+ if(!gps||!isSecureContext){say('This browser can\'t share your location. Directions still starts from where you are.');lost('This browser can\'t share your location.');return}
  if(watch===null){asked=true;follow=true;say('');startWatch();return}
  if(me&&near){if(from!=='me'){from='me';redo();drawRings()}toMe()}
 };
@@ -423,7 +445,7 @@ $('mloc').onclick=locate;
 $('mdays').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));setDay(a.dataset.k);history.replaceState(null,'',here());follow=false;paintLoc();fit(1)});
 $('mfit').onclick=()=>{follow=false;paintLoc();if(panel.dataset.at==='full')size('half');fit(1)};
 const setDay=k=>{
- day=days.find(d=>d.k.toLowerCase()===k)||null;sel=null;listTop=0;everyViral=false;
+ day=days.find(d=>d.k.toLowerCase()===k)||null;sel=null;listTop=0;everyViral=false;if(nearMe){nearMe=false;paintNear()}
  if(from==='base'&&day&&meters(base().at,inDay(day)[0].at)>30000)from=null;
  [...$('mdays').querySelectorAll('a')].forEach(a=>{const on=a.dataset.k===mode();on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const u=$('mdays');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
  paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawViral();drawRings();

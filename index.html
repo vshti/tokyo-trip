@@ -133,7 +133,7 @@ a.tag{min-height:44px;border-radius:22px;padding-inline:16px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:18px 0 40px;margin-top:20px}
 @media(min-width:700px){h1{font-size:52px}.head h1{font-size:40px}}
 </style>
-<link rel="stylesheet" href="map.css?v=282f35de">
+<link rel="stylesheet" href="map.css?v=a7a76d1a">
 </head>
 <body>
 <nav class="top" aria-label="Days and areas"><ul id="tabs"></ul><div class="ar"><b id="arl">Areas</b><ul id="atabs" aria-labelledby="arl"></ul></div></nav>
@@ -775,7 +775,7 @@ addEventListener('scroll',()=>{if(cur)pos[cur]=scrollY},{passive:true});
 // The map's own code loads the first time it is opened
 window.TRIP={days,food,quiet,sights,addedIds,anime,zones,photos,videos,pic,vid,esc,place,dir,H};
 let mapCode=null;
-const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=282f35de';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
+const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=a7a76d1a';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
  mapCode.then(()=>tripMap.open(h)).catch(()=>0)};
 // The top bar steps aside while reading down, and comes back on the way up
 let last=0;
