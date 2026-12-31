@@ -18,7 +18,7 @@ html.onmap,html.onmap body{overflow:hidden;overscroll-behavior:none}
 html.onmap nav.top,html.onmap footer{display:none}
 .mv{position:fixed;inset:0 0 calc(var(--barh) + env(safe-area-inset-bottom));z-index:10;background:var(--know);overflow:hidden}
 .mv[hidden]{display:none}
-#map{--ph:46%;--me:#1457b8}
+#map{--ph:50%;--me:#1457b8}
 #mapbox{position:absolute;inset:0;font:inherit;isolation:isolate}
 #mapbox canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #mapbox .maplibregl-ctrl-attrib{font-size:12px;color:#14161a}

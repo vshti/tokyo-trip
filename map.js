@@ -104,7 +104,7 @@ let msgT=0;
 const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},7000)};
 
 // ---- what is shown now
-let day=null,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0;
+let day=null,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0,zoomedIn=false;
 const here=()=>'#map'+(day?'-'+day.k.toLowerCase():'');
 const addr=o=>o?'#map-'+(day||o.extra?o.key:'p-'+o.id):here();
 const num=o=>o.extra?'':day?(o.alt?'or':String(o.i)):o.d.k.length<2?o.d.k:'';
@@ -113,7 +113,7 @@ const visible=()=>(day?inDay(day):allPlaces()).filter(inType);
 
 // ---- the panel: low, half or full
 const SIZES=['low','half','full'];
-const heights=()=>{const h=box.clientHeight,low=$('mhead').offsetHeight+(sel?0:$('mdays').offsetHeight);return {low:low+4,half:Math.max(Math.round(h*(sel?.52:.46)),Math.min(low+150,h*.7)),full:h-64}};
+const heights=()=>{const h=box.clientHeight,low=$('mhead').offsetHeight+(sel?0:$('mdays').offsetHeight);return {low:low+4,half:Math.max(Math.round(h*(sel?.54:.5)),Math.min(low+150,h*.7)),full:h-64}};
 const size=(at,slow=true)=>{panel.dataset.at=at;panel.classList.toggle('still',!slow);const h=heights()[at];box.style.setProperty('--ph',h+'px');
  $('mgrip').setAttribute('aria-label',at==='full'?'Make the list smaller':'Make the list bigger')};
 const step=n=>size(SIZES[Math.max(0,Math.min(2,SIZES.indexOf(panel.dataset.at)+n))]);
@@ -136,7 +136,7 @@ const list=()=>{
  $('mtitle').textContent=day?dayName(day):type?TYPES[type][0]:'All places';
  $('msub').textContent=day?about(day)+(type?` (${TYPES[type][0].toLowerCase()} only)`:''):`${l.length} places${p?', nearest first':''}`;
  const canBase=!day||meters(base().at,inDay(day)[0].at)<30000;
- const by=[['me','Me'],...(canBase?[['base',H[0]]]:[])];
+ const by=[['me','Me'],...(canBase?[['base','Asakusabashi']]:[])];
  let h=`<div class="mfrom"><span id="mfl">Distance from</span>${by.map(([k,t])=>`<button type="button" data-from="${k}" aria-describedby="mfl" aria-pressed="${from===k}">${t}</button>`).join('')}</div><ul class="mlist">`;
  if(day)h+=l.map(o=>row(o,o.alt?'':o.h)+(type?'':(()=>{const n=l[l.indexOf(o)+1];return o.alt||!(n&&n.alt)?leg(o.alt?byKey.get(o.key.slice(0,-1)):o):''})())).join('');
  else if(p)h+=l.map(o=>[meters(p,o.at),o]).sort((a,b)=>a[0]-b[0]).map(x=>row(x[1])).join('');
@@ -161,11 +161,12 @@ const paint=()=>{panel.classList.toggle('one',!!sel);closer.hidden=!sel;sel?deta
 
 // ---- choosing a place, and going back to the list
 const select=(o,zoom)=>{
+ zoomedIn=!!zoom;
  if(!sel)listTop=body.scrollTop;
  sel=o;follow=false;paint();body.scrollTop=0;size('half');drawSel();paintLoc();
  if(ready)map.easeTo({center:o.at,zoom:zoom?Math.max(15.5,map.getZoom()):Math.max(map.getZoom(),14.5),padding:room(),duration:calm()||zoom?0:450});
 };
-const unselect=()=>{if(!sel)return;sel=null;paint();body.scrollTop=listTop;size(panel.dataset.at==='full'?'full':'half');drawSel()};
+const unselect=()=>{if(!sel)return;sel=null;paint();body.scrollTop=listTop;size(panel.dataset.at==='full'?'full':'half');drawSel();if(zoomedIn){zoomedIn=false;fit(1)}};
 const tap=o=>{if(!o)return;
  if(sel){history.replaceState(null,'',addr(o));select(o)}
  else{pushed=true;location.hash=addr(o)}}; // Back then returns to the list
