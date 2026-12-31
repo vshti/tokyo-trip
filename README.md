@@ -4,7 +4,7 @@ A day by day Tokyo itinerary with a map, made for phones. It is a plain static s
 
 - `index.html` holds the pages and all the places: `days`, `food`, `quiet` and `anime`.
 - `added.js` holds places added later, one per line.
-- `positions.json` holds where each place is: Google place id, then latitude, longitude and name.
+- `positions.json` holds where each place is: Google place id, then latitude, longitude, name and type (food, cafe, sight, park, shop, anime or station).
 - `map.js` and `map.css` are the map. It loads the first time it is opened.
 - `img/` holds the photos, and `img/t/` a 220 pixel square copy of each for lists and cards.
 - `lib/` holds MapLibre GL JS 5.24.1 and Leaflet 1.9.4, unchanged, with their licenses.

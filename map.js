@@ -1,15 +1,16 @@
 // The map view. index.html loads this file the first time the map opens.
-// It reads the places from window.TRIP (set in index.html) and their positions from positions.json.
+// It reads the places from window.TRIP (set in index.html), and their positions and types from positions.json.
 //
 // Addresses:  #map            every place
 //             #map-a          one day
 //             #map-a-3        one stop of that day (#map-a-3x is its second choice)
 //             #map-p-PLACEID  one place on the map of everything
-//             -i at the end   the same, with its details open
 //
 // Your location is used in this browser only. This page never saves it or sends it anywhere.
 {
 const {days,food,quiet,sights,addedIds,anime,photos,videos,pic,vid,esc,place,dir,H,zones}=window.TRIP;
+// The version in this file's own address, passed on so phones fetch the matching files
+const V=((document.currentScript||{}).src||'').split('?')[1]||'';
 const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
 // Used only if the map above can't be reached
 const PLAIN={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'}},layers:[{id:'osm',type:'raster',source:'osm'}]};
@@ -20,6 +21,19 @@ const color=k=>css.getPropertyValue('--'+k).trim();
 const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const plain=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c));
+
+// ---- the types of place: name, color, and an icon drawn as lines on a 24 by 24 grid
+const TYPES={
+ food:['Food','#c2410c','M7 3v6a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 21V3c-2.200 1.500-3 4-3 7.500V13h3'],
+ cafe:['Cafes and sweets','#8d5524','M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.500h1.500a2.300 2.300 0 0 1 0 4.600H16M8.500 3v2.500M12.500 3v2.500'],
+ sight:['Sights','#7a3fd1','M3.500 5c5 1.600 12 1.600 17 0M6 10.500h12M8 6.500V20M16 6.500V20'],
+ park:['Gardens and walks','#23783a','M12 21v-6M12 3l4.500 6H14l4 6H6l4-6H7.500z'],
+ shop:['Shops','#a15c00','M5.500 8.500h13l-1 11.500h-11zM9 8.500V7a3 3 0 0 1 6 0v1.500'],
+ anime:['Anime','#c81e64','M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z'],
+ station:['Stations','#46546a','M7.500 4h9A2.500 2.500 0 0 1 19 6.500V14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.500A2.500 2.500 0 0 1 7.500 4zM5 11h14M9 17l-2 4M15 17l2 4']
+};
+const glyph=t=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="${TYPES[t][2]}"/></svg>`;
+const dot=(t,n)=>`<i class="td" style="background:${TYPES[t][1]}">${glyph(t)}${n?`<em>${n}</em>`:''}</i>`;
 
 // ---- every place, once, with where it is used
 let POS={};
@@ -41,11 +55,13 @@ const collect=()=>{
   add({key:'p-'+x.p[1],id:x.p[1],p:x.p,n:x.n,w:x.s,know:x.t,h:x.a,extra:1,scene:x.v[0],g:x.r})}));
  if(!byId.has(H[1]))add({key:'p-'+H[1],id:H[1],p:H,n:H[0],w:'Where the Tokyo days start and end, on the JR Sobu line and the Toei Asakusa line.',h:'Start of the Tokyo days',extra:1});
  const areaOf=o=>zones.find(z=>z[0]===o.g||z[4].includes(o.g));
- items.forEach(o=>{const p=POS[o.id];o.at=p?[p[1],p[0]]:null;const z=o.extra&&areaOf(o);o.zone=z?[z[0],z[1]]:null});
+ items.forEach(o=>{const p=POS[o.id];o.at=p?[p[1],p[0]]:null;o.type=p&&TYPES[p[3]]?p[3]:food.some(g=>g[1].some(x=>x[1]===o.id))?'food':'sight';const z=o.extra&&areaOf(o);o.zone=z?[z[0],z[1]]:null});
  for(let i=items.length;i--;)if(!items[i].at){console.warn('No position for',items[i].n);items.splice(i,1)}
 };
 const allPlaces=()=>[...byId.values()].filter(o=>o.at);
 const inDay=d=>items.filter(o=>o.d===d);
+
+const inType=o=>!type||o.type===type||(type==='anime'&&!!o.scene);
 
 // ---- distances
 const meters=(a,b)=>{const r=Math.PI/360,s=Math.sin((b[1]-a[1])*r)**2+Math.cos(a[1]*2*r)*Math.cos(b[1]*2*r)*Math.sin((b[0]-a[0])*r)**2;return 12742000*Math.asin(Math.sqrt(s))};
@@ -53,65 +69,120 @@ const far=m=>m<950?`${Math.max(10,Math.round(m/10)*10)} m`:`${(m/1000).toFixed(m
 // Streets are longer than a straight line (about 1.3 times), at an easy 70 metres a minute
 const walk=m=>Math.max(1,Math.round(m*1.3/70));
 const LONGWALK=2500,AWAY=300000;
-let me=null,near=true;
+let me=null,near=true,from=null; // from: 'me', 'base' (the station where the Tokyo days start) or nothing
+const base=()=>byId.get(H[1]);
+const origin=()=>from==='me'?(me&&near?me.at:null):from==='base'?base().at:null;
 const howFar=(o,long)=>{
- if(!me||!near)return '';
- const m=meters(me.at,o.at);
- if(m<Math.max(40,Math.min(me.acc,80)))return 'You are here';
- if(m>LONGWALK)return long?`${far(m)} from you in a straight line. Too far to walk, so tap Directions for the train and its time.`:`${far(m)} from you`;
- return long?`About ${walk(m)} min on foot from you, ${far(m)} in a straight line. This is an estimate, so tap Directions for the real way and time.`:`About ${walk(m)} min on foot, ${far(m)}`;
+ const p=origin();if(!p)return '';
+ const m=meters(p,o.at),who=from==='me'?'you':H[0];
+ if(from==='me'&&m<Math.max(40,Math.min(me.acc,80)))return 'You are here';
+ if(from==='base'&&m<40)return '';
+ if(m>LONGWALK)return long?`${far(m)} from ${who} in a straight line. Too far to walk, so tap Directions for the train and its time.`:far(m);
+ return long?`About ${walk(m)} min on foot from ${who}, ${far(m)} in a straight line. This is an estimate, so tap Directions for the real way and time.`:`${far(m)}, about ${walk(m)} min on foot`;
 };
 // No starting point in the link, so Google Maps starts from where the phone is
 const goLink=o=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.p[0])}&destination_place_id=${o.id}${me&&near?`&travelmode=${meters(me.at,o.at)<1500?'walking':'transit'}`:''}`;
 
+
 // ---- the parts of the screen
 const icon={
- me:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',
- x:'<svg viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3l14 14M17 3L3 17"/></svg>',
- go:'<svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path fill="currentColor" d="M18.6 1.4 12 19l-3-8-8-3Z"/></svg>'};
+ me:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M20.500 3.500 13.500 20.500l-2.800-7.200-7.200-2.800z"/></svg>',
+ fit:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>',
+ x:'<svg viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 4l12 12M16 4L4 16"/></svg>',
+ go:'<svg viewBox="0 0 20 20" style="width:20px;height:20px" aria-hidden="true"><path fill="currentColor" d="M18.6 1.4 12 19l-3-8-8-3Z"/></svg>',
+ walk:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.500"/><path d="M12.500 8.500 11 14l3.500 3L16 21.500M11 14l-1.500 4L7 21.500M12.500 8.500 9 10.500 8 14M12.500 8.500 15 12l3 1"/></svg>'};
 const box=$('map');
 box.innerHTML=`<div id="mapbox"></div>
-<div class="mlow"><div class="mside"><button class="mbtn" id="mfit" type="button" hidden>Whole day</button><button class="mbtn" id="mloc" type="button" aria-pressed="false">${icon.me}<span>Where am I?</span></button></div>
-<p id="mmsg" role="status"></p><ul id="mcards" aria-label="Places on the map"></ul>
-<ul class="mdays" id="mdays" aria-label="Show on the map">${[['','All','ink'],...days.map(d=>[d.k.toLowerCase(),d.l||d.nm||d.k,d.k])].map(([k,t,c])=>`<li><a href="#map${k&&'-'+k}" data-k="${k}" style="--c:var(--${c})"${t.length<2?` aria-label="Day ${t}"`:''}>${t}</a></li>`).join('')}</ul></div>`;
-const veil=document.createElement('div');veil.id='mveil';veil.hidden=true;document.body.append(veil);
-
+<div class="mtopbar"><ul id="mtypes" aria-label="Kind of place">${Object.entries(TYPES).map(([k,[n]])=>`<li><button type="button" data-t="${k}" aria-pressed="false">${dot(k)}${n}</button></li>`).join('')}</ul>
+<div class="mtools"><button id="mloc" type="button" aria-pressed="false" aria-label="Where am I?">${icon.me}</button><button id="mfit" type="button" aria-label="Show everything">${icon.fit}</button></div>
+<p id="mmsg" role="status"></p></div>
+<section id="mpanel" data-at="half" aria-labelledby="mtitle"><div id="mhead"><button id="mgrip" type="button" aria-label="Make the list bigger"></button><div class="mname"><div><h2 id="mtitle" tabindex="-1"></h2><p id="msub"></p></div><button class="mx" type="button" aria-label="Close" hidden>${icon.x}</button></div></div>
+<ul class="mdays" id="mdays" aria-label="Show on the map">${[['','All','ink'],...days.map(d=>[d.k.toLowerCase(),d.l||d.nm||d.k,d.k])].map(([k,t,c])=>`<li><a href="#map${k&&'-'+k}" data-k="${k}" style="--c:var(--${c})"${t.length<2?` aria-label="Day ${t}"`:''}>${t}</a></li>`).join('')}</ul>
+<div id="mbody"></div></section>`;
+const panel=$('mpanel'),body=$('mbody'),closer=panel.querySelector('.mx');
 let msgT=0;
 const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},9000)};
 
 // ---- what is shown now
-let day=null,cards=[],sel=null,map=null,ready=false,shown=false,todo=null;
-const base=()=>'#map'+(day?'-'+day.k.toLowerCase():'');
-const addr=o=>o?'#map-'+(day||o.extra?o.key:'p-'+o.id):base();
-const badge=o=>o.extra?'':`<i style="--c:${o.c}">${day?(o.alt?'or':o.i):o.d.k.length<2?o.d.k:dayName(o.d)}</i>`;
-const when=o=>day?o.h:o.extra?o.h+(o.zone&&/idea$/.test(o.h)?', '+o.zone[1]:''):dayName(o.d)+(/\d/.test(o.h)&&!o.alt?', '+o.h:'');
-const thumb=o=>{const f=photos[o.id],v=videos[o.id];return f?`img/t/${f[0]}.webp`:v?`img/t/yt-${v[5]||v[0]}.webp`:''};
-const card=o=>{const t=thumb(o),f=howFar(o);
- return `<li class="mc${o===sel?' on':''}" data-key="${o.key}"><button type="button" aria-label="${esc(plain(o.n))}, details">${t?`<img src="${t}" width="76" height="76" loading="lazy" decoding="async" alt="">`:''}<small>${badge(o)}<span>${when(o)}</span></small><b>${o.n}</b><span class="w2">${o.w}</span>${f?`<span class="away">${f}</span>`:''}</button>
- <div class="mgo"><a class="btn" href="${goLink(o)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(plain(o.n))} from where you are">${icon.go}Directions</a><button class="btn alt" type="button" aria-label="Details of ${esc(plain(o.n))}">Details</button></div></li>`};
-let mute=0;
-const cardOf=o=>[...$('mcards').children].find(l=>l.dataset.key===o.key);
-const drawCards=()=>{mute=Date.now()+450;$('mcards').innerHTML=cards.map(card).join('');toCard()};
-const toCard=smooth=>{const l=sel&&cardOf(sel);if(!l)return;
- mute=Date.now()+(smooth?700:250);
- $('mcards').scrollTo({left:l.offsetLeft-($('mcards').clientWidth-l.offsetWidth)/2,behavior:smooth&&!calm()?'smooth':'auto'})};
-const markCards=()=>[...$('mcards').children].forEach(l=>l.classList.toggle('on',!!sel&&l.dataset.key===sel.key));
+let day=null,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0;
+const here=()=>'#map'+(day?'-'+day.k.toLowerCase():'');
+const addr=o=>o?'#map-'+(day||o.extra?o.key:'p-'+o.id):here();
+const num=o=>o.extra?'':day?(o.alt?'or':String(o.i)):o.d.k.length<2?o.d.k:'';
+const about=d=>plain(d.t).replace(/^(Nikko|Izu|Narita): (.)/,(m,a,b)=>b.toUpperCase());
+const visible=()=>(day?inDay(day):allPlaces()).filter(inType);
 
-const around=(at,n)=>allPlaces().map(o=>[meters(at,o.at),o]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1]);
-// how: 'pin' a tap on the map, 'swipe' a swipe on the cards, 'link' an address
-const pick=(o,how)=>{
- sel=o;
- if(!day&&how!=='swipe'&&!cards.includes(o)){cards=around(o.at,10);drawCards()}
- else if(!$('mcards').children.length){cards=day?inDay(day):cards;drawCards()}
- markCards();if(how!=='swipe')toCard(how==='pin');
- drawSel();
- if(veil.hidden)history.replaceState(null,'',addr(o));
- if(how!=='link'){follow=false;paintLoc()}
- if(ready)map.easeTo({center:o.at,zoom:how==='link'?Math.max(15.5,map.getZoom()):Math.max(map.getZoom(),13.5),padding:room(),duration:calm()?0:how==='link'?0:450});
+// ---- the panel: low, half or full
+const SIZES=['low','half','full'];
+const heights=()=>{const h=box.clientHeight,low=$('mhead').offsetHeight+(sel?0:$('mdays').offsetHeight);return {low:low+4,half:Math.max(Math.round(h*(sel?.52:.46)),Math.min(low+150,h*.7)),full:h-64}};
+const size=(at,slow=true)=>{panel.dataset.at=at;panel.classList.toggle('still',!slow);const h=heights()[at];box.style.setProperty('--ph',h+'px');
+ $('mgrip').setAttribute('aria-label',at==='full'?'Make the list smaller':'Make the list bigger')};
+const step=n=>size(SIZES[Math.max(0,Math.min(2,SIZES.indexOf(panel.dataset.at)+n))]);
+$('mgrip').onclick=()=>{if(!slid)step(panel.dataset.at==='full'?-1:1)};
+let y0=null,h0=0,slid=false,t0=0;
+$('mhead').addEventListener('pointerdown',e=>{if(e.target.closest('.mx'))return;y0=e.clientY;h0=panel.offsetHeight;slid=false;t0=Date.now();$('mhead').setPointerCapture&&$('mhead').setPointerCapture(e.pointerId)});
+$('mhead').addEventListener('pointermove',e=>{if(y0===null)return;const d=y0-e.clientY;if(Math.abs(d)>6)slid=true;if(!slid)return;panel.classList.add('still');box.style.setProperty('--ph',Math.max(heights().low,Math.min(heights().full,h0+d))+'px')});
+const drop=e=>{if(y0===null)return;const d=y0-e.clientY,fast=Date.now()-t0<300;y0=null;if(!slid){if(e.type==='pointerup')step(panel.dataset.at==='full'?-1:1);slid=true;setTimeout(()=>{slid=false});return}
+ if(fast&&Math.abs(d)>30){step(d>0?1:-1)}else{const h=heights(),now=h0+d;size(SIZES.reduce((a,b)=>Math.abs(h[b]-now)<Math.abs(h[a]-now)?b:a))}setTimeout(()=>{slid=false})};
+$('mhead').addEventListener('pointerup',drop);$('mhead').addEventListener('pointercancel',drop);
+addEventListener('resize',()=>shown&&size(panel.dataset.at,false));
+
+// ---- the list
+const row=(o,time)=>{const f=howFar(o);
+ return `<li class="mr${o.alt?' alt':''}"><button type="button" data-key="${o.key}">${dot(o.type,num(o))}<span class="mt"><b>${o.n}</b><span>${f?`<strong>${f}</strong><br>`:''}${o.alt&&day?o.h+'. ':''}${o.w}</span></span>${time?`<time>${time}</time>`:''}</button></li>`};
+const leg=o=>o.next?`<li class="ml">${icon.walk}<span>${o.next.t}</span></li>`:'';
+const head2=t=>`<li class="mh"><h3>${t}</h3></li>`;
+const list=()=>{
+ const l=visible(),p=origin();
+ $('mtitle').textContent=day?dayName(day):type?TYPES[type][0]:'All places';
+ $('msub').textContent=day?about(day)+(type?` (${TYPES[type][0].toLowerCase()} only)`:''):`${l.length} places${p?', nearest first':''}`;
+ const canBase=!day||meters(base().at,inDay(day)[0].at)<30000;
+ const by=[['me','Me'],...(canBase?[['base',H[0]]]:[])];
+ let h=`<div class="mfrom"><span id="mfl">Distance from</span>${by.map(([k,t])=>`<button type="button" data-from="${k}" aria-describedby="mfl" aria-pressed="${from===k}">${t}</button>`).join('')}</div><ul class="mlist">`;
+ if(day)h+=l.map(o=>row(o,o.alt?'':o.h)+(type?'':(()=>{const n=l[l.indexOf(o)+1];return o.alt||!(n&&n.alt)?leg(o.alt?byKey.get(o.key.slice(0,-1)):o):''})())).join('');
+ else if(p)h+=l.map(o=>[meters(p,o.at),o]).sort((a,b)=>a[0]-b[0]).map(x=>row(x[1])).join('');
+ else{
+  days.forEach(d=>{const s=l.filter(o=>o.d===d);if(s.length)h+=head2(dayName(d)+', '+about(d))+s.map(o=>row(o)).join('')});
+  const g=new Map();l.filter(o=>o.extra).forEach(o=>{const k=o.zone?o.zone[1]:'More';g.has(k)?g.get(k).push(o):g.set(k,[o])});
+  g.forEach((s,k)=>h+=head2('More in '+k)+s.map(o=>row(o)).join(''));
+ }
+ body.innerHTML=h+'</ul>'+(l.length?'':`<p class="mnone">Nothing of this kind here. Tap the button at the top again to see everything.</p>`);
 };
-const unpick=()=>{sel=null;cards=[];drawCards();drawSel();history.replaceState(null,'',base())};
-// the part of the map that the cards don't cover
-const room=()=>{const low=box.querySelector('.mlow').offsetHeight;return {top:56,left:36,right:36,bottom:Math.min(low+14,box.clientHeight*.62)}};
+const detail=o=>{
+ const f=howFar(o,1),t=o.d&&'#day-'+o.d.k.toLowerCase()+'-'+o.i,s=day?inDay(day):[],i=s.indexOf(o);
+ $('mtitle').textContent=plain(o.n);
+ $('msub').textContent=o.extra?plain(o.h)+(o.zone?', '+o.zone[1]:''):o.alt?`${dayName(o.d)}. ${plain(o.h)}`:`${dayName(o.d)}, ${plain(o.h)}`;
+ body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${place(o.p)}" target="_blank" rel="noopener">Google Maps</a></div>
+ ${f?`<p class="maway">${f}</p>`:''}<p>${o.w}</p>${pic(o.id,o.n)}${o.know?`<p class="know">${o.know}</p>`:''}
+ ${o.next?`<p class="note mnext"><b>Next, ${o.next.to.n}.</b> ${o.next.t}</p><a class="maplink" href="${dir(o.p,o.next.to.p,o.next.m)}" target="_blank" rel="noopener">Directions to the next stop</a>`:''}
+ <div class="acts">${o.scene?`<a class="btn sc" href="${o.scene}" target="_blank" rel="noopener">See the anime scene</a>`:''}${t?`<a class="maplink" href="${t}">See it in ${dayName(o.d)}</a>`:o.zone?`<a class="maplink" href="#area-${o.zone[0]}">More in ${o.zone[1]}</a>`:''}</div>${vid(o.id,o.n)}
+ ${s.length>1&&i>=0?`<div class="mstep"><button type="button" class="btn alt" data-key="${i?s[i-1].key:''}"${i?'':' disabled'}>Previous stop</button><button type="button" class="btn alt" data-key="${i<s.length-1?s[i+1].key:''}"${i<s.length-1?'':' disabled'}>Next stop</button></div>`:''}</div>`;
+};
+const paint=()=>{panel.classList.toggle('one',!!sel);closer.hidden=!sel;sel?detail(sel):list()};
+
+// ---- choosing a place, and going back to the list
+const select=(o,zoom)=>{
+ if(!sel)listTop=body.scrollTop;
+ sel=o;follow=false;paint();body.scrollTop=0;size('half');drawSel();paintLoc();
+ if(ready)map.easeTo({center:o.at,zoom:zoom?Math.max(15.5,map.getZoom()):Math.max(map.getZoom(),14.5),padding:room(),duration:calm()||zoom?0:450});
+};
+const unselect=()=>{if(!sel)return;sel=null;paint();body.scrollTop=listTop;size(panel.dataset.at==='full'?'full':'half');drawSel()};
+const tap=o=>{if(!o)return;
+ if(sel){history.replaceState(null,'',addr(o));select(o)}
+ else{pushed=true;location.hash=addr(o)}}; // Back then returns to the list
+const shut=()=>{if(!sel)return;if(pushed){pushed=false;history.back()}else{history.replaceState(null,'',here());unselect()}};
+closer.onclick=shut;
+addEventListener('keydown',e=>{if(shown&&sel&&e.key==='Escape')shut()});
+body.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.from){choose(from===b.dataset.from?null:b.dataset.from);return}
+ if(b.dataset.key)tap(byKey.get(b.dataset.key))});
+$('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ type=type===b.dataset.t?'':b.dataset.t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===type));
+ if(sel){pushed=false;history.replaceState(null,'',here());sel=null}
+ paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();fit(1)});
+
+// the part of the map that the panel doesn't cover
+const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'half':panel.dataset.at];return {top:78,left:34,right:66,bottom:Math.min(p+26,h*.72)}};
 
 // ---- map
 const label=['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
@@ -126,73 +197,78 @@ const readStyle=async()=>{
 };
 const none={type:'FeatureCollection',features:[]};
 const pt=(at,properties)=>({type:'Feature',geometry:{type:'Point',coordinates:at},properties});
-const pins=()=>({type:'FeatureCollection',features:(day?inDay(day):allPlaces()).map(o=>pt(o.at,{key:o.key,c:o.extra?'#ffffff':o.c,x:o.extra||(day&&o.alt)?1:0,
- t:day?(o.alt?'or':String(o.i)):o.extra?'':o.d.k.length<2?o.d.k:'',n:plain(o.n),lo:o.i||0,hi:o.i||0,one:o.alt?0:1,dm:day?1:0}))});
-const line=()=>day?{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:inDay(day).filter(o=>!o.alt).map(o=>o.at)}}:none;
-const drawSel=()=>{if(ready)map.getSource('sel').setData(sel?pt(sel.at,{c:sel.extra?'#ffffff':sel.c,t:day?(sel.alt?'or':String(sel.i)):sel.extra||sel.d.k.length>1?'':sel.d.k,n:plain(sel.n)}):none)};
-const drawPins=()=>{if(!ready)return;map.getSource('pins').setData(pins());map.getSource('line').setData(line());map.setPaintProperty('line','line-color',day?color(day.k):INK);map.setPaintProperty('group','circle-color',day?color(day.k):INK);map.setPaintProperty('group-n','text-color',day?INK:'#ffffff');drawSel()};
-const ring=(at,m)=>{const k=[];for(let i=0;i<=48;i++){const a=i/48*2*Math.PI;k.push([at[0]+m*Math.cos(a)/(111320*Math.cos(at[1]*Math.PI/180)),at[1]+m*Math.sin(a)/110540])}return {type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[k]}}};
-const drawMe=()=>{if(!ready)return;map.getSource('me').setData(me?pt(me.at,{}):none);map.getSource('acc').setData(me&&me.acc>25&&me.acc<5000?ring(me.at,me.acc):none)};
+const some=l=>({type:'FeatureCollection',features:l});
+const pins=()=>some(visible().map(o=>pt(o.at,{key:o.key,img:`pin|${o.type}|${num(o)}`,n:plain(o.n),lo:o.i||0,hi:o.i||0,one:o.alt?0:1,dm:day&&!type?1:0,rank:o.extra?1:0})));
+const line=()=>day&&!type?{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:inDay(day).filter(o=>!o.alt).map(o=>o.at)}}:none;
+const put=(id,d)=>map.getSource(id).setData(d);
+const drawSel=()=>{if(ready)put('sel',sel?pt(sel.at,{key:sel.key,img:`pin|${sel.type}|${num(sel)}`,n:plain(sel.n)}):none)};
+const drawPins=()=>{if(!ready)return;put('pins',pins());put('line',line());map.setPaintProperty('line','line-color',day?color(day.k):INK);drawSel()};
+const circle=(at,m)=>{const k=[];for(let i=0;i<=72;i++){const a=i/72*2*Math.PI;k.push([at[0]+m*Math.cos(a)/(111320*Math.cos(at[1]*Math.PI/180)),at[1]+m*Math.sin(a)/110540])}return k};
+// 1, 2 and 3 km around where distances are counted from
+const drawRings=()=>{if(!ready)return;const p=origin();
+ put('rings',p?some([1,2,3].map(k=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:circle(p,k*1000)}}))):none);
+ put('ringn',p?some([1,2,3].map(k=>pt([p[0],p[1]+k*1000/110540],{n:k+' km'}))):none)};
+const drawMe=()=>{if(!ready)return;put('me',me?pt(me.at,{}):none);put('acc',me&&me.acc>25&&me.acc<5000?{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(me.at,me.acc)]}}:none);drawRings()};
+// Pins are drawn here, one picture for each type and number
+const drawPin=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canvas'),{width:W*S,height:W*S}),x=c.getContext('2d');x.scale(S,S);
+ x.beginPath();x.arc(22,24,16.5,0,7);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=4*S;x.shadowOffsetY=S;x.fillStyle='#fff';x.fill();x.shadowColor='transparent';
+ x.beginPath();x.arc(22,24,14.2,0,7);x.fillStyle=TYPES[t][1];x.fill();
+ x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
+ if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle=INK;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
+ return x.getImageData(0,0,W*S,W*S)};
 const layers=()=>{
  const night=dark(),halo=night?'#0b0d10':'#ffffff',txt=night?'#ffffff':INK;
  const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none},o));
- src('acc');src('line');
- src('pins',{cluster:true,clusterRadius:30,clusterMaxZoom:15,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
- src('me');src('sel');
+ ['rings','ringn','acc','line','me','sel'].forEach(k=>src(k));
+ src('pins',{cluster:true,clusterRadius:34,clusterMaxZoom:14,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
  map.addLayer({id:'acc',type:'fill',source:'acc',paint:{'fill-color':ME,'fill-opacity':.16}});
- map.addLayer({id:'line-edge',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':7,'line-opacity':.85}});
+ map.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':txt,'line-width':1.8,'line-opacity':.6}});
+ map.addLayer({id:'line-edge',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':7,'line-opacity':.8}});
  map.addLayer({id:'line',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':4}});
+ map.addLayer({id:'ring-n',type:'symbol',source:'ringn',layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-allow-overlap':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
  const solo=['!',['has','point_count']];
- map.addLayer({id:'extra',type:'circle',source:'pins',filter:['all',solo,['==',['get','x'],1],['==',['get','dm'],0]],paint:{'circle-radius':['interpolate',['linear'],['zoom'],9,5,14,8],'circle-color':'#ffffff','circle-stroke-color':INK,'circle-stroke-width':3}});
- map.addLayer({id:'pin',type:'circle',source:'pins',filter:['all',solo,['any',['==',['get','x'],0],['==',['get','dm'],1]]],paint:{'circle-radius':['case',['==',['get','x'],1],12,15],'circle-color':['get','c'],'circle-stroke-color':INK,'circle-stroke-width':3}});
- map.addLayer({id:'pin-n',type:'symbol',source:'pins',filter:['all',solo,['!=',['get','t'],'']],layout:{'text-field':['get','t'],'text-font':FONT,'text-size':['case',['==',['get','x'],1],12,16],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':INK}});
- map.addLayer({id:'names',type:'symbol',source:'pins',minzoom:12.5,filter:solo,layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-variable-anchor':['left','right','top','bottom'],'text-radial-offset':1.35,'text-justify':'auto','text-max-width':9,'text-optional':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2}});
- map.addLayer({id:'group',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],18,10,21,30,25],'circle-color':INK,'circle-stroke-color':['case',['==',['get','dm'],1],INK,'#ffffff'],'circle-stroke-width':3}});
+ map.addLayer({id:'names',type:'symbol',source:'pins',minzoom:12.5,filter:solo,layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.5,'text-justify':'auto','text-max-width':9,'text-optional':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2}});
+ map.addLayer({id:'pin',type:'symbol',source:'pins',filter:solo,layout:{'icon-image':['get','img'],'icon-allow-overlap':true,'icon-ignore-placement':true,'symbol-sort-key':['-',0,['get','rank']]}});
+ map.addLayer({id:'group',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],17,10,20,30,24],'circle-color':INK,'circle-stroke-color':'#ffffff','circle-stroke-width':2.5}});
  map.addLayer({id:'group-n',type:'symbol',source:'pins',filter:['has','point_count'],layout:{'text-font':FONT,'text-size':15,'text-allow-overlap':true,'text-ignore-placement':true,
   'text-field':['case',['==',['get','dm'],0],['to-string',['get','point_count']],['==',['get','lo'],['get','hi']],['to-string',['get','lo']],['==',['get','one'],['+',1,['-',['get','hi'],['get','lo']]]],['concat',['to-string',['get','lo']],'–',['to-string',['get','hi']]],['concat',['to-string',['get','lo']],'+']]},paint:{'text-color':'#ffffff'}});
  map.addLayer({id:'me-edge',type:'circle',source:'me',paint:{'circle-radius':12,'circle-color':'#ffffff','circle-stroke-color':'rgba(0,0,0,.25)','circle-stroke-width':1}});
  map.addLayer({id:'me',type:'circle',source:'me',paint:{'circle-radius':8,'circle-color':ME}});
- map.addLayer({id:'sel-edge',type:'circle',source:'sel',paint:{'circle-radius':24,'circle-color':'#ffffff','circle-stroke-color':INK,'circle-stroke-width':2}});
- map.addLayer({id:'sel',type:'circle',source:'sel',paint:{'circle-radius':17,'circle-color':['get','c'],'circle-stroke-color':INK,'circle-stroke-width':4}});
- map.addLayer({id:'sel-n',type:'symbol',source:'sel',layout:{'text-field':['get','t'],'text-font':FONT,'text-size':17,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':INK}});
- map.addLayer({id:'sel-name',type:'symbol',source:'sel',layout:{'text-field':['get','n'],'text-font':FONT,'text-size':16,'text-anchor':'top','text-offset':[0,1.8],'text-max-width':10,'text-allow-overlap':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
+ map.addLayer({id:'sel',type:'symbol',source:'sel',layout:{'icon-image':['get','img'],'icon-size':1.45,'icon-allow-overlap':true,'icon-ignore-placement':true,'text-field':['get','n'],'text-font':FONT,'text-size':16,'text-anchor':'top','text-offset':[0,1.7],'text-max-width':10,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
 };
 const boundsOf=l=>[Math.min,Math.max].map(f=>[0,1].map(i=>f(...l.map(a=>a[i]))));
 const mid=l=>[...l].sort((a,b)=>a-b)[l.length>>1];
 // A far starting station (for Mount Fuji) stays on the map, but the view is framed on the rest
-const frame=()=>{let l=day?inDay(day).map(o=>o.at):allPlaces().map(o=>o.at);
+const frame=()=>{let l=visible().map(o=>o.at);if(!l.length)l=(day?inDay(day):allPlaces()).map(o=>o.at);
  const c=[mid(l.map(a=>a[0])),mid(l.map(a=>a[1]))];return l.filter(a=>meters(a,c)<(day?30000:16000))};
 const fit=slow=>{if(ready)map.fitBounds(boundsOf(frame()),{padding:room(),maxZoom:15.5,duration:slow&&!calm()?600:0})};
 
 const start=async()=>{
  const style=await readStyle();
  const o={container:'mapbox',style,center:[139.76,35.69],zoom:11,minZoom:5,maxZoom:19,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:150};
- try{map=new maplibregl.Map(o);map.addControl(new maplibregl.AttributionControl({compact:true}),'top-left')}
+ try{map=new maplibregl.Map(o);map.addControl(new maplibregl.AttributionControl({compact:true}),'bottom-left')}
  catch(err){
   console.warn(err);
   // no WebGL here, or the map's code didn't arrive: draw plain map pictures instead
-  try{await Promise.all([need('link',{rel:'stylesheet',href:'lib/leaflet.css'}),need('script',{src:'lib/leaflet.js'})]);await need('script',{src:'flat.js'});map=flatMap($('mapbox'),o)}
+  try{await Promise.all([need('link',{rel:'stylesheet',href:'lib/leaflet.css'}),need('script',{src:'lib/leaflet.js'})]);await need('script',{src:'flat.js?'+V});map=flatMap($('mapbox'),o)}
   catch(e){console.warn(e);map=null;say('This browser can\'t draw the map. The days and Directions still work.',1);return}
  }
  map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
- map.on('styleimagemissing',e=>{if(!map.hasImage(e.id))map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
+ map.on('styleimagemissing',e=>{if(map.hasImage(e.id))return;const [k,t,n]=e.id.split('|');if(k==='pin'&&TYPES[t])map.addImage(e.id,drawPin(t,n),{pixelRatio:3});else map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
  let slow=setTimeout(()=>say('The street map is slow to load. Your places still work below.'),12000);
  map.once('idle',()=>clearTimeout(slow));
  map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawMe();const t=todo;todo=null;t&&t()});
- const hit=['sel','pin','extra','group'];
  map.on('click',async e=>{
-  const p=e.point,f=map.queryRenderedFeatures([[p.x-16,p.y-16],[p.x+16,p.y+16]],{layers:hit});
-  if(!f.length){if(cards.length)unpick();return}
+  const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','pin','group']});
+  if(!f.length){if(sel)shut();return}
   const d=x=>{const q=map.project(x.geometry.coordinates);return Math.hypot(q.x-p.x,q.y-p.y)};
   const g=f.sort((a,b)=>d(a)-d(b))[0];
-  if(g.layer.id==='sel'){sheet(sel);return}
-  if(g.layer.id!=='group'){const o=byKey.get(g.properties.key);o&&pick(o,'pin');return}
-  const s=map.getSource('pins'),z=await s.getClusterExpansionZoom(g.properties.cluster_id);
-  const l=(await s.getClusterLeaves(g.properties.cluster_id,60,0)).map(x=>byKey.get(x.properties.key)).filter(Boolean);
-  if(day){if(!cards.length)cards=inDay(day);drawCards();const first=l.sort((a,b)=>a.i-b.i||(a.alt||0)-(b.alt||0))[0];sel=first;markCards();toCard(1);drawSel()}
-  map.easeTo({center:g.geometry.coordinates,zoom:Math.min(z+.6,17),padding:room(),duration:calm()?0:450});
+  if(g.layer.id==='sel'){size('half');return}
+  if(g.layer.id==='pin'){tap(byKey.get(g.properties.key));return}
+  const z=await map.getSource('pins').getClusterExpansionZoom(g.properties.cluster_id);
+  follow=false;paintLoc();map.easeTo({center:g.geometry.coordinates,zoom:Math.min(z+.6,17),padding:room(),duration:calm()?0:450});
  });
- map.on('dragstart',()=>{follow=false;paintLoc()});
+ map.on('dragstart',()=>{follow=false;paintLoc();if(panel.dataset.at==='full')size('half')});
 };
 
 // ---- where you are
@@ -200,116 +276,90 @@ const start=async()=>{
 const trial=/[?&]at=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
 const gps=trial?{watchPosition(ok){setTimeout(()=>ok({coords:{latitude:+trial[1],longitude:+trial[2],accuracy:15}}),300);return 1},clearWatch(){}}:navigator.geolocation;
 let watch=null,follow=false,asked=false;
-const paintLoc=()=>{const b=$('mloc');b.setAttribute('aria-pressed',watch!==null);b.querySelector('span').textContent=watch===null?'Where am I?':me?(near?(follow?'Near me':'Back to me'):'Far away'):'Looking'};
+const paintLoc=()=>{const b=$('mloc'),w=watch!==null;b.setAttribute('aria-pressed',w);b.classList.toggle('busy',w&&!me);b.classList.toggle('on',w&&follow&&!!me);b.setAttribute('aria-label',w?'Back to where I am':'Where am I?')};
+const redo=()=>{if(sel){detail(sel);return}const t=body.scrollTop;list();body.scrollTop=t};
+const choose=k=>{ // where distances are counted from
+ if(k==='me'&&!(me&&near)){locate();return}
+ if(k!=='me'&&from==='me'&&!k)turnOff();
+ from=k;redo();if(!sel)body.scrollTop=0;drawRings();
+ if(k==='me')toMe();else if(k==='base'&&ready&&!day)map.easeTo({center:base().at,zoom:12.3,padding:room(),duration:calm()?0:600});
+};
 const toMe=()=>{
- if(!me||!near)return;follow=true;paintLoc();
- if(!day){sel=null;cards=around(me.at,12);drawCards();$('mcards').scrollTo({left:0});drawSel();history.replaceState(null,'',base())}
- else drawCards();
- if(!ready)return;
- const to=sel||(day?inDay(day).slice().sort((a,b)=>meters(me.at,a.at)-meters(me.at,b.at))[0]:cards[0]);
+ if(!me||!near)return;follow=true;paintLoc();if(!ready)return;
+ const l=visible().slice().sort((a,b)=>meters(me.at,a.at)-meters(me.at,b.at)),to=sel||l[0];
  // you, with the place you're heading to if it's close enough to share the screen
  if(to&&meters(me.at,to.at)<12000)map.fitBounds(boundsOf([me.at,to.at]),{padding:room(),maxZoom:16,duration:calm()?0:600});
  else map.easeTo({center:me.at,zoom:14.5,padding:room(),duration:calm()?0:600});
 };
 const stopWatch=()=>{if(watch!==null)gps.clearWatch(watch);watch=null};
+const turnOff=()=>{asked=false;stopWatch();me=null;follow=false;if(from==='me')from=null;drawMe();paintLoc()};
 const startWatch=()=>{
  let first=!me;
  watch=gps.watchPosition(p=>{
   const was=me;me={at:[p.coords.longitude,p.coords.latitude],acc:p.coords.accuracy||50};
   const d=Math.min(...allPlaces().map(o=>meters(me.at,o.at)));near=d<AWAY;
+  if(first){
+   first=false;
+   if(!near){say(`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so this starts working once you're in Japan.`);turnOff();return}
+   say(trial?'This is a trial with a made-up position.':'');from='me';drawMe();redo();if(!sel)body.scrollTop=0;toMe();return}
   drawMe();
-  if(first){first=false;say(near?trial?'This is a trial with a made-up position.':'':`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so walking times start once you're in Japan.`);near?toMe():drawCards();paintLoc();return}
-  if(near&&(!was||meters(was.at,me.at)>25)){[...$('mcards').children].forEach(refresh);if(follow&&ready)map.easeTo({center:me.at,padding:room(),duration:calm()?0:500})}
+  if(from==='me'&&(!was||meters(was.at,me.at)>25))redo();
+  if(follow&&ready&&was&&meters(was.at,me.at)>8)map.easeTo({center:me.at,padding:room(),duration:calm()?0:500});
   paintLoc();
  },e=>{
-  if(e.code===1){stopWatch();asked=false;me=null;drawMe();say('Location is off for this site. Allow it in your browser\'s settings for this page, then tap Where am I? again. Directions still starts from where you are.',1)}
+  if(e.code===1){turnOff();say('Location is off for this site. Allow it in your browser\'s settings for this page, then tap the arrow again. Directions still starts from where you are.',1)}
   else if(!me)say(e.code===3?'Still looking for you. It can take a while indoors or underground.':'Your phone can\'t find its location right now. Check that location is on.');
   paintLoc();
  },{enableHighAccuracy:true,maximumAge:10000,timeout:20000});
  paintLoc();
 };
-const refresh=l=>{const o=byKey.get(l.dataset.key);if(!o)return;const t=howFar(o);let a=l.querySelector('.away');
- if(t&&!a){a=document.createElement('span');a.className='away';l.querySelector('button').append(a)}
- if(a)a.textContent=t;l.querySelector('.mgo a').href=goLink(o)};
-$('mloc').onclick=()=>{
+const locate=()=>{
  if(!gps||!isSecureContext){say('This browser can\'t share your location. Directions still starts from where you are.');return}
  if(watch===null){asked=true;follow=true;say('');startWatch();return}
- if(me&&near&&!follow){toMe();return}
- if(!me)return;
- // a tap while already on you turns it off
- asked=false;stopWatch();me=null;follow=false;drawMe();if(cards.length)drawCards();paintLoc();say('Your location is off.');
+ if(me&&near){if(from!=='me'){from='me';redo();drawRings()}toMe()}
 };
+$('mloc').onclick=locate;
 
-// ---- details
-let opener=null,pushed=false;
-const sheet=o=>{pushed=true;opener=document.activeElement;location.hash=addr(o)+'-i'};
-const openSheet=o=>{
- const f=howFar(o,1),t=o.d&&'#day-'+o.d.k.toLowerCase()+'-'+o.i;
- veil.innerHTML=`<div id="msheet" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mtop"><small>${o.extra?when(o):dayName(o.d)+(o.alt?'':', '+o.h)}</small><button class="mx" type="button" aria-label="Close">${icon.x}</button></div>
- <div class="mbody" tabindex="-1">${o.alt?`<p>${o.h}</p>`:''}<h2 id="mtitle">${o.n}</h2><p>${o.w}</p>${f?`<p class="maway">${f}</p>`:''}${pic(o.id,o.n)}${o.know?`<p class="know">${o.know}</p>`:''}
- ${o.next?`<p class="note" style="margin-top:14px;padding-bottom:0"><b>Next, ${o.next.to.n}.</b> ${o.next.t}</p><a class="txt" href="${dir(o.p,o.next.to.p,o.next.m)}" target="_blank" rel="noopener">Directions to the next stop</a>`:''}
- <div class="acts">${o.scene?`<a class="btn sc" href="${o.scene}" target="_blank" rel="noopener">See the anime scene</a>`:''}${t?`<a class="maplink" href="${t}">See it in ${dayName(o.d)}</a>`:o.zone?`<a class="maplink" href="#area-${o.zone[0]}">More in ${o.zone[1]}</a>`:''}</div>${vid(o.id,o.n)}</div>
- <div class="mfoot"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions from here</a><a class="btn alt" href="${place(o.p)}" target="_blank" rel="noopener">Google Maps</a></div></div>`;
- veil.hidden=false;veil.querySelector('.mx').focus({preventScroll:true});
-};
-const hideSheet=()=>{if(veil.hidden)return;veil.hidden=true;veil.innerHTML='';opener&&opener.isConnected&&opener.focus({preventScroll:true});opener=null};
-// Back closes the details too, so it works like the phone's own Back
-const closeSheet=()=>{if(pushed){pushed=false;history.back()}else{hideSheet();history.replaceState(null,'',addr(sel))}};
-veil.addEventListener('click',e=>{if(e.target===veil||e.target.closest('.mx'))closeSheet()});
-addEventListener('keydown',e=>{if(veil.hidden)return;if(e.key==='Escape')closeSheet();
- if(e.key==='Tab'){const l=[...veil.querySelectorAll('a[href],button')],a=document.activeElement;if(e.shiftKey?a===l[0]:a===l[l.length-1]){e.preventDefault();(e.shiftKey?l[l.length-1]:l[0]).focus()}}});
-// pull the top of the sheet down to close it
-let y0=null;
-veil.addEventListener('pointerdown',e=>{if(e.target.closest('.mtop')&&!e.target.closest('button')){y0=e.clientY;e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)}});
-veil.addEventListener('pointermove',e=>{if(y0!==null)$('msheet').style.transform=`translateY(${Math.max(0,e.clientY-y0)}px)`});
-const drop=e=>{if(y0===null)return;const d=e.clientY-y0;y0=null;if(d>90)closeSheet();else $('msheet')&&($('msheet').style.transform='')};
-veil.addEventListener('pointerup',drop);veil.addEventListener('pointercancel',drop);
-
-// ---- cards and day buttons
-$('mcards').addEventListener('click',e=>{if(e.target.closest('a'))return;const l=e.target.closest('.mc');if(!l||!e.target.closest('button'))return;const o=byKey.get(l.dataset.key);if(o!==sel)pick(o,'swipe');sheet(o)});
-let swipe=0;
-$('mcards').addEventListener('scroll',()=>{clearTimeout(swipe);swipe=setTimeout(()=>{
- if(Date.now()<mute||!cards.length)return;const u=$('mcards'),c=u.scrollLeft+u.clientWidth/2;
- const l=[...u.children].sort((a,b)=>Math.abs(a.offsetLeft+a.offsetWidth/2-c)-Math.abs(b.offsetLeft+b.offsetWidth/2-c))[0];
- const o=l&&byKey.get(l.dataset.key);if(o&&o!==sel){follow=false;paintLoc();pick(o,'swipe')}},130)},{passive:true});
+// ---- days
 $('mdays').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));setDay(a.dataset.k);follow=false;paintLoc();fit(1)});
-$('mfit').onclick=()=>{follow=false;paintLoc();fit(1)};
+$('mfit').onclick=()=>{follow=false;paintLoc();if(panel.dataset.at==='full')size('half');fit(1)};
 const setDay=k=>{
- day=days.find(d=>d.k.toLowerCase()===k)||null;sel=null;cards=day?inDay(day):me&&near?around(me.at,12):[];
+ day=days.find(d=>d.k.toLowerCase()===k)||null;sel=null;listTop=0;
+ if(from==='base'&&day&&meters(base().at,inDay(day)[0].at)>30000)from=null;
  [...$('mdays').querySelectorAll('a')].forEach(a=>{const on=a.dataset.k===(day?k:'');on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const u=$('mdays');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
- $('mfit').hidden=!day;
- drawCards();$('mcards').scrollLeft=0;drawPins();
+ paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawRings();
 };
 
 // ---- opened and closed by index.html
 const route=h=>{
- let r=h.replace(/^map-?/,''),info=false,o=null,k='';
- if(r.endsWith('-i')){info=true;r=r.slice(0,-2)}
+ let r=h.replace(/^map-?/,''),o=null,k='';
+ if(r.endsWith('-i'))r=r.slice(0,-2)
  if(r.startsWith('p-'))o=byKey.get(r)||byId.get(r.slice(2));
  else{o=byKey.get(r)||null;k=o?o.d.k.toLowerCase():r}
- return {k,o:o&&o.at?o:null,info}};
+ return {k,o:o&&o.at?o:null}};
 const open=h=>{
- const {k,o,info}=route(h),same=shown&&(day?day.k.toLowerCase():'')===k;
+ const {k,o}=route(h),was=day?day.k.toLowerCase():'',same=shown&&was===k&&!!$('mdays').querySelector('[aria-current]');
  shown=true;
- if(!same||!$('mdays').querySelector('[aria-current]'))setDay(k);
- const late=!ready,move=()=>{map&&map.resize();if(o&&(late||o!==sel))pick(o,'link');else if(!same&&!o)fit()};
- ready?move():(todo=move,o&&(sel=o,cards=day?inDay(day):around(o.at,10),drawCards()));
- if(info&&o){if(sel!==o){sel=o;markCards()}openSheet(o)}else{pushed=false;hideSheet()}
+ if(!same)setDay(k);else if(!o&&sel){pushed=false;unselect()}
+ if(o&&o!==sel){if(ready)select(o,!same);else{sel=o;paint();size('half',false)}}
+ const move=()=>{map&&map.resize();if(sel)select(sel,1);else fit()};
+ if(!ready)todo=move;else{map.resize();if(!same&&!o)fit()}
+ size(panel.dataset.at,same);
  if(asked&&watch===null)startWatch();
 };
-const close=()=>{shown=false;pushed=false;hideSheet();stopWatch();paintLoc()};
+const close=()=>{shown=false;pushed=false;stopWatch();paintLoc()};
 document.addEventListener('visibilitychange',()=>{if(!shown||!asked)return;document.hidden?stopWatch():watch===null&&startWatch()});
 
 const need=(tag,o)=>new Promise((ok,no)=>{const e=Object.assign(document.createElement(tag),o);e.onload=ok;e.onerror=no;document.head.append(e)});
 let going=null;
 const boot=()=>going=going||(async()=>{
  say('Loading the map',1);
- try{const r=await fetch('positions.json');POS=await r.json();(self.ADDED||[]).forEach(a=>{if(a.lat&&a.lng)POS[a.id]=[a.lat,a.lng]})}catch(e){going=null;say('The map didn\'t load. Check your connection and tap Map again.',1);throw e}
+ try{const r=await fetch('positions.json?'+V);POS=await r.json();(self.ADDED||[]).forEach(a=>{if(a.lat&&a.lng)POS[a.id]=[a.lat,a.lng]})}catch(e){going=null;say('The map didn\'t load. Check your connection and tap Map again.',1);throw e}
  collect();
  await need('link',{rel:'stylesheet',href:'lib/maplibre-gl.css'}).catch(()=>0);
- say('Tap a pin to see the place. White pins are extra ideas.');
+ say('Tap a pin to see the place. The number is its place in the day.');
 })();
-window.tripMap={open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
+window.tripMap={dot,open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
  if(!map&&!start.done){start.done=1;await need('script',{src:'lib/maplibre-gl.js'}).catch(()=>0);start()}},
  close,items,byKey};
 }
