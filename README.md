@@ -9,7 +9,7 @@ A day by day Tokyo itinerary with a map, made for phones. It is a plain static s
 - `map.js`, `flat.js` or `near.js` changed? Give the `?v=` in `index.html` a new value, so phones fetch the new files.
 - `img/` holds the photos, and `img/t/` a 220 pixel square copy of each for lists and cards.
 - `lib/` holds MapLibre GL JS 5.24.1 and Leaflet 1.9.4, unchanged, with their licenses.
-- `near.js` reads the other places around from the street map's own tiles, for Nearby and the small dots. It needs no key and sends no position.
+- `near.js` reads the other places around from the street map's own tiles, for Nearby and the small dots. It needs no key and sends no position. When a place is tapped it also asks for that one place's hours, kind of food, website and phone from OpenStreetMap (public Overpass servers that welcome any project: ovp.dresel.systems, then overpass.private.coffee), and for a photo and a line of text from Wikimedia if the place links to one. Answers are kept until the page closes. Overpass servers have usage rules, so never load details for many places at once.
 - `flat.js` draws a plain map with Leaflet in browsers that have no WebGL.
 
 ## Adding a place
@@ -26,4 +26,4 @@ Keep personal details out: no names of travellers, hotels, dates, flights or boo
 
 ## Credits
 
-Street map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Pin positions: Overture Maps and © OpenStreetMap contributors. Photo credits are on the pages.
+Street map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Pin positions: Overture Maps and © OpenStreetMap contributors. Photo credits are on the pages. Details of nearby places: © OpenStreetMap contributors, Wikidata, Wikipedia and Wikimedia Commons.

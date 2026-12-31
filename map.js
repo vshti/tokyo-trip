@@ -194,9 +194,25 @@ const aroundList=()=>{
 const nearDetail=o=>{
  const f=howFar(o,1);
  $('mtitle').textContent=plain(o.n);$('msub').textContent=o.kind+', not in your days';
- body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${lookUp(o)}" target="_blank" rel="noopener">Google Maps</a></div>
- ${f?`<p class="maway">${f}</p>`:''}${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}<p class="know">This one comes from the street map, which only has its name and kind. Google Maps has its photos, rating and hours.</p></div>`;
+ body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${lookUp(o)}" target="_blank" rel="noopener">Photos and reviews</a></div>
+ ${f?`<p class="maway">${f}</p>`:''}${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}<div id="nmore" aria-live="polite"><p class="nwait">Looking for its hours</p></div></div>`;
+ const slot=$('nmore'),put=h=>{if(slot.isConnected)slot.innerHTML=h};
+ nearMore.get(o,d=>put(moreAbout(o,d))).catch(e=>{console.warn(e);put(moreAbout(o,null))});
 };
+// What the open sources know about a place: see nearMore in near.js. Its words come escaped.
+const JAPAN=()=>new Date().getTimezoneOffset()===-540?'':' (Japan time)';
+const moreAbout=(o,d)=>{
+ if(!d)return '<p class="know">Its details didn\'t load just now. Its hours, photos and rating are in Google Maps: tap Photos and reviews.</p>';
+ if(!d.rows.length&&!d.raw&&!d.facts.length&&!d.photo&&!d.about&&!d.wait)return '<p class="know">The free map has only its name and kind. Its hours, photos and rating are in Google Maps: tap Photos and reviews.</p>';
+ const [open,say]=d.hours?nearMore.openNow(d.hours):[0,''],p=d.photo,x=nearMore.esc;
+ return (d.say?`<p>Read as: <b>${d.say}</b></p>`:'')
+  +(say?`<p class="nopen${open?' on':''}">${say}${JAPAN()}</p>`:'')
+  +(d.rows.length?`<ul class="nhours">${d.rows.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`:d.raw?`<ul class="nhours"><li><b>Hours, as listed</b><span>${d.raw}</span></li></ul>`:'')
+  +(d.facts.length?`<ul class="nhours">${d.facts.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>`:'')
+  +(p?`<figure class="ph${p.h>p.w?' tall':''}"><img src="${x(p.src)}" width="${+p.w}" height="${+p.h}" decoding="async" alt="${o.n}" onerror="this.closest('figure').remove()"><figcaption><span>Photo: <a href="${x(p.page)}" target="_blank" rel="noopener">${x(p.by)}</a>, ${p.licUrl?`<a href="${x(p.licUrl)}" target="_blank" rel="noopener">${x(p.lic)}</a>`:x(p.lic)}</span></figcaption></figure>`:'')
+  +(d.about?`<p class="nabout">${d.about}${d.page?` <a href="${x(d.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`:'')
+  +(d.wait?'<p class="nwait">Looking for a photo</p>':'')
+  +`<p class="know">From OpenStreetMap, which volunteers keep up${d.checked?`. Last checked ${d.checked}`:''}. ${d.rows.length||d.raw?'Hours can be out of date, so look':'It has no hours for this one, so look'} in Google Maps before you go. Its rating and reviews are there too.</p>`};
 // Nearby opens on you, or where the map already is, or at the station where the days start
 const toNear=slow=>{if(!ready)return;
  const z=map.getZoom(),at=me&&near?me.at:z>=12.5?eye():base().at;

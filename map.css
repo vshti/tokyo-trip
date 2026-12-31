@@ -96,6 +96,9 @@ html.onmap nav.top,html.onmap footer{display:none}
 .btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);border:0;font-family:inherit;cursor:pointer}
 .maway{font-weight:700;margin-bottom:8px}
 .mdet .know{margin-top:12px}
+.nopen{font-weight:700;margin-top:10px}.nopen::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#b3261e;margin-right:8px}.nopen.on::before{background:#1a7f37}
+.nhours{list-style:none;margin:10px 0 0;padding:0}.nhours li{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:12px;padding:7px 0;border-top:1px solid var(--line)}.nhours li:last-child{border-bottom:1px solid var(--line)}.nhours span{overflow-wrap:anywhere}.nhours a{display:inline-block;padding:3px 0}
+.nabout{margin-top:12px}.nwait{margin-top:12px;color:var(--soft)}.nwait::after{content:" ..."}
 .mdet .mnext{margin-top:14px;padding-bottom:0}
 .mstep{display:flex;gap:8px;margin-top:16px}
 .mstep .btn{flex:1;min-height:48px;font-size:16px}
