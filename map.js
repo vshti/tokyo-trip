@@ -7,8 +7,10 @@
 //             #map-p-PLACEID  one place on the map of everything
 //             #map-near       what else is around, from the street map's own list (near.js)
 //             #map-n-LAT,LNG  one of those
+//             #map-v-PLACEID  a place that went viral (viral.js), shown in Nearby
 //
 // Your location is used in this browser only. This page never saves it or sends it anywhere.
+// The TikTok and YouTube links in Nearby are plain links with an area's or a place's name in them, opened only when tapped.
 {
 const {days,food,quiet,sights,addedIds,anime,photos,videos,pic,vid,esc,place,dir,H,zones}=window.TRIP;
 // The version in this file's own address, passed on so phones fetch the matching files
@@ -25,6 +27,7 @@ const plain=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(m,c)=>S
 
 // ---- the types of place: name, color, and an icon drawn as lines on a 24 by 24 grid
 const TYPES={
+ viral:['Viral','#14161a','M12.500 2.800c.4 3.700 5.700 6 5.700 11.200a6.200 6.200 0 0 1-12.400 0c0-2.300 1.100-4 2.500-5.300.2 1.600.8 2.600 1.700 3 .1-3.300.6-6.300 2.500-8.900z','#ffd21f'],
  food:['Food','#c2410c','M7 3v6a2.5 2.5 0 0 0 5 0V3M9.5 3v18M17 21V3c-2.200 1.500-3 4-3 7.500V13h3'],
  cafe:['Cafes and sweets','#8d5524','M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.500h1.500a2.300 2.300 0 0 1 0 4.600H16M8.500 3v2.500M12.500 3v2.500'],
  sight:['Sights','#7a3fd1','M3.500 5c5 1.600 12 1.600 17 0M6 10.500h12M8 6.500V20M16 6.500V20'],
@@ -34,7 +37,7 @@ const TYPES={
  station:['Stations','#46546a','M7.500 4h9A2.500 2.500 0 0 1 19 6.500V14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6.500A2.500 2.500 0 0 1 7.500 4zM5 11h14M9 17l-2 4M15 17l2 4']
 };
 const glyph=t=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"><path d="${TYPES[t][2]}"/></svg>`;
-const dot=(t,n,quiet)=>`<i class="td" style="${quiet?'color':'background'}:${TYPES[t][1]}">${glyph(t)}${n?`<em>${n}</em>`:''}</i>`;
+const dot=(t,n,quiet)=>`<i class="td" style="${quiet?'color':'background'}:${TYPES[t][1]}${!quiet&&TYPES[t][3]?';color:'+TYPES[t][3]:''}">${glyph(t)}${n?`<em>${n}</em>`:''}</i>`;
 
 // ---- every place, once, with where it is used
 let POS={};
@@ -160,11 +163,34 @@ const NEARLIST=14,NEARDOTS=16; // how close the map has to be, in Nearby and eve
 const eye=()=>{const p=room(),c=map.unproject([(box.clientWidth+p.left-p.right)/2,(box.clientHeight+p.top-p.bottom)/2]);return [c.lng,c.lat]};
 const inView=a=>{const q=map.project(a),h=box.clientHeight-heights().half;return q.x>0&&q.y>0&&q.x<box.clientWidth&&q.y<h};
 const nearSpot=()=>me&&near&&inView(me.at)?me.at:eye();
+// ---- places that went viral (viral.js). They are in no day, so they show in Nearby only
+let virals=[];
+const VIRALTOP=3,VIRALNEAR=3000; // how far the short list in Nearby looks. The Viral filter has no limit
+const readViral=()=>{virals=(window.VIRAL||[]).filter(v=>!byId.has(v.id)).map(v=>{
+  const o={key:'v-'+v.id,id:v.id,viral:1,extra:1,type:'viral',like:v.type,at:[v.lng,v.lat],p:[v.j||v.n,v.id],name:v.n,n:esc(v.n),sign:v.j?esc(v.j):'',w:esc(v.what),v};
+  nearBy.set(o.key,o);return o})};
+const viralNow=()=>virals.filter(o=>!type||type==='viral'||o.like===type);
+const byFar=(p,l)=>l.map(o=>[meters(p,o.at),o]).sort((a,b)=>a[0]-b[0]);
+const drawViral=()=>{if(ready)put('viral',around?some(viralNow().map(o=>pt(o.at,{key:o.key,img:'pin|viral|',n:o.name}))):none)};
+// The map's own dot for a place that is a viral pin already
+const bare=t=>String(t||'').toLowerCase().replace(/[\s・\-&'.]/g,'');
+const twin=o=>virals.some(v=>{if(meters(v.at,o.at)>120)return false;const a=[bare(v.v.n),bare(v.v.j)].filter(Boolean),b=[bare(o.name),bare(o.raw)].filter(x=>x.length>1);return a.some(x=>b.some(y=>x.includes(y)||y.includes(x)))});
+// Show at least the five closest
+const fitViral=slow=>{if(!ready||!virals.length)return;const p=me&&near?me.at:eye(),l=byFar(p,viralNow()).slice(0,5).map(x=>x[1].at);
+ map.fitBounds(boundsOf(me&&near?[me.at,...l]:l),{padding:room(),maxZoom:15.5,duration:slow&&!calm()?600:0})};
+// ---- what people post about this part of town: links to TikTok's own tag pages and to a YouTube search
+const out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+const tag=t=>'https://www.tiktok.com/tag/'+encodeURIComponent(t),tube=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t);
+const areaAt=p=>{const l=(window.VIRALAREAS||[]).map(a=>[meters(p,[a[3],a[2]]),a]).sort((a,b)=>a[0]-b[0])[0];return l&&l[0]<12000?l[1]:null};
+const liveRow=p=>{const a=p&&areaAt(p);if(!a)return '';const [en,ja]=a;
+ return `<div class="mlive"><h3>On TikTok now: ${esc(en)}</h3><p>${out(tag(ja+'グルメ'),'Food')}${out(tag(ja+'カフェ'),'Cafes')}${out(tag(en.toLowerCase().replace(/[^a-z]/g,'')),'In English')}${out(tube(ja+' グルメ'),'YouTube')}</p></div>`};
+const videosOf=t=>`<p class="mvids">Videos of it: ${out('https://www.tiktok.com/search?q='+encodeURIComponent(t),'TikTok')} ${out(tube(t),'YouTube')}</p>`;
 // Skip one that is already a pin here
 const known=o=>allPlaces().some(x=>{const m=meters(x.at,o.at);if(m>150)return false;if(m<12&&x.type===o.type)return true;
  const a=plain(x.n).toLowerCase(),b=o.name.toLowerCase();return a.includes(b)||b.includes(a)});
 const loadNear=async()=>{
  if(!ready||!shown)return;
+ if(around&&type==='viral'){nearTurn++;if(!sel){const t=body.scrollTop;list();body.scrollTop=t}return} // only our own list, so no tiles to read
  const turn=++nearTurn,close=map.getZoom()>=(around?NEARLIST:NEARDOTS)-.01;
  if(!close){shownNear=[];nearState='far';put('near',none);if(around&&!sel)list();return}
  if(around&&!shownNear.length&&!sel){nearState='wait';list()}
@@ -173,29 +199,34 @@ const loadNear=async()=>{
   const b=map.getBounds(),l=await nearPlaces([b.getWest(),b.getSouth(),b.getEast(),b.getNorth()]);
   if(turn!==nearTurn)return;
   const [w,s,e,n]=[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()];
-  shownNear=l.filter(o=>o.at[0]>w&&o.at[0]<e&&o.at[1]>s&&o.at[1]<n).filter(o=>{if(!('known'in o))o.known=known(o);return !o.known});
+  shownNear=l.filter(o=>o.at[0]>w&&o.at[0]<e&&o.at[1]>s&&o.at[1]<n).filter(o=>{if(!('known'in o)){o.known=known(o);o.twin=twin(o)}return !o.known});
   shownNear.forEach(o=>nearBy.has(o.key)||nearBy.set(o.key,o));nearState='ok';
  }catch(err){if(turn!==nearTurn)return;console.warn(err);nearState='bad'}
  drawNear();
  if(around&&!sel){const at=nearSpot(),t=listedAt&&meters(listedAt,at)<120?body.scrollTop:0;listedAt=at;if(!t)nearMax=40;list();body.scrollTop=t}
 };
-const nearNow=()=>shownNear.filter(o=>type?o.type===type:!o.minor);
+const nearNow=()=>shownNear.filter(o=>!(around&&o.twin)&&(type?o.type===type:!o.minor));
 const drawNear=()=>{if(ready)put('near',nearState==='ok'?some(nearNow().map(o=>pt(o.at,{key:o.key,img:'near|'+o.type,n:o.name,rank:o.rank}))):none)};
-const nearRow=(o,m,mine)=>`<li class="mr${o.near?' nr':''}"><button type="button" data-key="${o.key}">${dot(o.type,o.near?'':num(o),o.near)}<span class="mt"><b>${o.n}</b><span><strong>${mine?howFar(o):far(m)}</strong><br>${o.near?o.kind+(o.sign?', '+o.sign:''):(o.d?'In '+(o.d.k.length<2?dayName(o.d):'the '+dayName(o.d)+' day')+'. ':o.id===H[1]?'':'One of your extra ideas. ')+o.w}</span></span></button></li>`;
+const nearRow=(o,m,mine)=>`<li class="mr${o.near?' nr':''}"><button type="button" data-key="${o.key}">${dot(o.type,o.near?'':num(o),o.near)}<span class="mt"><b>${o.n}</b><span><strong>${mine?howFar(o):far(m)}</strong><br>${o.viral?esc(o.v.area)+'. '+o.w:o.near?o.kind+(o.sign?', '+o.sign:''):(o.d?'In '+(o.d.k.length<2?dayName(o.d):'the '+dayName(o.d)+' day')+'. ':o.id===H[1]?'':'One of your extra ideas. ')+o.w}</span></span></button></li>`;
 const aroundList=()=>{
  const mine=ready&&me&&near&&inView(me.at),p=ready?nearSpot():null;
- $('mtitle').textContent=type?TYPES[type][0]+' nearby':'Nearby';
- $('msub').textContent=mine?'Around you, nearest first':'Around the middle of the map, nearest first';
+ const only=type==='viral',vl=p?byFar(p,viralNow()):[],vs=only?vl:vl.filter(x=>x[0]<VIRALNEAR).slice(0,VIRALTOP);
+ $('mtitle').textContent=only?'Viral places':type?TYPES[type][0]+' nearby':'Nearby';
+ $('msub').textContent=only?`${vl.length} places, none in your days, nearest first`:mine?'Around you, nearest first':'Around the middle of the map, nearest first';
  const all=nearState==='ok'&&p?[...nearNow(),...allPlaces().filter(inType)].map(o=>[meters(p,o.at),o]).filter(x=>x[0]<1500).sort((a,b)=>a[0]-b[0]):[],l=all.slice(0,nearMax);
  const why={far:'Zoom in on the map to see what is there.',wait:'Looking for places.',bad:'The places didn\'t load. Check your connection, then move the map a little to try again.'}[nearState]||(type==='station'?'Stations are on the map itself. Pick another kind to see places.':'Nothing of this kind on this part of the map. Move the map to look further.');
- body.innerHTML=`<div class="mfrom">${mine?'':'<button type="button" data-from="me">Near me</button>'}${nearState==='far'?'<button type="button" data-in="1">Zoom in</button>':''}<span>Move the map to look somewhere else.</span></div>`
+ const vrows=l=>`<ul class="mlist">${l.map(([m,o])=>nearRow(o,m,mine&&from==='me')).join('')}</ul>`;
+ if(only){body.innerHTML=(mine?'':'<div class="mfrom"><button type="button" data-from="me">Near me</button><span>Or move the map to look somewhere else.</span></div>')+liveRow(p)
+   +(vl.length?vrows(vl):'<p class="mnone">The viral places didn\'t load. Check your connection and open the map again.</p>');return}
+ const top=liveRow(p)+(vl.length?`<h3 class="mvh">Went viral${vs.length?'':': none within 3 km'}</h3>${vs.length?vrows(vs):''}<div class="mfrom"><button type="button" data-viral="1">See all ${virals.length} viral places</button></div>`:'');
+ body.innerHTML=`<div class="mfrom">${mine?'':'<button type="button" data-from="me">Near me</button>'}${nearState==='far'?'<button type="button" data-in="1">Zoom in</button>':''}<span>Move the map to look somewhere else.</span></div>`+top+(top?'<h3 class="mvh">Everything around</h3>':'')
   +(l.length?`<ul class="mlist">${l.map(([m,o])=>nearRow(o,m,mine&&from==='me')).join('')}</ul>${all.length>l.length?'<div class="mfrom"><button type="button" data-more="1">Show more</button></div>':''}`:`<p class="mnone">${why}</p>`);
 };
 const nearDetail=o=>{
  const f=howFar(o,1);
  $('mtitle').textContent=plain(o.n);$('msub').textContent=o.kind+', not in your days';
  body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${lookUp(o)}" target="_blank" rel="noopener">Photos and reviews</a></div>
- ${f?`<p class="maway">${f}</p>`:''}${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}<div id="nmore" aria-live="polite"><p class="nwait">Looking for its hours</p></div></div>`;
+ ${f?`<p class="maway">${f}</p>`:''}${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}<div id="nmore" aria-live="polite"><p class="nwait">Looking for its hours</p></div>${videosOf(o.raw)}</div>`;
  const slot=$('nmore'),put=h=>{if(slot.isConnected)slot.innerHTML=h};
  nearMore.get(o,d=>put(moreAbout(o,d))).catch(e=>{console.warn(e);put(moreAbout(o,null))});
 };
@@ -213,12 +244,25 @@ const moreAbout=(o,d)=>{
   +(d.about?`<p class="nabout">${d.about}${d.page?` <a href="${x(d.page)}" target="_blank" rel="noopener">Wikipedia</a>`:''}</p>`:'')
   +(d.wait?'<p class="nwait">Looking for a photo</p>':'')
   +`<p class="know">From OpenStreetMap, which volunteers keep up${d.checked?`. Last checked ${d.checked}`:''}. ${d.rows.length||d.raw?'Hours can be out of date, so look':'It has no hours for this one, so look'} in Google Maps before you go. Its rating and reviews are there too.</p>`};
+// A place that went viral. Its words come from viral.js
+const viralDetail=o=>{
+ const f=howFar(o,1),v=o.v,post=/^(TikTok|YouTube|Instagram)$/.test(v.by),host=u=>/buzz-spot/.test(u)?'buzzspot':'HAMONI';
+ const facts=[['Line',v.line],['Hours',v.hours],['Cost',v.cost],['Booking',v.book],['Good to know',v.tip]].filter(x=>x[1]);
+ $('mtitle').textContent=v.n;$('msub').textContent=`Viral place in ${v.area}, not in your days`;
+ body.innerHTML=`<div class="mdet"><div class="macts"><a class="btn main" href="${goLink(o)}" target="_blank" rel="noopener">${icon.go}Directions</a><a class="btn alt" href="${place(o.p)}" target="_blank" rel="noopener">Google Maps</a></div>
+ ${f?`<p class="maway">${f}</p>`:''}<p>${o.w}</p>${o.sign?`<p>On the sign: <b lang="ja">${o.sign}</b></p>`:''}
+ <p class="note mwhy"><b>Went viral, ${esc(v.when)}.</b> ${esc(v.went)}</p><a class="btn mwatch" href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${post?'Watch the post on '+v.by:'Read the article, '+esc(v.by)}</a>
+ <ul class="nhours">${facts.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('')}</ul>${videosOf(v.j||v.n)}
+ <p class="know">Checked December 31, 2026. Look at its hours in Google Maps before you go.${v.count?` View counts were read on ${out(esc(v.count),host(v.count))}, not on the post.`:''}</p></div>`;
+};
 // Nearby opens on you, or where the map already is, or at the station where the days start
 const toNear=slow=>{if(!ready)return;
+ if(type==='viral'){fitViral(slow);return}
  const z=map.getZoom(),at=me&&near?me.at:z>=12.5?eye():base().at;
  go(at,Math.max(z>=12.5||me?z:0,15.3),slow)};
 const detail=o=>{
  if(o.near){nearDetail(o);return}
+ if(o.viral){viralDetail(o);return}
  const f=howFar(o,1),t=o.d&&'#day-'+o.d.k.toLowerCase()+'-'+o.i,s=day?inDay(day):[],i=s.indexOf(o);
  $('mtitle').textContent=plain(o.n);
  $('msub').textContent=o.extra?plain(o.h)+(o.zone?', '+o.zone[1]:''):o.alt?`${dayName(o.d)}. ${plain(o.h)}`:`${dayName(o.d)}, ${plain(o.h)}`;
@@ -249,12 +293,16 @@ body.addEventListener('click',e=>{
  if(b.dataset.from&&around){me&&near?(from='me',toMe(),drawRings()):locate();return}
  if(b.dataset.from){choose(from===b.dataset.from?null:b.dataset.from);return}
  if(b.dataset.in){toNear(1);return}
+ if(b.dataset.viral){pick('viral');return}
  if(b.dataset.more){nearMax+=60;redo();return}
  if(b.dataset.key)tap(byKey.get(b.dataset.key)||nearBy.get(b.dataset.key))});
-$('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- type=type===b.dataset.t?'':b.dataset.t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===type));
+const showType=t=>{type=t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===type))};
+const pick=t=>{const was=type;showType(type===t?'':t);
  if(sel){pushed=false;history.replaceState(null,'',here());sel=null}
- paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();drawNear();if(!around)fit(1)});
+ if(type==='viral'&&!around){history.replaceState(null,'','#map-near');setDay('near');fitViral(1);return} // they are in no day
+ paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();drawNear();drawViral();
+ if(!around)fit(1);else if(type==='viral')fitViral(1);else if(was==='viral')toNear(1),loadNear()};
+$('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)});
 
 // the part of the map that the panel doesn't cover
 const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'half':panel.dataset.at];return {top:92,left:34,right:76,bottom:Math.min(p+26,h*.72)}};
@@ -302,7 +350,7 @@ const drawMe=()=>{if(!ready)return;put('me',me?pt(me.at,{}):none);put('acc',me&&
 const pinPic=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canvas'),{width:W*S,height:W*S}),x=c.getContext('2d');x.scale(S,S);
  x.beginPath();x.arc(22,24,16.5,0,7);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=4*S;x.shadowOffsetY=S;x.fillStyle='#fff';x.fill();x.shadowColor='transparent';
  x.beginPath();x.arc(22,24,14.2,0,7);x.fillStyle=TYPES[t][1];x.fill();
- x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
+ x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle=TYPES[t][3]||'#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
  if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.8;x.strokeStyle=INK;x.stroke();x.fillStyle=INK;x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
  return c};
 // The small quiet dot of a place that is not in the days
@@ -314,7 +362,7 @@ const drawPin=(t,n,small)=>{const c=small?nearPic(t):pinPic(t,n);return c.getCon
 const layers=()=>{
  const halo='#ffffff',txt=INK;
  const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none,tolerance:.1},o));
- ['rings','ringn','acc','near','line','me','sel'].forEach(k=>src(k));
+ ['rings','ringn','acc','near','line','viral','me','sel'].forEach(k=>src(k));
  src('pins',{cluster:true,clusterRadius:34,clusterMaxZoom:14,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
  map.addLayer({id:'acc',type:'fill',source:'acc',paint:{'fill-color':ME,'fill-opacity':.16}});
  map.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':txt,'line-width':1.8,'line-opacity':.6}});
@@ -328,6 +376,7 @@ const layers=()=>{
  map.addLayer({id:'group',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],17,10,20,30,24],'circle-color':MANY,'circle-stroke-color':'#ffffff','circle-stroke-width':2.5}});
  map.addLayer({id:'group-n',type:'symbol',source:'pins',filter:['has','point_count'],layout:{'text-font':FONT,'text-size':15,'text-allow-overlap':true,'text-ignore-placement':true,
   'text-field':['case',['==',['get','dm'],0],['to-string',['get','point_count']],['==',['get','lo'],['get','hi']],['to-string',['get','lo']],['==',['get','one'],['+',1,['-',['get','hi'],['get','lo']]]],['concat',['to-string',['get','lo']],'–',['to-string',['get','hi']]],['concat',['to-string',['get','lo']],'+']]},paint:{'text-color':'#ffffff'}});
+ map.addLayer({id:'viral',type:'symbol',source:'viral',layout:{'icon-image':['get','img'],'icon-size':['interpolate',['linear'],['zoom'],10,.6,14,1],'icon-allow-overlap':true,'icon-ignore-placement':true,'text-field':['step',['zoom'],'',13.5,['get','n']],'text-font':FONT,'text-size':14,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.5,'text-justify':'auto','text-max-width':9,'text-optional':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2}});
  map.addLayer({id:'me-edge',type:'circle',source:'me',paint:{'circle-radius':12,'circle-color':'#ffffff','circle-stroke-color':'rgba(0,0,0,.25)','circle-stroke-width':1}});
  map.addLayer({id:'me',type:'circle',source:'me',paint:{'circle-radius':8,'circle-color':ME}});
  map.addLayer({id:'sel',type:'symbol',source:'sel',layout:{'icon-image':['get','img'],'icon-size':1.45,'icon-allow-overlap':true,'icon-ignore-placement':true,'text-field':['get','n'],'text-font':FONT,'text-size':16,'text-anchor':'top','text-offset':[0,1.7],'text-max-width':10,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
@@ -353,15 +402,15 @@ const start=async()=>{
  map.on('styleimagemissing',e=>{if(map.hasImage(e.id))return;const [k,t,n]=e.id.split('|');if((k==='pin'||k==='near')&&TYPES[t])map.addImage(e.id,drawPin(t,n,k==='near'),{pixelRatio:3});else map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
  let slow=setTimeout(()=>say('The street map is slow to load. Your places still work below.'),12000);
  map.once('idle',()=>clearTimeout(slow));
- map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawMe();const t=todo;todo=null;t&&t();loadNear()});
+ map.on('load',()=>{layers();ready=true;window.tripMap.map=map;drawPins();drawViral();drawMe();const t=todo;todo=null;t&&t();loadNear()});
  map.on('click',async e=>{
-  const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','pin','group','near']});
+  const p=e.point,f=map.queryRenderedFeatures([[p.x-14,p.y-14],[p.x+14,p.y+14]],{layers:['sel','viral','pin','group','near']});
   if(!f.length){if(sel)shut();return}
   const d=x=>{const q=map.project(x.geometry.coordinates);return Math.hypot(q.x-p.x,q.y-p.y)+(x.layer.id==='near'?6:0)};
   const g=f.sort((a,b)=>d(a)-d(b))[0];
   if(g.layer.id==='sel'){size('half');return}
   if(g.layer.id==='pin'){tap(byKey.get(g.properties.key));return}
-  if(g.layer.id==='near'){tap(nearBy.get(g.properties.key));return}
+  if(g.layer.id==='near'||g.layer.id==='viral'){tap(nearBy.get(g.properties.key));return}
   const z=await map.getSource('pins').getClusterExpansionZoom(g.properties.cluster_id);
   follow=false;paintLoc();go(g.geometry.coordinates,Math.min(z+.6,17),1,450);
  });
@@ -384,6 +433,7 @@ const choose=k=>{ // where distances are counted from
 };
 const toMe=()=>{
  if(!me||!near)return;follow=true;paintLoc();if(!ready)return;
+ if(around&&!sel&&type==='viral'){fitViral(1);return}
  if(around&&!sel){go(me.at,Math.max(map.getZoom(),15.3),1);return}
  const l=visible().slice().sort((a,b)=>meters(me.at,a.at)-meters(me.at,b.at)),to=sel||l[0];
  // you, with the place you're heading to if it's close enough to share the screen
@@ -423,10 +473,10 @@ $('mloc').onclick=locate;
 $('mdays').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();history.replaceState(null,'',a.getAttribute('href'));setDay(a.dataset.k);follow=around&&!!me;paintLoc();around?toNear(1):fit(1)});
 $('mfit').onclick=()=>{if(around){history.replaceState(null,'','#map');setDay('')}follow=false;paintLoc();if(panel.dataset.at==='full')size('half');fit(1)};
 const setDay=k=>{
- day=days.find(d=>d.k.toLowerCase()===k)||null;around=k==='near';sel=null;listTop=0;
+ day=days.find(d=>d.k.toLowerCase()===k)||null;around=k==='near';sel=null;listTop=0;if(type==='viral'&&!around)showType('');
  if(from==='base'&&day&&meters(base().at,inDay(day)[0].at)>30000)from=null;
  [...$('mdays').querySelectorAll('a')].forEach(a=>{const on=a.dataset.k===mode();on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on){const u=$('mdays');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
- paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawRings();loadNear();
+ paint();body.scrollTop=0;size(panel.dataset.at==='low'?'low':'half');drawPins();drawViral();drawRings();loadNear();
 };
 
 // ---- opened and closed by index.html
@@ -434,6 +484,7 @@ const route=h=>{
  let r=h.replace(/^map-?/,''),o=null,k='';
  if(r.startsWith('n-'))return {k:mode()||'near',o:nearBy.get(r)||null,find:nearBy.has(r)?'':r};
  if(r==='near')return {k:r,o:null};
+ if(r.startsWith('v-'))return {k:'near',o:nearBy.get(r)||null};
  if(r.endsWith('-i'))r=r.slice(0,-2)
  if(r.startsWith('p-'))o=byKey.get(r)||byId.get(r.slice(2));
  else{o=byKey.get(r)||null;k=o?o.d.k.toLowerCase():r}
@@ -459,7 +510,8 @@ let going=null;
 const boot=()=>going=going||(async()=>{
  say('Loading the map',1);
  try{const r=await fetch('positions.json?'+V);POS=await r.json();(self.ADDED||[]).forEach(a=>{if(a.lat&&a.lng)POS[a.id]=[a.lat,a.lng]})}catch(e){going=null;say('The map didn\'t load. Check your connection and tap Map again.',1);throw e}
- collect();
+ await need('script',{src:'viral.js?'+V}).catch(()=>console.warn('viral.js did not load'));
+ collect();readViral();
  await need('link',{rel:'stylesheet',href:'lib/maplibre-gl.css'}).catch(()=>0);
  say('Tap a pin or a place in the list for details.');
 })();

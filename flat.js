@@ -10,7 +10,7 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
  const src={},paint={},on={},g=L.layerGroup().addTo(m);let seen=[],groups=[];
  const feats=id=>{const d=src[id];return !d?[]:d.type==='FeatureCollection'?d.features:[d]};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:cls==='near'?-1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
+ const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:cls==='viral'?500:cls==='near'?-1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
  const pics={},pin=p=>{const [w,t,n]=p.img.split('|');const k=w+t+n;pics[k]=pics[k]||(w==='near'?tripMap.nearPic(t):tripMap.pinPic(t,n)).toDataURL();return `<img src="${pics[k]}" alt="">`};
  // pins closer than this many pixels share one circle
  const cluster=(l,z)=>{const out=[];l.forEach(f=>{const p=m.project(ll(f.geometry.coordinates),z+Z),near=z<15&&out.find(c=>Math.hypot(c.p.x-p.x,c.p.y-p.y)<34);near?near.l.push(f):out.push({p,l:[f]})});return out};
@@ -33,6 +33,7 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
    const at=[0,1].map(i=>c.l.reduce((a,f)=>a+f.geometry.coordinates[i],0)/c.l.length);
    put(at,c.l.length<10?38:c.l.length<30?44:52,`<i class="many">${label(c.l)}</i>`);
    seen.push({layer:{id:'group'},geometry:{type:'Point',coordinates:at},properties:{cluster_id:groups.push(c.l)-1}})});
+  feats('viral').forEach(f=>{const p=f.properties;if(chosen&&chosen.properties.key===p.key)return;const big=z>=12.5;put(f.geometry.coordinates,big?46:32,pin(p),z>=14?p.n:'','viral');seen.push({layer:{id:'viral'},geometry:f.geometry,properties:p})});
   feats('me').forEach(f=>put(f.geometry.coordinates,22,'<i class="me"></i>'));
   if(chosen){put(chosen.geometry.coordinates,66,pin(chosen.properties),chosen.properties.n,'sel');seen.push({layer:{id:'sel'},geometry:chosen.geometry,properties:chosen.properties})}
  };
