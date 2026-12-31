@@ -11,7 +11,7 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
  const feats=id=>{const d=src[id];return !d?[]:d.type==='FeatureCollection'?d.features:[d]};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
- const pin=p=>{const [,t,n]=p.img.split('|');return tripMap.dot(t,n)};
+ const pics={},pin=p=>{const [,t,n]=p.img.split('|');const k=t+n;pics[k]=pics[k]||tripMap.pinPic(t,n).toDataURL();return `<img src="${pics[k]}" alt="">`};
  // pins closer than this many pixels share one circle
  const cluster=(l,z)=>{const out=[];l.forEach(f=>{const p=m.project(ll(f.geometry.coordinates),z+Z),near=z<15&&out.find(c=>Math.hypot(c.p.x-p.x,c.p.y-p.y)<34);near?near.l.push(f):out.push({p,l:[f]})});return out};
  const label=l=>{const q=l.map(f=>f.properties);if(!q[0].dm)return l.length;const n=q.map(p=>p.lo),lo=Math.min(...n),hi=Math.max(...n),one=q.reduce((a,p)=>a+p.one,0);return lo===hi?lo:one===hi-lo+1?lo+'–'+hi:lo+'+'};
@@ -23,12 +23,12 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
   feats('ringn').forEach(f=>put(f.geometry.coordinates,40,'',f.properties.n,'ring'));
   const z=api.getZoom(),names=z>=14,chosen=feats('sel')[0];
   cluster(feats('pins'),z).forEach(c=>{
-   if(c.l.length<2){const f=c.l[0],p=f.properties;if(chosen&&chosen.properties.key===p.key)return;put(f.geometry.coordinates,36,pin(p),names?p.n:'');seen.push({layer:{id:'pin'},geometry:f.geometry,properties:p});return}
+   if(c.l.length<2){const f=c.l[0],p=f.properties;if(chosen&&chosen.properties.key===p.key)return;put(f.geometry.coordinates,46,pin(p),names?p.n:'');seen.push({layer:{id:'pin'},geometry:f.geometry,properties:p});return}
    const at=[0,1].map(i=>c.l.reduce((a,f)=>a+f.geometry.coordinates[i],0)/c.l.length);
    put(at,c.l.length<10?38:c.l.length<30?44:52,`<i class="many">${label(c.l)}</i>`);
    seen.push({layer:{id:'group'},geometry:{type:'Point',coordinates:at},properties:{cluster_id:groups.push(c.l)-1}})});
   feats('me').forEach(f=>put(f.geometry.coordinates,22,'<i class="me"></i>'));
-  if(chosen){put(chosen.geometry.coordinates,50,pin(chosen.properties),chosen.properties.n,'sel');seen.push({layer:{id:'sel'},geometry:chosen.geometry,properties:chosen.properties})}
+  if(chosen){put(chosen.geometry.coordinates,66,pin(chosen.properties),chosen.properties.n,'sel');seen.push({layer:{id:'sel'},geometry:chosen.geometry,properties:chosen.properties})}
  };
  let due=0;const soon=()=>{if(!due)due=requestAnimationFrame(()=>{due=0;draw()})};
  const fire=(k,e)=>(on[k]||[]).slice().forEach(f=>f(e));

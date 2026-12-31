@@ -101,7 +101,7 @@ box.innerHTML=`<div id="mapbox"></div>
 <div id="mbody"></div></section>`;
 const panel=$('mpanel'),body=$('mbody'),closer=panel.querySelector('.mx');
 let msgT=0;
-const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},9000)};
+const say=(t,stay)=>{clearTimeout(msgT);$('mmsg').textContent=t;if(t&&!stay)msgT=setTimeout(()=>{$('mmsg').textContent=''},7000)};
 
 // ---- what is shown now
 let day=null,type='',sel=null,map=null,ready=false,shown=false,todo=null,pushed=false,listTop=0;
@@ -129,7 +129,7 @@ addEventListener('resize',()=>shown&&size(panel.dataset.at,false));
 // ---- the list
 const row=(o,time)=>{const f=howFar(o);
  return `<li class="mr${o.alt?' alt':''}"><button type="button" data-key="${o.key}">${dot(o.type,num(o))}<span class="mt"><b>${o.n}</b><span>${f?`<strong>${f}</strong><br>`:''}${o.alt&&day?o.h+'. ':''}${o.w}</span></span>${time?`<time>${time}</time>`:''}</button></li>`};
-const leg=o=>o.next?`<li class="ml">${icon.walk}<span>${o.next.t}</span></li>`:'';
+const leg=o=>o.next?`<li class="ml">${o.next.m==='walking'?icon.walk:glyph('station')}<span>${o.next.t}</span></li>`:'';
 const head2=t=>`<li class="mh"><h3>${t}</h3></li>`;
 const list=()=>{
  const l=visible(),p=origin();
@@ -182,7 +182,7 @@ $('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!
  paint();body.scrollTop=0;if(panel.dataset.at==='low')size('low',false);drawPins();fit(1)});
 
 // the part of the map that the panel doesn't cover
-const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'half':panel.dataset.at];return {top:78,left:34,right:66,bottom:Math.min(p+26,h*.72)}};
+const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'half':panel.dataset.at];return {top:92,left:34,right:76,bottom:Math.min(p+26,h*.72)}};
 
 // ---- map
 const label=['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
@@ -210,12 +210,13 @@ const drawRings=()=>{if(!ready)return;const p=origin();
  put('ringn',p?some([1,2,3].map(k=>pt([p[0],p[1]+k*1000/110540],{n:k+' km'}))):none)};
 const drawMe=()=>{if(!ready)return;put('me',me?pt(me.at,{}):none);put('acc',me&&me.acc>25&&me.acc<5000?{type:'Feature',properties:{},geometry:{type:'Polygon',coordinates:[circle(me.at,me.acc)]}}:none);drawRings()};
 // Pins are drawn here, one picture for each type and number
-const drawPin=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canvas'),{width:W*S,height:W*S}),x=c.getContext('2d');x.scale(S,S);
+const pinPic=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canvas'),{width:W*S,height:W*S}),x=c.getContext('2d');x.scale(S,S);
  x.beginPath();x.arc(22,24,16.5,0,7);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=4*S;x.shadowOffsetY=S;x.fillStyle='#fff';x.fill();x.shadowColor='transparent';
  x.beginPath();x.arc(22,24,14.2,0,7);x.fillStyle=TYPES[t][1];x.fill();
  x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
  if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle=INK;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
- return x.getImageData(0,0,W*S,W*S)};
+ return c};
+const drawPin=(t,n)=>{const c=pinPic(t,n);return c.getContext('2d').getImageData(0,0,c.width,c.height)};
 const layers=()=>{
  const night=dark(),halo=night?'#0b0d10':'#ffffff',txt=night?'#ffffff':INK;
  const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none},o));
@@ -357,9 +358,9 @@ const boot=()=>going=going||(async()=>{
  try{const r=await fetch('positions.json?'+V);POS=await r.json();(self.ADDED||[]).forEach(a=>{if(a.lat&&a.lng)POS[a.id]=[a.lat,a.lng]})}catch(e){going=null;say('The map didn\'t load. Check your connection and tap Map again.',1);throw e}
  collect();
  await need('link',{rel:'stylesheet',href:'lib/maplibre-gl.css'}).catch(()=>0);
- say('Tap a pin to see the place. The number is its place in the day.');
+ say('Tap a pin or a place in the list for details.');
 })();
-window.tripMap={dot,open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
+window.tripMap={pinPic,open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
  if(!map&&!start.done){start.done=1;await need('script',{src:'lib/maplibre-gl.js'}).catch(()=>0);start()}},
  close,items,byKey};
 }
