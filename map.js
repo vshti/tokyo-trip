@@ -193,7 +193,11 @@ const readStyle=async()=>{
   s.layers.forEach(l=>{const k=l['source-layer'],p=l.paint=l.paint||{};
    if(l.type==='background')p['background-color']='#f5f3ee';
    else if(l.type==='fill'&&k==='water')p['fill-color']='#9ad3f5';
-   else if(l.type==='fill'&&k==='park'){p['fill-color']='#bfe6b0';p['fill-opacity']=.85}});
+   else if(l.type==='fill'&&k==='park'){p['fill-color']='#bfe6b0';p['fill-opacity']=.85}
+   else if(l.id==='landcover_grass'||l.id==='landcover_wood'){p['fill-color']=l.id==='landcover_wood'?'#a9dc9a':'#bfe6b0';p['fill-opacity']=.75}
+   else if(l.id==='landuse_residential')p['fill-color']='#ebe8e1';
+   else if(/_(major|transit)_rail$/.test(l.id)){p['line-color']='#7d8391';p['line-width']=['interpolate',['linear'],['zoom'],10,.7,14,1.6,18,3]} // trains are how you get around
+   else if(l.id==='poi_transit'){l.filter=['match',['get','class'],['airport','rail'],true,false];l.layout['text-font']=FONT;l.layout['text-size']=13;p['text-color']='#1f4e79'}});
   // English names first, with the Japanese name under it, to match the signs
   s.layers.forEach(l=>{const f=l.layout&&l.layout['text-field'];if(f&&JSON.stringify(f).includes('name'))
    l.layout['text-field']=l.layout['symbol-placement']==='line'?label:['case',['all',['has','name:en'],['has','name'],['!=',['get','name:en'],['get','name']]],['concat',['get','name:en'],'\n',['get','name']],label]});
