@@ -220,7 +220,7 @@ const pinPic=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canv
 const drawPin=(t,n)=>{const c=pinPic(t,n);return c.getContext('2d').getImageData(0,0,c.width,c.height)};
 const layers=()=>{
  const night=dark(),halo=night?'#0b0d10':'#ffffff',txt=night?'#ffffff':INK;
- const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none},o));
+ const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none,tolerance:.1},o));
  ['rings','ringn','acc','line','me','sel'].forEach(k=>src(k));
  src('pins',{cluster:true,clusterRadius:34,clusterMaxZoom:14,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
  map.addLayer({id:'acc',type:'fill',source:'acc',paint:{'fill-color':ME,'fill-opacity':.16}});
