@@ -11,14 +11,13 @@
 const {days,food,quiet,sights,addedIds,anime,photos,videos,pic,vid,esc,place,dir,H,zones}=window.TRIP;
 // The version in this file's own address, passed on so phones fetch the matching files
 const V=((document.currentScript||{}).src||'').split('?')[1]||'';
-const STYLE={light:'https://tiles.openfreemap.org/styles/liberty',dark:'https://tiles.openfreemap.org/styles/dark'};
+const STYLE='https://tiles.openfreemap.org/styles/liberty'; // bright in dark mode too, so it reads like a map and outdoors
 // Used only if the map above can't be reached
 const PLAIN={version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,maxzoom:19,attribution:'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'}},layers:[{id:'osm',type:'raster',source:'osm'}]};
-const INK='#14161a',ME='#1769e0',FONT=['Noto Sans Bold'];
+const INK='#14161a',ME='#1769e0',MANY='#d6363c',FONT=['Noto Sans Bold'];
 const $=i=>document.getElementById(i);
 const css=getComputedStyle(document.documentElement);
 const color=k=>css.getPropertyValue('--'+k).trim();
-const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const plain=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c));
 
@@ -113,7 +112,7 @@ const visible=()=>(day?inDay(day):allPlaces()).filter(inType);
 
 // ---- the panel: low, half or full
 const SIZES=['low','half','full'];
-const heights=()=>{const h=box.clientHeight,low=$('mhead').offsetHeight+(sel?0:$('mdays').offsetHeight);return {low:low+4,half:Math.max(Math.round(h*(sel?.54:.5)),Math.min(low+150,h*.7)),full:h-64}};
+const heights=()=>{const h=box.clientHeight,low=$('mhead').offsetHeight+(sel?0:$('mdays').offsetHeight);return {low:low+4,half:Math.max(Math.round(h*(sel?.46:.4)),Math.min(low+128,h*.6)),full:h-64}};
 const size=(at,slow=true)=>{panel.dataset.at=at;panel.classList.toggle('still',!slow);const h=heights()[at];box.style.setProperty('--ph',h+'px');
  $('mgrip').setAttribute('aria-label',at==='full'?'Make the list smaller':'Make the list bigger')};
 const step=n=>size(SIZES[Math.max(0,Math.min(2,SIZES.indexOf(panel.dataset.at)+n))]);
@@ -189,7 +188,12 @@ const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'
 const label=['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
 const readStyle=async()=>{
  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),12000);
- try{let r=await fetch(STYLE[dark()?'dark':'light'],{signal:stop.signal});if(!r.ok)r=await fetch(STYLE.light,{signal:stop.signal});if(!r.ok)throw r.status;const s=await r.json();
+ try{const r=await fetch(STYLE,{signal:stop.signal});if(!r.ok)throw r.status;const s=await r.json();
+  // the colors people know from map apps: blue water, green parks, pale ground
+  s.layers.forEach(l=>{const k=l['source-layer'],p=l.paint=l.paint||{};
+   if(l.type==='background')p['background-color']='#f5f3ee';
+   else if(l.type==='fill'&&k==='water')p['fill-color']='#9ad3f5';
+   else if(l.type==='fill'&&k==='park'){p['fill-color']='#bfe6b0';p['fill-opacity']=.85}});
   // English names first, with the Japanese name under it, to match the signs
   s.layers.forEach(l=>{const f=l.layout&&l.layout['text-field'];if(f&&JSON.stringify(f).includes('name'))
    l.layout['text-field']=l.layout['symbol-placement']==='line'?label:['case',['all',['has','name:en'],['has','name'],['!=',['get','name:en'],['get','name']]],['concat',['get','name:en'],'\n',['get','name']],label]});
@@ -215,23 +219,23 @@ const pinPic=(t,n)=>{const S=3,W=46,c=Object.assign(document.createElement('canv
  x.beginPath();x.arc(22,24,16.5,0,7);x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=4*S;x.shadowOffsetY=S;x.fillStyle='#fff';x.fill();x.shadowColor='transparent';
  x.beginPath();x.arc(22,24,14.2,0,7);x.fillStyle=TYPES[t][1];x.fill();
  x.save();x.translate(13,15);x.scale(.75,.75);x.strokeStyle='#fff';x.lineWidth=2.5;x.lineCap=x.lineJoin='round';x.stroke(new Path2D(TYPES[t][2]));x.restore();
- if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle=INK;x.fill();x.lineWidth=2;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
+ if(n){x.beginPath();x.arc(35,11,9.2,0,7);x.fillStyle='#fff';x.fill();x.lineWidth=1.8;x.strokeStyle=INK;x.stroke();x.fillStyle=INK;x.font=`800 ${n.length>1?10:12}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(n,35,11.6)}
  return c};
 const drawPin=(t,n)=>{const c=pinPic(t,n);return c.getContext('2d').getImageData(0,0,c.width,c.height)};
 const layers=()=>{
- const night=dark(),halo=night?'#0b0d10':'#ffffff',txt=night?'#ffffff':INK;
+ const halo='#ffffff',txt=INK;
  const src=(id,o)=>map.addSource(id,Object.assign({type:'geojson',data:none,tolerance:.1},o));
  ['rings','ringn','acc','line','me','sel'].forEach(k=>src(k));
  src('pins',{cluster:true,clusterRadius:34,clusterMaxZoom:14,clusterProperties:{lo:['min',['get','lo']],hi:['max',['get','hi']],one:['+',['get','one']],dm:['max',['get','dm']]}});
  map.addLayer({id:'acc',type:'fill',source:'acc',paint:{'fill-color':ME,'fill-opacity':.16}});
  map.addLayer({id:'rings',type:'line',source:'rings',paint:{'line-color':txt,'line-width':1.8,'line-opacity':.6}});
- map.addLayer({id:'line-edge',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':7,'line-opacity':.8}});
+ map.addLayer({id:'line-edge',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':6.5,'line-opacity':.7}});
  map.addLayer({id:'line',type:'line',source:'line',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':INK,'line-width':4}});
  map.addLayer({id:'ring-n',type:'symbol',source:'ringn',layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-allow-overlap':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
  const solo=['!',['has','point_count']];
  map.addLayer({id:'names',type:'symbol',source:'pins',minzoom:12.5,filter:solo,layout:{'text-field':['get','n'],'text-font':FONT,'text-size':14,'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':1.5,'text-justify':'auto','text-max-width':9,'text-optional':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2}});
  map.addLayer({id:'pin',type:'symbol',source:'pins',filter:solo,layout:{'icon-image':['get','img'],'icon-allow-overlap':true,'icon-ignore-placement':true,'symbol-sort-key':['-',0,['get','rank']]}});
- map.addLayer({id:'group',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],17,10,20,30,24],'circle-color':INK,'circle-stroke-color':'#ffffff','circle-stroke-width':2.5}});
+ map.addLayer({id:'group',type:'circle',source:'pins',filter:['has','point_count'],paint:{'circle-radius':['step',['get','point_count'],17,10,20,30,24],'circle-color':MANY,'circle-stroke-color':'#ffffff','circle-stroke-width':2.5}});
  map.addLayer({id:'group-n',type:'symbol',source:'pins',filter:['has','point_count'],layout:{'text-font':FONT,'text-size':15,'text-allow-overlap':true,'text-ignore-placement':true,
   'text-field':['case',['==',['get','dm'],0],['to-string',['get','point_count']],['==',['get','lo'],['get','hi']],['to-string',['get','lo']],['==',['get','one'],['+',1,['-',['get','hi'],['get','lo']]]],['concat',['to-string',['get','lo']],'–',['to-string',['get','hi']]],['concat',['to-string',['get','lo']],'+']]},paint:{'text-color':'#ffffff'}});
  map.addLayer({id:'me-edge',type:'circle',source:'me',paint:{'circle-radius':12,'circle-color':'#ffffff','circle-stroke-color':'rgba(0,0,0,.25)','circle-stroke-width':1}});

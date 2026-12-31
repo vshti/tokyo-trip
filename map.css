@@ -14,11 +14,13 @@ nav.top.away{transform:translateY(-101%)}
 .head .acts{margin-top:14px}.head .acts .btn{margin-top:0}
 .head .btn.map{background:#fff;color:#14161a;box-shadow:inset 0 0 0 3px #14161a}
 
+/* the map screen stays bright in dark mode */
+:root.onmap{color-scheme:light}
 html.onmap,html.onmap body{overflow:hidden;overscroll-behavior:none}
 html.onmap nav.top,html.onmap footer{display:none}
 .mv{position:fixed;inset:0 0 calc(var(--barh) + env(safe-area-inset-bottom));z-index:10;background:var(--know);overflow:hidden}
 .mv[hidden]{display:none}
-#map{--ph:50%;--me:#1457b8}
+#map{--ph:42%;--me:#1457b8}
 #mapbox{position:absolute;inset:0;font:inherit;isolation:isolate}
 #mapbox canvas:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 #mapbox .maplibregl-ctrl-attrib{font-size:12px;color:#14161a}
@@ -41,13 +43,13 @@ html.onmap nav.top,html.onmap footer{display:none}
 .mtools .on svg path{fill:currentColor}
 .mtools .busy svg{animation:mbusy 1s ease-in-out infinite alternate}
 @keyframes mbusy{to{opacity:.25}}
-#mmsg{position:absolute;top:100%;left:12px;right:74px;margin-top:-104px;padding:11px 14px;border-radius:12px;background:#14161a;color:#fff;font-size:16px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#mmsg{position:absolute;top:100%;left:12px;right:74px;margin-top:-104px;padding:11px 14px;border-radius:12px;background:#fff;color:#14161a;font-size:16px;line-height:1.35;box-shadow:0 1px 6px rgba(0,0,0,.35)}
 #mmsg:empty{display:none}
 
 /* a place's icon */
 .td{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font-style:normal}
 .td svg{width:62%;height:62%}
-.td em{position:absolute;top:-5px;right:-7px;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#14161a;color:#fff;border:2px solid var(--bg);font-size:12px;line-height:17px;font-weight:800;font-style:normal;text-align:center}
+.td em{position:absolute;top:-5px;right:-7px;min-width:21px;height:21px;padding:0 4px;border-radius:11px;background:#fff;color:#14161a;border:2px solid #14161a;font-size:12px;line-height:17px;font-weight:800;font-style:normal;text-align:center}
 
 /* the panel */
 #mpanel{position:absolute;inset:auto 0 0;height:var(--ph);max-width:640px;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr);background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -2px 14px rgba(0,0,0,.25);overflow:hidden;transition:height .25s cubic-bezier(.2,.8,.3,1)}
@@ -97,8 +99,6 @@ html.onmap nav.top,html.onmap footer{display:none}
 .mstep .btn{flex:1;min-height:48px;font-size:16px}
 .mstep .btn:disabled{opacity:.4;cursor:default}
 #map button:focus-visible,#map .mdays a:focus-visible,.bar a:focus-visible{outline:3px solid var(--me);outline-offset:-3px}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #map{--me:#7fb2ff}:root:not([data-theme=light]) .mfrom button[aria-pressed=true]{color:#14161a}}
-:root[data-theme=dark] #map{--me:#7fb2ff}:root[data-theme=dark] .mfrom button[aria-pressed=true]{color:#14161a}
 @media(prefers-reduced-motion:reduce){#mpanel,nav.top{transition:none}.mtools .busy svg{animation:none}}
 @media(min-width:900px){#mpanel{margin-left:16px;width:420px}}
 
@@ -107,7 +107,7 @@ html.onmap nav.top,html.onmap footer{display:none}
 #mapbox.flat .leaflet-control-attribution{font-size:12px;color:#14161a;background:rgba(255,255,255,.85)}
 .fp{display:grid;place-items:center}
 .fp img{width:100%;height:100%;display:block}
-.fp .many,.fp .me{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;background:#14161a;color:#fff;font-size:15px;line-height:1;font-weight:800;font-style:normal;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.fp .many,.fp .me{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;background:#d6363c;color:#fff;font-size:15px;line-height:1;font-weight:800;font-style:normal;box-shadow:0 1px 5px rgba(0,0,0,.4)}
 .fp .me{background:#1769e0}
 .fp b{position:absolute;top:92%;left:50%;transform:translateX(-50%);width:max-content;max-width:130px;margin-top:2px;text-align:center;font-size:14px;line-height:1.15;color:#14161a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
 .fp.sel b{font-size:16px}
