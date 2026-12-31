@@ -772,7 +772,7 @@ const show=()=>{
  const hash=location.hash.slice(1),isMap=/^map(-|$)/.test(hash),el=isMap?null:$(hash),sec=isMap?$('map'):el&&el.closest('[data-v]')||$('home'),v=sec.dataset.v,back=pos[v];
  cur='';
  document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s!==sec);
- document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ document.querySelectorAll('nav a').forEach(a=>{const up=a.hash==='#home'&&/^(day|area)-/.test(v),on=up||a.hash==='#'+v;on?a.setAttribute('aria-current',up?'true':'page'):a.removeAttribute('aria-current');
   if(on){const u=a.closest('ul');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
  document.documentElement.classList.toggle('onmap',isMap);document.querySelector('nav.top').classList.remove('away');
  if(isMap){openMap(hash);cur='';tapped=false;return}

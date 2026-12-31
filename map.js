@@ -91,7 +91,7 @@ const card=o=>{const t=thumb(o),f=howFar(o);
  <div class="mgo"><a class="btn" href="${goLink(o)}" target="_blank" rel="noopener" aria-label="Directions to ${esc(plain(o.n))} from where you are">${icon.go}Directions</a><button class="btn alt" type="button" aria-label="Details of ${esc(plain(o.n))}">Details</button></div></li>`};
 let mute=0;
 const cardOf=o=>[...$('mcards').children].find(l=>l.dataset.key===o.key);
-const drawCards=()=>{$('mcards').innerHTML=cards.map(card).join('');toCard()};
+const drawCards=()=>{mute=Date.now()+450;$('mcards').innerHTML=cards.map(card).join('');toCard()};
 const toCard=smooth=>{const l=sel&&cardOf(sel);if(!l)return;
  mute=Date.now()+(smooth?700:250);
  $('mcards').scrollTo({left:l.offsetLeft-($('mcards').clientWidth-l.offsetWidth)/2,behavior:smooth&&!calm()?'smooth':'auto'})};
