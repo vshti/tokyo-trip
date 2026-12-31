@@ -50,6 +50,7 @@ html.onmap nav.top,html.onmap footer{display:none}
 .mc small i{display:grid;place-items:center;min-width:26px;height:26px;padding:0 5px;border-radius:13px;background:var(--c,#fff);color:#14161a;border:2px solid #14161a;font-style:normal;font-size:13px;font-weight:900}
 .mc b{font-size:19px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mc .w2{font-size:15px;line-height:1.35;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc small,.mc b,.mc .w2,.mc .away{grid-column:1}
 .mc .away{font-size:15px;font-weight:700}
 .mgo{display:flex;gap:8px;padding:4px 14px 12px}
 .mgo .btn,.mgo button{flex:1;min-height:46px;padding:8px 10px}
