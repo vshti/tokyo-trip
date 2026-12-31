@@ -71,7 +71,7 @@ html.onmap nav.top,html.onmap footer{display:none}
 .mdays li{flex:none}
 .mdays a{display:grid;place-items:center;min-width:46px;height:44px;padding:0 13px;border-radius:22px;border:3px solid var(--c,var(--line));font-weight:800;font-size:16px;text-decoration:none;color:var(--ink)}
 .mdays a[aria-current]{background:var(--c,var(--ink));color:var(--k);border-color:#14161a}
-.mdays li:first-child a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mdays li:nth-child(-n+2) a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #mbody{overflow-y:auto;overscroll-behavior:contain;padding-bottom:16px}
 .mfrom{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 16px 6px;font-size:15px;color:var(--soft)}
 .mfrom button{min-height:40px;padding:0 14px;border:0;border-radius:20px;background:var(--know);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}

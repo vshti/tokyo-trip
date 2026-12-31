@@ -10,7 +10,7 @@ window.flatMap=(el,{center,zoom,minZoom,maxZoom})=>{
  const src={},paint={},on={},g=L.layerGroup().addTo(m);let seen=[],groups=[];
  const feats=id=>{const d=src[id];return !d?[]:d.type==='FeatureCollection'?d.features:[d]};
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
+ const put=(at,size,html,name,cls='')=>L.marker(ll(at),{interactive:false,keyboard:false,zIndexOffset:cls==='sel'?1000:cls==='near'?-1000:0,icon:L.divIcon({className:'fp '+cls,iconSize:[size,size],html:html+(name?`<b>${esc(name)}</b>`:'')})}).addTo(g);
  const pics={},pin=p=>{const [w,t,n]=p.img.split('|');const k=w+t+n;pics[k]=pics[k]||(w==='near'?tripMap.nearPic(t):tripMap.pinPic(t,n)).toDataURL();return `<img src="${pics[k]}" alt="">`};
  // pins closer than this many pixels share one circle
  const cluster=(l,z)=>{const out=[];l.forEach(f=>{const p=m.project(ll(f.geometry.coordinates),z+Z),near=z<15&&out.find(c=>Math.hypot(c.p.x-p.x,c.p.y-p.y)<34);near?near.l.push(f):out.push({p,l:[f]})});return out};

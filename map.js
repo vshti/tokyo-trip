@@ -155,7 +155,7 @@ const list=()=>{
 };
 // ---- what else is around: places from the street map that are not in the days or the ideas
 const nearBy=new Map(); // every one seen so far, by key
-let shownNear=[],nearState='wait',nearTurn=0,listedAt=null;
+let shownNear=[],nearState='wait',nearTurn=0,listedAt=null,nearMax=40;
 const NEARLIST=14,NEARDOTS=16; // how close the map has to be, in Nearby and everywhere else
 const eye=()=>{const p=room(),c=map.unproject([(box.clientWidth+p.left-p.right)/2,(box.clientHeight+p.top-p.bottom)/2]);return [c.lng,c.lat]};
 const inView=a=>{const q=map.project(a),h=box.clientHeight-heights().half;return q.x>0&&q.y>0&&q.x<box.clientWidth&&q.y<h};
@@ -177,19 +177,19 @@ const loadNear=async()=>{
   shownNear.forEach(o=>nearBy.has(o.key)||nearBy.set(o.key,o));nearState='ok';
  }catch(err){if(turn!==nearTurn)return;console.warn(err);nearState='bad'}
  drawNear();
- if(around&&!sel){const at=nearSpot(),t=listedAt&&meters(listedAt,at)<120?body.scrollTop:0;listedAt=at;list();body.scrollTop=t}
+ if(around&&!sel){const at=nearSpot(),t=listedAt&&meters(listedAt,at)<120?body.scrollTop:0;listedAt=at;if(!t)nearMax=40;list();body.scrollTop=t}
 };
 const nearNow=()=>shownNear.filter(o=>type?o.type===type:!o.minor);
 const drawNear=()=>{if(ready)put('near',nearState==='ok'?some(nearNow().map(o=>pt(o.at,{key:o.key,img:'near|'+o.type,n:o.name,rank:o.rank}))):none)};
-const nearRow=(o,m,mine)=>`<li class="mr${o.near?' nr':''}"><button type="button" data-key="${o.key}">${dot(o.type,o.near?'':num(o),o.near)}<span class="mt"><b>${o.n}</b><span><strong>${mine?howFar(o):far(m)}</strong><br>${o.near?o.kind+(o.sign?', '+o.sign:''):(o.d?'In '+(o.d.k.length<2?dayName(o.d):'the '+dayName(o.d)+' day'):'One of your extra ideas')+'. '+o.w}</span></span></button></li>`;
+const nearRow=(o,m,mine)=>`<li class="mr${o.near?' nr':''}"><button type="button" data-key="${o.key}">${dot(o.type,o.near?'':num(o),o.near)}<span class="mt"><b>${o.n}</b><span><strong>${mine?howFar(o):far(m)}</strong><br>${o.near?o.kind+(o.sign?', '+o.sign:''):(o.d?'In '+(o.d.k.length<2?dayName(o.d):'the '+dayName(o.d)+' day')+'. ':o.id===H[1]?'':'One of your extra ideas. ')+o.w}</span></span></button></li>`;
 const aroundList=()=>{
  const mine=ready&&me&&near&&inView(me.at),p=ready?nearSpot():null;
  $('mtitle').textContent=type?TYPES[type][0]+' nearby':'Nearby';
  $('msub').textContent=mine?'Around you, nearest first':'Around the middle of the map, nearest first';
- const l=nearState==='ok'&&p?[...nearNow(),...allPlaces().filter(inType)].map(o=>[meters(p,o.at),o]).filter(x=>x[0]<1500).sort((a,b)=>a[0]-b[0]).slice(0,60):[];
+ const all=nearState==='ok'&&p?[...nearNow(),...allPlaces().filter(inType)].map(o=>[meters(p,o.at),o]).filter(x=>x[0]<1500).sort((a,b)=>a[0]-b[0]):[],l=all.slice(0,nearMax);
  const why={far:'Zoom in on the map to see what is there.',wait:'Looking for places.',bad:'The places didn\'t load. Check your connection, then move the map a little to try again.'}[nearState]||(type==='station'?'Stations are on the map itself. Pick another kind to see places.':'Nothing of this kind on this part of the map. Move the map to look further.');
  body.innerHTML=`<div class="mfrom">${mine?'':'<button type="button" data-from="me">Near me</button>'}${nearState==='far'?'<button type="button" data-in="1">Zoom in</button>':''}<span>Move the map to look somewhere else.</span></div>`
-  +(l.length?`<ul class="mlist">${l.map(([m,o])=>nearRow(o,m,mine&&from==='me')).join('')}</ul>`:`<p class="mnone">${why}</p>`);
+  +(l.length?`<ul class="mlist">${l.map(([m,o])=>nearRow(o,m,mine&&from==='me')).join('')}</ul>${all.length>l.length?'<div class="mfrom"><button type="button" data-more="1">Show more</button></div>':''}`:`<p class="mnone">${why}</p>`);
 };
 const nearDetail=o=>{
  const f=howFar(o,1);
@@ -233,6 +233,7 @@ body.addEventListener('click',e=>{
  if(b.dataset.from&&around){me&&near?(from='me',toMe(),drawRings()):locate();return}
  if(b.dataset.from){choose(from===b.dataset.from?null:b.dataset.from);return}
  if(b.dataset.in){toNear(1);return}
+ if(b.dataset.more){nearMax+=60;redo();return}
  if(b.dataset.key)tap(byKey.get(b.dataset.key)||nearBy.get(b.dataset.key))});
 $('mtypes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  type=type===b.dataset.t?'':b.dataset.t;[...$('mtypes').querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===type));
@@ -247,7 +248,7 @@ const room=()=>{const h=box.clientHeight,p=heights()[panel.dataset.at==='full'?'
 const go=(at,zoom,slow,ms=600)=>{const p=room();map.easeTo({center:at,zoom,offset:[(p.left-p.right)/2,(p.top-p.bottom)/2],duration:slow&&!calm()?ms:0})};
 
 // ---- map
-const label=['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
+const label=['coalesce',['get','name:en'],['get','name']]; // not name:latin, which can be a machine's spelling
 const readStyle=async()=>{
  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),12000);
  try{const r=await fetch(STYLE,{signal:stop.signal});if(!r.ok)throw r.status;const s=await r.json();

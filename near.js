@@ -5,7 +5,7 @@ window.nearPlaces=(()=>{
 const SOURCE='https://tiles.openfreemap.org/planet',Z=14; // every place is in the zoom 14 tiles
 // kind in the map data: [type on this site, words shown]. A third value of 1 is shown only when its type is picked at the top.
 const KIND={
- restaurant:['food','Restaurant'],fast_food:['food','Quick food'],food_court:['food','Food court'],bar:['food','Bar'],pub:['food','Pub'],biergarten:['food','Beer garden'],
+ restaurant:['food','Restaurant'],fast_food:['food','Quick food'],food_court:['food','Food court'],bar:['food','Bar'],pub:['food','Pub or izakaya'],biergarten:['food','Beer garden'],
  cafe:['cafe','Cafe'],coffee:['cafe','Coffee shop'],tea:['cafe','Tea shop'],bakery:['cafe','Bakery'],pastry:['cafe','Pastry shop'],confectionery:['cafe','Sweets shop'],chocolate:['cafe','Chocolate shop'],ice_cream:['cafe','Ice cream'],
  attraction:['sight','Sight'],viewpoint:['sight','Viewpoint'],museum:['sight','Museum'],gallery:['sight','Gallery'],arts_centre:['sight','Arts centre'],castle:['sight','Castle'],ruins:['sight','Ruins'],monument:['sight','Monument'],theatre:['sight','Theatre'],cinema:['sight','Cinema'],zoo:['sight','Zoo'],aquarium:['sight','Aquarium'],theme_park:['sight','Theme park'],planetarium:['sight','Planetarium'],
  shinto:['sight','Shrine'],buddhist:['sight','Temple'],christian:['sight','Church',1],place_of_worship:['sight','Place of worship',1],artwork:['sight','Public art',1],memorial:['sight','Memorial',1],
