@@ -196,6 +196,9 @@ const start=async()=>{
 };
 
 // ---- where you are
+// To try this away from Japan, open the page with ?at=35.7106,139.7967 before the #
+const trial=/[?&]at=(-?[\d.]+),(-?[\d.]+)/.exec(location.search);
+const gps=trial?{watchPosition(ok){setTimeout(()=>ok({coords:{latitude:+trial[1],longitude:+trial[2],accuracy:15}}),300);return 1},clearWatch(){}}:navigator.geolocation;
 let watch=null,follow=false,asked=false;
 const paintLoc=()=>{const b=$('mloc');b.setAttribute('aria-pressed',watch!==null);b.querySelector('span').textContent=watch===null?'Where am I?':me?(near?(follow?'Near me':'Back to me'):'Far away'):'Looking'};
 const toMe=()=>{
@@ -208,14 +211,14 @@ const toMe=()=>{
  if(to&&meters(me.at,to.at)<12000)map.fitBounds(boundsOf([me.at,to.at]),{padding:room(),maxZoom:16,duration:calm()?0:600});
  else map.easeTo({center:me.at,zoom:14.5,padding:room(),duration:calm()?0:600});
 };
-const stopWatch=()=>{if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null};
+const stopWatch=()=>{if(watch!==null)gps.clearWatch(watch);watch=null};
 const startWatch=()=>{
  let first=!me;
- watch=navigator.geolocation.watchPosition(p=>{
+ watch=gps.watchPosition(p=>{
   const was=me;me={at:[p.coords.longitude,p.coords.latitude],acc:p.coords.accuracy||50};
   const d=Math.min(...allPlaces().map(o=>meters(me.at,o.at)));near=d<AWAY;
   drawMe();
-  if(first){first=false;say(near?'':`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so walking times start once you're in Japan.`);near?toMe():drawCards();paintLoc();return}
+  if(first){first=false;say(near?trial?'This is a trial with a made-up position.':'':`You're about ${Math.round(d/1000).toLocaleString('en')} km from the nearest place, so walking times start once you're in Japan.`);near?toMe():drawCards();paintLoc();return}
   if(near&&(!was||meters(was.at,me.at)>25)){[...$('mcards').children].forEach(refresh);if(follow&&ready)map.easeTo({center:me.at,padding:room(),duration:calm()?0:500})}
   paintLoc();
  },e=>{
@@ -229,7 +232,7 @@ const refresh=l=>{const o=byKey.get(l.dataset.key);if(!o)return;const t=howFar(o
  if(t&&!a){a=document.createElement('span');a.className='away';l.querySelector('button').append(a)}
  if(a)a.textContent=t;l.querySelector('.mgo a').href=goLink(o)};
 $('mloc').onclick=()=>{
- if(!('geolocation' in navigator)||!isSecureContext){say('This browser can\'t share your location. Directions still starts from where you are.');return}
+ if(!gps||!isSecureContext){say('This browser can\'t share your location. Directions still starts from where you are.');return}
  if(watch===null){asked=true;follow=true;say('');startWatch();return}
  if(me&&near&&!follow){toMe();return}
  if(!me)return;
