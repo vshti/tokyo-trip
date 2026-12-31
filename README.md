@@ -9,7 +9,7 @@ A day by day Tokyo itinerary with a map, made for phones. It is a plain static s
 - `map.js`, `flat.js` or `viral.js` changed? Give the `?v=` in `index.html` a new value, so phones fetch the new files.
 - `img/` holds the photos, and `img/t/` a 220 pixel square copy of each for lists and cards.
 - `lib/` holds MapLibre GL JS 5.24.1 and Leaflet 1.9.4, unchanged, with their licenses.
-- `viral.js` holds places that went viral on social media, one per line, each with the post or article, and a list of areas for the links to TikTok and YouTube. They show only under Viral on the map, closest first, and they are in no day. The links are plain: they carry an area's or a place's name and nothing about the visitor.
+- `viral.js` holds places that went viral on social media, one per line, each with the post or article, clips of it with their view counts, what to order, and a list of areas for the links to TikTok and YouTube. They are in no day. Viral on the map is a layer: turn it on or off over every place or over a day. The links are plain: they carry an area's or a place's name and nothing about the visitor. Clip pictures come from YouTube while Viral is on, and are not copied here. A player loads only when its clip is tapped.
 - `flat.js` draws a plain map with Leaflet in browsers that have no WebGL.
 
 ## Adding a place

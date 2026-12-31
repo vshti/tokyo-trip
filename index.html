@@ -133,7 +133,7 @@ a.tag{min-height:44px;border-radius:22px;padding-inline:16px}
 footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:18px 0 40px;margin-top:20px}
 @media(min-width:700px){h1{font-size:52px}.head h1{font-size:40px}}
 </style>
-<link rel="stylesheet" href="map.css?v=7351ea3d">
+<link rel="stylesheet" href="map.css?v=282f35de">
 </head>
 <body>
 <nav class="top" aria-label="Days and areas"><ul id="tabs"></ul><div class="ar"><b id="arl">Areas</b><ul id="atabs" aria-labelledby="arl"></ul></div></nav>
@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding
 <div id="views"></div>
 </main>
 <nav class="bar" aria-label="Main"><ul id="bar"></ul></nav>
-<footer><div class="w">Places and hours checked December 26, 2026, and the Sumida River stops, Nikko, Mount Fuji, Izu and Narita on December 27, Zoff and Tamahide on December 28, and Kameido Tenjin, the Tokyo Station snack shops, Mister Donut and the Takeshiba deck on December 29, and Days F, G, H and I on December 31. Look again the day before you go. Train times are from Google Maps, and walking times between stops are estimates. All times are Tokyo time. Photos are from Wikimedia Commons, made smaller, with each photographer and license named below the photo or under Photo credits. Video pictures and titles are from YouTube, and each one opens its video. Pin positions are from Overture Maps and © OpenStreetMap contributors. Your location is used only on your phone. This page never saves it or sends it anywhere. The street map loads from OpenFreeMap for the part of the map you look at. The TikTok and YouTube links under Viral carry only the name of an area or a place, never your position.</div></footer>
+<footer><div class="w">Places and hours checked December 26, 2026, and the Sumida River stops, Nikko, Mount Fuji, Izu and Narita on December 27, Zoff and Tamahide on December 28, and Kameido Tenjin, the Tokyo Station snack shops, Mister Donut and the Takeshiba deck on December 29, and Days F, G, H and I on December 31. Look again the day before you go. Train times are from Google Maps, and walking times between stops are estimates. All times are Tokyo time. Photos are from Wikimedia Commons, made smaller, with each photographer and license named below the photo or under Photo credits. Video pictures and titles are from YouTube, and each one opens its video. Pin positions are from Overture Maps and © OpenStreetMap contributors. Your location is used only on your phone. This page never saves it or sends it anywhere. The street map loads from OpenFreeMap for the part of the map you look at. The TikTok and YouTube links under Viral carry only the name of an area or a place, never your position. Pictures of viral clips load from YouTube while Viral is on, and a clip's player loads from YouTube, TikTok or Instagram only when you tap it.</div></footer>
 <script src="added.js"></script>
 <script>
 {
@@ -775,7 +775,7 @@ addEventListener('scroll',()=>{if(cur)pos[cur]=scrollY},{passive:true});
 // The map's own code loads the first time it is opened
 window.TRIP={days,food,quiet,sights,addedIds,anime,zones,photos,videos,pic,vid,esc,place,dir,H};
 let mapCode=null;
-const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=7351ea3d';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
+const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js?v=282f35de';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
  mapCode.then(()=>tripMap.open(h)).catch(()=>0)};
 // The top bar steps aside while reading down, and comes back on the way up
 let last=0;
