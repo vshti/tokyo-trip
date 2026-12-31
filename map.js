@@ -157,7 +157,7 @@ const layers=()=>{
  map.addLayer({id:'sel-n',type:'symbol',source:'sel',layout:{'text-field':['get','t'],'text-font':FONT,'text-size':17,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':INK}});
  map.addLayer({id:'sel-name',type:'symbol',source:'sel',layout:{'text-field':['get','n'],'text-font':FONT,'text-size':16,'text-anchor':'top','text-offset':[0,1.8],'text-max-width':10,'text-allow-overlap':true},paint:{'text-color':txt,'text-halo-color':halo,'text-halo-width':2.5}});
 };
-const boundsOf=l=>{const b=new maplibregl.LngLatBounds();l.forEach(a=>b.extend(a));return b};
+const boundsOf=l=>[Math.min,Math.max].map(f=>[0,1].map(i=>f(...l.map(a=>a[i]))));
 const mid=l=>[...l].sort((a,b)=>a-b)[l.length>>1];
 // A far starting station (for Mount Fuji) stays on the map, but the view is framed on the rest
 const frame=()=>{let l=day?inDay(day).map(o=>o.at):allPlaces().map(o=>o.at);
@@ -166,10 +166,15 @@ const fit=slow=>{if(ready)map.fitBounds(boundsOf(frame()),{padding:room(),maxZoo
 
 const start=async()=>{
  const style=await readStyle();
- try{map=new maplibregl.Map({container:'mapbox',style,center:[139.76,35.69],zoom:11,minZoom:5,maxZoom:19,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:150})}
- catch(err){console.warn(err);if(/debug/.test(location.search)){say('Map error: '+String(err&&err.message||err).slice(0,300),1);return}say('This browser can\'t draw the map. Swipe the places below, and Directions still opens Google Maps.',1);return}
+ const o={container:'mapbox',style,center:[139.76,35.69],zoom:11,minZoom:5,maxZoom:19,attributionControl:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,fadeDuration:150};
+ try{map=new maplibregl.Map(o);map.addControl(new maplibregl.AttributionControl({compact:true}),'top-left')}
+ catch(err){
+  console.warn(err);
+  // no WebGL here, or the map's code didn't arrive: draw plain map pictures instead
+  try{await Promise.all([need('link',{rel:'stylesheet',href:'lib/leaflet.css'}),need('script',{src:'lib/leaflet.js'})]);await need('script',{src:'flat.js'});map=flatMap($('mapbox'),o)}
+  catch(e){console.warn(e);map=null;say('This browser can\'t draw the map. The days and Directions still work.',1);return}
+ }
  map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
- map.addControl(new maplibregl.AttributionControl({compact:true}),'top-left');
  map.on('styleimagemissing',e=>{if(!map.hasImage(e.id))map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
  let slow=setTimeout(()=>say('The street map is slow to load. Your places still work below.'),12000);
  map.once('idle',()=>clearTimeout(slow));
@@ -302,6 +307,6 @@ const boot=()=>going=going||(async()=>{
  say('Tap a pin to see the place. White pins are extra ideas.');
 })();
 window.tripMap={open:async h=>{await boot();if(!/^#map(-|$)/.test(location.hash))return;open(location.hash.slice(1));
- if(!map&&!start.done){start.done=1;try{await need('script',{src:'lib/maplibre-gl.js'})}catch{say('The map didn\'t load. Check your connection and reload.',1);return}start()}},
+ if(!map&&!start.done){start.done=1;await need('script',{src:'lib/maplibre-gl.js'}).catch(()=>0);start()}},
  close,items,byKey};
 }

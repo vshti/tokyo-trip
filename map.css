@@ -72,3 +72,14 @@ html.onmap nav.top,html.onmap footer{display:none}
 @media(prefers-reduced-motion:reduce){#msheet{animation:none}nav.top{transition:none}}
 @media(min-width:900px){.mc{width:380px}}
 @media(max-height:560px){.mc .w2{display:none}.mc img{width:52px;height:52px}}
+/* the plain picture map, see flat.js */
+#mapbox{isolation:isolate}
+#mapbox.flat{background:#dfe3e6;font-family:inherit}
+#mapbox.flat .leaflet-control-attribution{font-size:12px;color:#14161a;background:rgba(255,255,255,.85)}
+.fp{display:grid;place-items:center}
+.fp i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #14161a;color:#14161a;font-size:15px;line-height:1;font-weight:900;font-style:normal}
+.fp.many i{border-color:#fff;color:#fff}
+.fp.me i{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.fp.sel i{box-shadow:0 0 0 5px #fff,0 0 0 7px #14161a}
+.fp b{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:130px;margin-top:3px;text-align:center;font-size:14px;line-height:1.15;color:#14161a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff}
+.fp.sel b{margin-top:9px;font-size:16px}
