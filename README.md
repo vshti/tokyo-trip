@@ -1,0 +1,26 @@
+# Tokyo trip
+
+A day by day Tokyo itinerary with a map, made for phones. It is a plain static site with no build step.
+
+- `index.html` holds the pages and all the places: `days`, `food`, `quiet` and `anime`.
+- `added.js` holds places added later, one per line.
+- `positions.json` holds where each place is: Google place id, then latitude, longitude and name.
+- `map.js` and `map.css` are the map. It loads the first time it is opened.
+- `img/` holds the photos, and `img/t/` a 220 pixel square copy of each for lists and cards.
+- `lib/` holds MapLibre GL JS 5.24.1, unchanged, with its license.
+
+## Adding a place
+
+Add one line to `added.js`. It then shows as a new idea in its area, in the Food or Places list and on the map.
+
+```
+{"area":"gin","kind":"food","name":"Name of the place","id":"Google place id","lat":35.67,"lng":139.76,"what":"What it is","know":"Hours and one thing to know."},
+```
+
+To put it in a day instead, add it to `days` in `index.html` and give it a line in `positions.json`.
+
+Keep personal details out: no names of travellers, hotels, dates, flights or bookings.
+
+## Credits
+
+Street map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap. Pin positions: Overture Maps and © OpenStreetMap contributors. Photo credits are on the pages.

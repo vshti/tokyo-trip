@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tokyo trip</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A Tokyo itinerary, day by day, with a map.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111317" media="(prefers-color-scheme:dark)">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>if(location.search==='?dark')document.documentElement.dataset.theme='dark'</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111317);--ink:light-dark(#14161a,#f3f3f1);--soft:light-dark(#50555e,#b4b9c2);--line:light-dark(#d5d8dd,#343942);--know:light-dark(#f1f2f4,#1f232a);--k:#14161a;
+--A:#ff93b4;--B:#6cc4f7;--C:#bda9f3;--D:#ffd51f;--E:#ff9f43;--N:#6fca86;--F:#dfae7c;--G:#f49be6;--FU:#93a9ff;--IZ:#8fe3ef;--NA:#b9e25c;--NB:#b9e25c;--anime:#ff8172;--quiet:#66d4b6;--places:#66d4b6;--food:#d3d6db;--home:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 "Zen Kaku Gothic New","Noto Sans JP",Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,b{font-weight:900}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:760px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;max-width:760px;margin:auto;padding:6px 8px}
+nav ul::-webkit-scrollbar{display:none}
+nav li{flex:none}
+.ar{display:flex;align-items:center;max-width:760px;margin:auto;padding:0 0 6px 12px}.ar>b{flex:none;font-size:15px;padding-right:10px}
+.ar ul{flex:1;margin:0;padding:2px 8px 2px 2px;gap:6px}
+.ar a{height:44px;min-width:0;padding:0 12px;border-radius:8px;font-size:15px;box-shadow:inset 0 0 0 2px var(--line)}
+.ar a[aria-current]{background:var(--ink);color:var(--bg);box-shadow:none}
+.zone{--c:#e6dfcf}.zone .head .o{border-radius:8px}.tags.in{padding-top:8px}.it>li.an{border-bottom:0}
+.it .an .ph img{float:none;width:100%;height:auto;margin:0;object-fit:fill}.it .an .ph.tall img{width:min(100%,300px)}.it .an h3{font-size:23px}.it .an .acts,.it .an .tags{gap:8px 16px}
+nav a{display:grid;place-items:center;min-width:42px;height:44px;padding:0 9px;border-radius:22px;text-decoration:none;font-weight:700;font-size:16px}
+nav a[aria-current]{background:var(--c);color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+nav a.d{padding:0;min-width:38px;width:38px}
+nav a.d span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:5px solid var(--c);font-weight:900;font-size:16px;line-height:1}
+nav a.d[aria-current] span{border-color:transparent}
+section[hidden]{display:none}
+.sign{background:#fff;color:#14161a}
+.sign .w{padding-top:26px;padding-bottom:22px}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.01em}
+.sign p{margin-top:8px;color:#3d424a}
+.rail{display:flex;height:16px}.rail i{flex:1}
+.band{display:block;background:var(--c);color:var(--k);text-decoration:none}
+.band+.band{border-top:2px solid #14161a}
+.band .w{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;gap:14px;align-items:center;padding-block:15px}
+.o{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;border:4px solid var(--k);font-weight:900;font-size:22px;line-height:1;color:var(--k)}
+.band b{display:block;font-size:20px;line-height:1.2}
+.band div div span{display:block;font-size:15px;line-height:1.4;margin-top:3px}
+.band .wk{font-weight:700}
+.go{width:12px;height:12px;border:solid var(--k);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.sec{padding-block:28px}
+.sec h2{font-size:25px;line-height:1.15;margin-bottom:12px}
+.dates li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.dates b{line-height:1.35}
+.facts{padding-top:18px;font-size:16px}.facts li:last-child{border-bottom:1px solid var(--line)}.line+.facts{padding:0 0 18px}
+.head{background:var(--c);color:var(--k)}
+.head .w{padding-block:22px 20px}
+.head .o{float:left;margin:0 14px 6px 0}
+.head h1{font-size:32px;overflow:hidden;padding-bottom:4px}
+.head p{clear:both;padding-top:10px}
+.days{display:flex;gap:5px;margin-top:14px;clear:both}
+.days li{flex:1;max-width:52px;text-align:center;padding:6px 0;border-radius:6px;font-size:14px;font-weight:700;border:2px solid var(--k)}
+.days li.y{background:var(--k);color:#fff}
+.days li.n{border-style:dashed;border-color:rgba(20,22,26,.45);color:rgba(20,22,26,.72)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:23px;font-weight:700;font-size:16px;text-decoration:none;background:var(--ink);color:var(--bg);line-height:1.2}
+.head .btn{background:var(--k);color:#fff;margin-top:14px}
+.btn svg{width:15px;height:18px;flex:none}
+.line{padding:26px 0 10px;position:relative}
+.line>li{position:relative;padding-left:40px}
+.line>li::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:10px;background:var(--c)}
+.line>li:first-child::before{top:8px;border-radius:5px 5px 0 0}.line>li:last-child::before{border-radius:0 0 5px 5px}
+.stop{padding-bottom:18px}
+.stop::after{content:"";position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #14161a}
+.time{font-weight:700;font-size:16px;color:var(--soft)}
+h3{font-size:23px;line-height:1.2}
+.what{margin-top:3px}
+.know{background:var(--know);border-radius:8px;padding:9px 12px;margin-top:9px;font-size:16px;line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:11px;align-items:center}
+.leg{padding-bottom:24px;color:var(--soft);font-size:16px}
+.leg p{padding-top:0}
+.txt{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--ink);text-underline-offset:4px;text-decoration-thickness:2px}
+.or{border:2px dashed var(--line);border-radius:10px;padding:12px;margin-top:14px}
+.or h3{font-size:19px}
+.note{font-size:16px;color:var(--soft);padding-bottom:12px}
+.note b{color:var(--ink)}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:16px 34px 16px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:24px;width:11px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(-135deg);top:30px}
+summary b{display:block;font-size:21px;line-height:1.2}
+summary span{display:block;color:var(--soft);font-size:16px;line-height:1.4;margin-top:4px}
+.pl{padding-bottom:14px}
+.pl li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.pl h3{font-size:19px}
+.pl p{font-size:16px;line-height:1.45}.pl .k{color:var(--soft)}
+.pl .btn{min-height:44px;padding:8px 14px}
+.grp{font-size:25px;line-height:1.15;padding:30px 0 4px}
+.an{padding:20px 0 22px;border-bottom:2px solid var(--line)}
+.an h3{font-size:25px}
+.an .at{font-weight:700;font-size:18px;margin-top:2px}
+.an p{margin-top:8px}.an .sm{font-size:16px;color:var(--soft)}
+.tag{display:inline-flex;align-items:center;min-height:32px;padding:3px 12px;border-radius:16px;font-size:15px;font-weight:700;background:var(--c,var(--know));color:var(--k);text-decoration:none}
+a.tag{min-height:44px;border-radius:22px;padding-inline:16px}
+.crowd{background:#14161a;color:#fff;border:1px solid #fff}
+.ph{margin:12px 0 0}.ph img{display:block;width:100%;height:auto;border-radius:10px;background:var(--know)}.ph.tall img{width:min(100%,300px)}
+.ph figcaption{font-size:14px;line-height:1.4;margin-top:6px}.ph span{color:var(--soft)}
+.pl .ph{grid-column:1/-1;margin-top:8px}
+.it>li{padding:16px 0 18px;border-top:1px solid var(--line);display:flow-root}
+.it img{float:right;width:92px;height:92px;object-fit:cover;border-radius:10px;margin:2px 0 6px 14px;background:var(--know)}
+.it h3{font-size:20px}.it p{font-size:16px;line-height:1.45}.it .k{color:var(--soft)}
+.it .acts{clear:both;gap:8px;margin-top:10px}.it .btn{min-height:44px;padding:8px 16px}
+.tag.ex{min-height:44px;border-radius:22px;padding-inline:14px;background:none;color:var(--ink);border:2px dashed var(--soft)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding-top:18px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:4px 15px;border-radius:22px;border:2px solid var(--ink);font-size:16px;font-weight:700;text-decoration:none}
+[id]{scroll-margin-top:114px}.stop[id]{scroll-margin-top:122px}
+.cr{margin-top:28px;font-size:15px}.cr summary b{font-size:17px}.cr li{padding:3px 0}.cr ul{padding-bottom:14px}
+.see{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px;max-width:420px}.see .btn{padding-inline:10px;min-height:50px}
+.yt{display:block;margin-top:12px;border-radius:10px;overflow:hidden;background:var(--know);text-decoration:none;clear:both}
+.yt .th{display:block;position:relative}.yt img,.it .yt img{display:block;float:none;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0;margin:0;background:var(--line)}
+.th::before,.th::after{content:"";position:absolute;left:50%;top:50%;z-index:1}.th::before{width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#14161a;box-shadow:0 0 0 3px #fff}
+.th::after{margin:-11px 0 0 -7px;border:solid transparent;border-width:11px 0 11px 19px;border-left-color:#fff}
+.yt .tx{display:block;padding:10px 12px 12px}.yt b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}.yt .tx span{display:block;font-size:15px;color:var(--soft);margin-top:3px}
+.pl .yt{grid-column:1/-1}.stop .yt,.it .yt,.pl .yt{max-width:520px}
+.sc{background:var(--anime);color:var(--k);box-shadow:inset 0 0 0 2px var(--k)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:18px 0 40px;margin-top:20px}
+@media(min-width:700px){h1{font-size:52px}.head h1{font-size:40px}}
+</style>
+<link rel="stylesheet" href="map.css">
+</head>
+<body>
+<nav class="top" aria-label="Days and areas"><ul id="tabs"></ul><div class="ar"><b id="arl">Areas</b><ul id="atabs" aria-labelledby="arl"></ul></div></nav>
+<main id="main">
+<section data-v="home" id="home">
+  <div class="rail" aria-hidden="true"><i style="background:var(--A)"></i><i style="background:var(--B)"></i><i style="background:var(--C)"></i><i style="background:var(--D)"></i><i style="background:var(--E)"></i><i style="background:var(--F)"></i><i style="background:var(--G)"></i><i style="background:var(--N)"></i><i style="background:var(--FU)"></i><i style="background:var(--IZ)"></i><i style="background:var(--NA)"></i></div>
+  <div class="sign"><div class="w"><h1>Tokyo trip</h1><p>Tap a day to see its places, or open the map to see where everything is and how far it is from you. Where a place has no photo here, tap its Photos button. Food places with a YouTube video show it, and a tap opens it.</p></div></div>
+  <div id="bands"></div>
+  <div class="w sec" style="padding-bottom:0">
+    <h2>By area</h2>
+    <p>Everything to see, eat and spot from anime in one part of town.</p>
+    <ul class="jump" id="areas" style="padding-top:12px"></ul>
+  </div>
+  <div class="w sec">
+    <h2>Which day when</h2>
+    <p><b>Days A to G, Nikko, Mount Fuji and Izu can go in any order.</b> Each one shows which weekdays work. The two Narita days go last.</p>
+  </div>
+  <div class="w sec" style="padding-top:0">
+    <h2>Where the days start</h2>
+    <p><b>Asakusabashi Station</b><br>Directions for the Tokyo days start and end here, on the JR Sobu line and the Toei Asakusa line.</p>
+    <div class="acts" id="start"></div>
+    <p style="margin-top:14px"><b>Keisei-Narita Station</b><br>Both Narita days start and end here.</p>
+    <div class="acts" id="start2"></div>
+  </div>
+</section>
+<section data-v="map" id="map" class="mv" aria-label="Map" hidden></section>
+<div id="views"></div>
+</main>
+<nav class="bar" aria-label="Main"><ul id="bar"></ul></nav>
+<footer><div class="w">Places and hours checked December 26, 2026, and Days F and G, the Sumida River stops, Nikko, Mount Fuji, Izu and Narita on December 27, Zoff and Tamahide on December 28, and Kameido Tenjin, the Tokyo Station snack shops, Mister Donut and the Takeshiba deck on December 29. Look again the day before you go. Train times are from Google Maps, and walking times between stops are estimates. All times are Tokyo time. Photos are from Wikimedia Commons, made smaller, with each photographer and license named below the photo or under Photo credits. Video pictures and titles are from YouTube, and each one opens its video. Pin positions are from Overture Maps and © OpenStreetMap contributors. Your location is used only on your phone. This page never saves it or sends it anywhere.</div></footer>
+<script src="added.js"></script>
+<script>
+{
+
+const pin='<svg viewBox="0 0 15 18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7.5 0A7.2 7.2 0 0 0 .3 7.2C.3 12 7.5 18 7.5 18s7.2-6 7.2-10.8A7.2 7.2 0 0 0 7.5 0Zm0 10a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6Z"/></svg>';
+const e=encodeURIComponent;
+const G='https://www.google.com/maps/';
+const place=([n,id])=>`${G}search/?api=1&query=${e(n)}&query_place_id=${id}`;
+const dir=(a,b,m)=>`${G}dir/?api=1&origin=${e(a[0])}&origin_place_id=${a[1]}&destination=${e(b[0])}&destination_place_id=${b[1]}&travelmode=${m}`;
+const route=s=>{const m=s.slice(1,-1);return dir(s[0],s[s.length-1],'walking')+(m.length?`&waypoints=${e(m.map(x=>x[0]).join('|'))}&waypoint_place_ids=${e(m.map(x=>x[1]).join('|'))}`:'')};
+// photos: file, width, height, caption, photographer, license, license link, file page, cropped
+const photos={
+"ChIJsYT-eNGIGGARrtlQxrayK0M":["kameido-tenjin", 840, 672, "One of the red bridges in late May", "Nzrst1jx", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:%E4%BA%80%E6%88%B8%E5%A4%A9%E7%A5%9E%E7%A4%BE%E3%83%BB%E5%A4%AA%E9%BC%93%E6%A9%8B%E3%83%BB%E7%94%B7%E6%A9%8B.jpg", 0],
+"ChIJT50LSbCTGWARGhm5fMHWeRM":["izu-panorama", 840, 560, "Mount Fuji from the top of the mountain, on a clear day with snow", "Alpsdake", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Mount_Fuji_from_Mount_Katsuragi.jpg", 0],
+"ChIJfat0otDsGWARb7bGHnT_u6Y":["shuzenji-bamboo", 840, 630, "The path through the bamboo", "Batholith", "public domain", "", "https://commons.wikimedia.org/wiki/File:Chikurin-no-komichi_20110919.jpg", 0],
+"ChIJOwdW99DsGWARousj-05vNbQ":["shuzenji", 840, 630, "The main hall in November", "Nesnad", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Shuzenji_2024_11_4_various_02.jpg", 0],
+"ChIJn0gjVaXsGWARz4QuXtmvIlU":["tokko", 840, 560, "Tokko-no-yu under its small roof in the river", "foxmachia", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Tokkonoyu_(2738779501).jpg", 0],
+"ChIJI6tVetDsGWAR62f8bOnIEXE":["hakoyu", 840, 630, "The bathhouse and its lookout tower in autumn", "しんかわな", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Hakoyu.jpg", 0],
+"ChIJ-Sd3qJOTGWARRZUSgICytPw":["izu-nagaoka", 840, 630, "The station front in 2023", "Esposimi", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Izu-Nagaoka_March_2023.jpg", 0],
+"ChIJn0gjVaXsGWAR9NeShIGbWbg":["shuzenji-station", 840, 630, "The station front", "くろふね", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:%E4%BF%AE%E5%96%84%E5%AF%BA%E9%A7%85%E9%A7%85%E8%88%8E20230617-P1027271.jpg", 0],
+"ChIJi3JUZACNGGARXyYn0j7sCkE":["hijiri", 840, 630, "The arched bridge at the back, with a train crossing the river", "ネプチューン", "public domain", "", "https://commons.wikimedia.org/wiki/File:Tokyo_Metro_Marunouchi_Line_above_Kanda_River_001.jpg", 0],
+"ChIJ__-AdayOGGAR6EGPwvcpzTA":["radio-kaikan", 600, 800, "The rebuilt Radio Kaikan", "Tokumeigakarinoaoshima", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:2nd_generation_Akihabara_Radio_Kaikan.JPG", 0],
+"ChIJ7RsWzB6MGGARi3xBv7bkl_M":["kanda-myojin", 840, 560, "The main hall and courtyard", "Souka Kinmei", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:A_view_of_the_Kanda_Myojin_grounds_01.jpg", 1],
+"ChIJAQDEyOaLGGARzPai8Z_1q8I":["asahi-inari", 840, 630, "The real rooftop shrine", "Kanesue", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Asahi_Inari_Shrine_in_Chuo,_Tokyo,_Japan_03_-_Kanesue,_flickr.jpg", 0],
+"ChIJ9fKfLwCPGGAR0FozCw3d5pA":["rokku", 840, 494, "Rokku street in 2009. The tower itself is gone.", "Kamemaru2000", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Asakusa_koen6ku_2009.JPG", 0],
+"ChIJK9EM68qLGGARacmu4KJj5SA":["shibuya", 840, 473, "The crossing, with 109 in the middle at the back", "Kakidai", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Shibuya_Crossing_2018_Shibuya_Crossing_Cropped.jpg", 0],
+"ChIJFZmQijCNGGARTGdM5ATq-aw":["suga-steps", 840, 630, "The view from the top of the steps", "Yuet Man Lee", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Suga_Shrine_staircase,_9_December_2024.jpg", 0],
+"ChIJa2gwksKNGGARs6kJw2wJ04g":["tabata", 840, 630, "The path by the south exit", "Yuet Man Lee", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Pedestrian_path_near_the_South_Exit_of_Tabata_Station.jpg", 0],
+"ChIJGQd8_z-JGGARYzyvCC7TphM":["chuo-ohashi", 840, 473, "The bridge from the riverside", "経済特区", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%A4%AE%E5%A4%A7%E6%A9%8B(2021-08-29).jpg", 0],
+"ChIJrc8uugqLGGAReqUdO373pGU":["azabu-hikawa", 840, 630, "The stone gate", "Asanagi", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Hikawa-jinja_torii_gate_(1)_2026-05-04.jpg", 0],
+"ChIJh5F6GpuNGGARZ6dHiggrfyQ":["edo-tokyo", 840, 560, "The stationery shop and its wall of drawers", "TANAKA Juuyoh (田中十洋)", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Interior_of_Takei_Sanshodo.jpg", 0],
+"ChIJIRZ85hZPGGARffzavFo4QRk":["kamakura", 840, 630, "The crossing on a quiet day", "Quercus acuta", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Kamakura_koukou_mae_Fumikiri.jpg", 0],
+"ChIJQSDrYJu4GGARD_broFBjNUM":["washinomiya", 840, 630, "The path to the shrine", "kanesue", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:%E9%B7%B2%E5%AE%AE%E7%A5%9E%E7%A4%BE_-_panoramio_(1).jpg", 0],
+"ChIJtZRvRvqLGGARdS57rQP2NEk":["kitte", 840, 630, "The roof garden in the evening", "Dick Thomas Johnson", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:KITTE_Garden,_Tokyo;_September_2022_(10).jpg", 0],
+"ChIJGeYlX_mLGGARx_4HVNDXOxA":["character-street", 840, 630, "One of the entrances", "Dr.yellow", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_station_%22Ichibangai_-_Character_Street%22.jpg", 0],
+"ChIJGeYlX_mLGGARwsJahMe-XZg":["ramen-street", 840, 372, "The entrance in 2019", "Nesnad", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_ramen_street_panorama_Sep_23_2019_09-08PM.jpeg", 0],
+"ChIJoYwA2fuLGGARrTNyOELGyV8":["gransta", 840, 560, "The entrance", "電車(新幹線)でゴー！", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:GRANSTA_TOKYO_entrance.jpg", 0],
+"ChIJW2cLzSGLGGARXAKXv6EkbqI":["tsukiji", 840, 560, "A seafood stall in the market", "ProtoplasmaKid", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Mercado_de_pescado_de_Tokio_30.jpg", 0],
+"ChIJwfegutyLGGARGjiY-L2eSps":["hama-rikyu", 840, 564, "The tea house on the pond", "Kimon Berlin, Gribeco", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Nakajima-no-ochaya.jpg", 0],
+"ChIJAQAsR--LGGAR_AmB8WMDy88":["ginza-six", 840, 560, "GINZA SIX on the main street", "Wpcpey", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:GINZA_SIX_Entrance_view_201806.jpg", 0],
+"ChIJ35ov0dCOGGARKvdDH7NPHX0":["skytree", 556, 800, "The tower from the street", "Kakidai", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_%26_Soramachi.jpg", 0],
+"ChIJXYV-6JWOGGAR85vIZbM1RCE":["kappabashi", 536, 800, "The street, with the giant chef up on the left", "Masato OTA", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Attack_of_50_Ft._Chef_-_panoramio.jpg", 0],
+"ChIJBZwsRNGNGGARCBlk1ZEOMPY":["yasuda", 840, 570, "The clock tower", "A_CUVE", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:2016-08-17_Yasuda_Auditorium,_University_of_Tokyo.jpg", 0],
+"ChIJzdWdgh2MGGARh4kg2pVZL3c":["akihabara", 840, 548, "The main street, closed to cars", "BWard 1997", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Akihabara_Electric_Town_Street_-_31-5-2026.jpg", 0],
+"ChIJywjRNAOMGGARCM7IpPYytRQ":["isegen", 840, 630, "The old wooden house", "Higa4", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Isegen11.jpg", 0],
+"ChIJW9fE3UiLGGAR_HkDv9w9nvY":["meguro-river", 840, 630, "The river in Nakameguro, in green leaf", "Syced", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:River_in_Nakameguro.jpg", 0],
+"ChIJla_VyE-LGGARrCE9vCxYtus":["t-site", 840, 570, "The bookshop buildings at dusk", "Jonathan Lin", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Daikanyama_T-SITE_2016-04-04.jpg", 0],
+"ChIJY24wMRSLGGARdbDv6D2KdHE":["yebisu", 840, 630, "The brewing tanks inside", "特急東海", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:YEBISU_BREWERY_TOKYO.jpg", 0],
+"ChIJLy_B0U-JGGARz9GeTk7MajA":["imahan", 840, 627, "The main restaurant", "Kentin", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ningyocho_imahan_head_store_2014.jpg", 0],
+"ChIJ_SvuyD-JGGARUQZhJInwMIc":["kiyosumi", 840, 630, "The stepping stones", "Irina Gelbukh", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Kiyosumi-2.JPG", 0],
+"ChIJ05k3KRaJGGARSFT1UW8wxkw":["fukagawa-edo", 840, 560, "The museum entrance", "Lionel Allorge", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Fukagawa_Edo_Museum_on_the_30th_of_october_2010_-_02.jpg", 0],
+"ChIJBy_FCJGNGGAR7ZWKW8_39Ew":["kyu-furukawa", 840, 630, "The Japanese garden in June", "Guilhem Vellut", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Kyu-Furukawa_Gardens_(9105383586).jpg", 0],
+"ChIJiWd9zwiPGGARJmcJZt1mhps":["horikiri", 840, 630, "The irises on June 8, 2025", "皓月旗", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Horikiri_Iris_Garden_20250608.jpg", 0],
+"ChIJc9SsLaOFGGARl68K2sCQClU":["taishakuten", 840, 560, "The temple courtyard", "くろふね", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:%E6%9F%B4%E5%8F%88%E5%B8%9D%E9%87%88%E5%A4%A9%E9%A1%8C%E7%B5%8C%E5%AF%BA20241104-IMG_2380.jpg", 0],
+"ChIJcXRhn7yFGGARP7NiGrqRYOw":["yamamoto-tei", 840, 630, "The garden", "Aimaimyi", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Yamamototei_-02.jpg", 0],
+"ChIJy7wZAgnyGGARrSwI0a54d70":["tekigaiso", 840, 630, "The restored house", "Gungun01", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Tekigaiso.jpg", 0],
+"ChIJ8wC7hgnyGGAR8C6o2s7eKzA":["otaguro", 840, 630, "The path in from the gate", "Dandy1022", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Otaguro_Park,_Suginami-ku.jpg", 0],
+"ChIJL1aj31b0GGAR5izpt9nJOS4":["todoroki", 840, 560, "The walkway beside the stream", "Daderot", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Todoroki_Valley_-_Tokyo,_Japan_-_DSC09446.jpg", 0],
+"ChIJXXfFm9uKGGAR6A66FaNUyFQ":["palm", 840, 630, "The arcade entrance in 2011", "Aimaimyi", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Musashi-koyama_Palm_-01.jpg", 0],
+"ChIJgfU5LiLwGGARCeLsYGYXInI":["jindaiji", 840, 335, "The temple grounds", "Nesnad", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Jindai-ji_Tokyo_-_2025_May_3_various_05.jpg", 0],
+"ChIJM3jOmB_wGGARS9cS8IFcfYc":["jindai-garden", 840, 621, "The rose garden, looking up to the terrace", "江戸村のとくぞう", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Jindai_Botanical_Garden-1.jpg", 0],
+"ChIJJQZo1Q_3ImAR2o9rYaAH6bc":["sawara", 840, 630, "The canal through the old town", "ブルーノ・プラス", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Little_Edo_Sawara_Boat_Tour.jpg", 0],
+"ChIJPWWDju1XImAROa1Hmvm1i5c":["ayame-park", 840, 561, "The park in iris season", "Katorisi", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Sappa_boat_in_Suigo_Sawara_Ayame_Park._Katori_city,Japan.jpg", 0],
+"ChIJ-3nRFQ2LImARHxunovQr_4k":["keisei-narita", 840, 560, "The station front, on the old town side", "Xser21", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Keisei_Narita_Station_sandou_2024.jpg", 0],
+"ChIJge--oxqLImARCzp9br5fQ44":["naritasan-park", 840, 630, "A shady path in the park", "Guilhem Vellut", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Park_@_Naritasan_Shinshoji_Temple_@_Narita_(15264499232).jpg", 0],
+"ChIJVedlARqLImARDJLhOEl7qPc":["calligraphy", 840, 630, "The museum entrance", "三人日", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:NaritasanShodoBijutsukan20131012.jpg", 0],
+"ChIJCzJYqt2mH2ARUD_73pkGbCM":["tamozawa", 840, 560, "Upstairs, looking over the villa's roofs", "lumoplank", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Tamozawa7852.jpg", 0],
+"ChIJFfI0Q1enH2ARMTHALzNWE4Y":["kanmangafuchi", 840, 630, "The row of stone Jizo in early July", "Miyuki Meinaka", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Bake-jizo,_Kanmangafuchi_abyss.jpg", 0],
+"ChIJJUq5YsOmH2ARDWfKwpesiUE":["taiyuin", 840, 582, "One of the gates, at the top of its steps", "DXR", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Nitemmon,_Taiy%C5%AB-in,_Nikko,_Northeast_view_20190423_1.jpg", 0],
+"ChIJNSAhU8WmH2ARlA7wenFbUKs":["toshogu", 840, 633, "The Yomeimon gate", "Jpatokal", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Nikko_Toshogu_Yomeimon_Gate_2024.jpg", 0],
+"ChIJqRQSrFReGWAR3GDrOTZ81ac":["itchiku", 840, 561, "The museum's stone arcade in autumn", "江戸村のとくぞう", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Itchiku_Kubota_Art_Museum_2018d.jpg", 0],
+"ChIJ94E8hlxeGWARvvvz8F49t3I":["asama", 840, 558, "The main hall and one of the seven cedars", "Saigen Jiro", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Kawaguchi-asama-jinja_haiden_and_sugi_(1).JPG", 0],
+"ChIJlSsLjKZfGWARBCllOgtTLqI":["oishi", 840, 630, "Mount Fuji from a flower garden on the lake, in early October", "cogdogblog", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Flowers_Growing_Under_the_Volcano_(2912198264).jpg", 0],
+"ChIJ-X4hzjKMGGARDSsGeHOACgw":["nezu", 840, 560, "The main gate and the bridge in front of it", "Kirin7739", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Precincts_of_Nezu-jinja.jpg", 0],
+"ChIJPYwFnNGNGGARYEeXwiYQPe8":["yanaka-ginza", 840, 560, "The shopping lane in summer", "Dick Thomas Johnson", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Yanaka_Ginza_(52492088947).jpg", 0],
+"ChIJrdgn_9KNGGAR51pQCSVxBbI":["kayaba", 840, 581, "The old wooden house on the corner", "Simo Räsänen", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Kayaba_Coffee_by_Sansakisaka_Street_in_Ueno_Sakuragi,_Taito,_Tokyo,_Japan,_2024_May_-_2.jpg", 0],
+"ChIJF0MR5MSmH2ARj3x0ov0aQ-8":["hie", 840, 560, "The shrine gate, with office towers behind", "MaedaAkihiko", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Hie-Shrine_Gate.jpg", 0],
+"ChIJCewJkL2LGGAR3Qmk0vCTGkg":["tokyo-tower", 600, 800, "The tower seen from a high window nearby", "Akonnchiroll", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg", 0],
+"ChIJOVajM56LGGARz8yztBKxm0I":["horii", 840, 561, "The restaurant on a busy day", "江戸村のとくぞう", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Sarashina_Horii_2018a.jpg", 0],
+"ChIJU9ZPE2-NGGARwiJyx0Id61E":["sunshine", 840, 630, "The Pokémon Center inside, in 2016", "Maplestrip", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Mega_Tokyo_Pok%C3%A9mon_Center_1.jpg", 0],
+"ChIJg-7dspDyGGARvvDv4E5-tuE":["nakano-broadway", 840, 560, "A manga shop inside", "Dick Thomas Johnson", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Nakano_Broadway_(53146685677).jpg", 0],
+"ChIJq5Q0n8WOGGARQLT5IMk9AMM":["asahi", 840, 630, "The gold beer glass tower and the flame, from Azumabashi bridge", "yuukin", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Asakusa,_Asahi_Beer_Hall_-_panoramio.jpg", 0],
+"ChIJhdlgYmmPGGARQLJt3cGn6pk":["river-walk", 840, 560, "The walkway beside the railway bridge", "くろふね", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:%E3%81%99%E3%81%BF%E3%81%A0%E3%83%AA%E3%83%90%E3%83%BC%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF20260808-IMG_6617.jpg", 0],
+"ChIJZ4oTScOOGGAR16BfN7ADXMk":["sumida-park", 840, 560, "The riverside path in November", "Arashiyama", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:%E9%9A%85%E7%94%B0%E5%85%AC%E5%9C%92_SUMIDA_park.JPG", 0],
+"ChIJwd8fs1yNGGARq4MyvrPEIZI":["myonichikan", 840, 522, "The main hall across the lawn", "Kakidai", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Jiyu_Gakuen.jpg", 0],
+"ChIJRbbZ1meNGGAR7t4gCcQnO0E":["sunshine-60", 840, 630, "The street on a quiet morning in 2020", "Asanagi", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/", "https://commons.wikimedia.org/wiki/File:Sunshine_60_Street_2020-04-19.jpg", 0]
+};
+// place id -> [YouTube video id, its exact title, channel, extra note]. The thumbnail is img/yt-ID.webp
+const videos={
+"ChIJ06vkVaKLGGARBXghQBDKzB8":["SELQz5ESEag", "The name of this place is \"Hamamatsucho Station Takeshiba Pier Pedestrian Deck.\" It is locate#shorts", "Cat Love", "The same view, near sunset."],
+"ChIJiwocAF2NGGAR4PCOQ5LQgTE":["2Jqf-alO_gI", "Mister Donut - A Must Try Donut Shop in Japan", "shin", "About the chain, maybe at another shop. The Pokémon doughnuts are a limited winter special."],
+"ChIJIRa8RwCLGGARKg6p3v-rckY":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 19, "CNIDPZDeFxQ-1"],
+"ChIJ0TUQMf-LGGARGckAvNCVZZ8":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 155, "CNIDPZDeFxQ-2"],
+"ChIJESNWC_yLGGARctOSTpDcc8Q":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 261, "CNIDPZDeFxQ-3"],
+"ChIJq1s_QQuLGGARD4d2JOoFewQ":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 368, "CNIDPZDeFxQ-4"],
+"ChIJubIuDfyLGGARgEpBh1vqqmE":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 472, "CNIDPZDeFxQ-5"],
+"ChIJc4o1DACLGGARoA3lDUwOKQo":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 551, "CNIDPZDeFxQ-6"],
+"ChIJqeYgJl2LGGARXLvPuyCBOV0":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 639, "CNIDPZDeFxQ-7"],
+"ChIJWxYpZQCLGGARZBla9kJRwaE":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 768, "CNIDPZDeFxQ-8"],
+"ChIJC73LZPmLGGAROIH6I7VPq1A":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 874, "CNIDPZDeFxQ-9"],
+"ChIJ_ZDiKACLGGARw5htG2_ujAQ":["CNIDPZDeFxQ", "【東京駅】ここでしか食べられない！限定スイーツ＆食べ歩きグルメ10選", "東京カフェちゃんねる", "Starts at this shop.", 938, "CNIDPZDeFxQ-10"],
+"ChIJU1hXqm2NGGARJjg2C-uyLhk":["RPT9vLCikXc", "【初体験】日本でメガネを買ってみた！その日に完成!?【Zoff】", "Jason Ray ジェイソンレイ", "A first visit to Zoff, maybe at another shop."],
+"ChIJIyYtIVCJGGARJnLripp1uEk":["_RWCGLItfb4", "【密着】創業265年 元祖親子丼の店 親子の継承物語『every.特集』", "日テレNEWS", "A TV story about the father and son who run it."],
+"ChIJe68zHdDsGWAR8Ircc6BbC6I":["uj6Dd0HHUHs", "【独鈷そば大戸】伊豆修善寺にある「かけ」と「ざる」のみのお蕎麦屋さんで生わさび付きの「独鈷ざるそば」をランチでいただいてきました。※場所は「鎌倉殿の13人」ゆかりの地「修禅寺」のすぐ近くです。", "栗静岡 【静岡の飲食店紹介チャンネル】", ""],
+"ChIJu82y8dbsGWARaFH70Ot26jg":["9yqkUMMPKBU", "【茶庵 芙蓉】修善寺の隠れ家 芙蓉 のほほんEAT #002", "メルりん!のほほんライフ", ""],
+"ChIJTeqpdDWTGWAReH1qXA7foAM":["pJ427IT6HDg", "【伊豆旅行】碧テラス 伊豆パノラマパーク　ロープウェイ で行く 絶景 カフェ 富士山 足湯 静岡", "あざぶろぐ旅行散歩チャンネル", "Shows the whole park, coffee included."],
+"ChIJizc4-s_sGWARHaqNfK6Ya2w":["2pb1jIsZLtc", "修善寺おすすめランチを紹介します。独鈷そば大戸、あまご茶屋、禅風亭なゝ番、めし屋みづ、安兵衛、hono hono cafeホノホノカフェ、修善寺そば処四季紙、ビーフシチューの店ロマン亭、十割そばさくだ", "旅の一助に", "Covers nine lunch places in town, this one included."],
+"ChIJQ3oNgLztGWARg6e-nk6gBk4":["YDxJO4PjG0k", "【修善寺】伊豆修善寺の歩き方。竹林の小径と美食をめぐる大人の休日♪［静岡県の旅］", "ひよことりっぷ", "A walk around the town."],
+"ChIJeSEin_ePGGARnrdldpYk3Bc":["gvuEbFM-KxQ", "Behind the Counter at a Japanese All-Female Onigiri Shop", "Paolo fromTOKYO", ""],
+"ChIJrV3mBjGPGGARbaYjGsgUBnQ":["QSTs_oVoI7A", "The perfect 'ugly but delicious' Margarita pizza at SAVOY in Tokyo", "wbpstarscom", "Same pizzeria, but probably filmed at another branch."],
+"ChIJDT0iUsGLGGARcX-NV-uhp5g":["tw9GiXNCPKg", "3時間で860個！弁当が驚異的に売れる凄まじい行列の東京東新橋の弁当屋に密着！", "Wonderful Japanese Chefs", ""],
+"ChIJP4PzMueLGGARahB8bMfAsfc":["Em_xibl1_vA", "Behind the Counter at a 90-Year Old Japanese Grandma's Yoshoku Restaurant", "Paolo fromTOKYO", ""],
+"ChIJfQK7y8yPGGARGsxeZVChAqA":["YpvC-VT3TuE", "Behind the Counter at a Japanese Bakery with 80-Year-Old Grandmas", "Paolo fromTOKYO", ""],
+"ChIJp_0xu8COGGARuuzCbV6aic8":["PjoSqv870b8", "Behind the Counter a local Japanese Yoshoku Restaurant", "Paolo fromTOKYO", ""],
+"ChIJ-Ww7OsGOGGAR2HJo6XQShOU":["M_MxKWpmn5k", "Behind the Counter at a local Japanese Breakfast Ramen Shop", "Paolo fromTOKYO", ""],
+"ChIJQfBNd-qOGGARUqXtc7Z8KW0":["EzbEPJUzj9Y", "Behind the Counter at a local Japanese Fried Tonkatsu Restaurant", "Paolo fromTOKYO", ""],
+"ChIJa-izlDCMGGARwxFZ1VV-UL4":["-0-Qa91ZnEE", "Behind the Counter at a Japanese University Set Meal Restaurant", "Paolo fromTOKYO", ""],
+"ChIJVcpNJx2MGGAR6YJ9fgeqVMY":["ijtkdC-jlGY", "Tokyo's BEST Themed Character Cafe! Final Fantasy XIV Eorzea Cafe ☕", "CantoExplorers", ""],
+"ChIJywjRNAOMGGARCM7IpPYytRQ":["M7rxIC6CvYA", "Behind the Counter at the ONLY Japanese Monkfish Restaurant in Tokyo", "Paolo fromTOKYO", ""],
+"ChIJZ4CwIF2LGGARmQxY4nX33rs":["5zB_hlV6dfE", "Behind the Counter at a Japanese Burger Shop with 50+ Wild Burgers", "Paolo fromTOKYO", ""],
+"ChIJIUoGgmqLGGARyIUX7kCvFVM":["sRGkNd6jJyc", "Behind the Counter at a local Japanese Taiyaki Sweets Shop", "Paolo fromTOKYO", ""],
+"ChIJIet-TkiLGGARXCtjpLWwA8M":["iUJLDOzQV28", "Behind the Counter at a Japanese Yakitori Shop of a 72 year old Master", "Paolo fromTOKYO", ""],
+"ChIJUzYoiqmMGGARQkAcUH4NpTk":["0yKNWFONdtU", "Behind the Counter at a Japanese Father & Daughter Izakaya Restaurant", "Paolo fromTOKYO", ""],
+"ChIJu2F89eqOGGARAMSvhE4Q90M":["P2Fg1BG5ZcM", "Behind the Counter at a Japanese Master's Handcrafted Soba Restaurant in Asakusa", "Paolo fromTOKYO", ""],
+"ChIJZwAbaeqOGGARTNuBY8FCCdc":["by-3hGMIo54", "Behind the Counter at a local Japanese style Chinese Restaurant", "Paolo fromTOKYO", ""],
+"ChIJEUNJfxmNGGARU_4tAXZut5M":["v-4_-r6mUzw", "Behind the Counter at a local Japanese Sushi Restaurant", "Paolo fromTOKYO", ""],
+"ChIJ9wkGD0ONGGARNSbVDoFbSc8":["Y71j5bacFIA", "Behind the Counter at a Secret Japanese Wholesale Market Restaurant", "Paolo fromTOKYO", ""],
+"ChIJs-xzqe2SGGARPFBis8Q-e4A":["LNAGKLbMDqE", "Behind the Counter at a Japanese Onigiri Shop w/ +50 kinds of rice balls", "Paolo fromTOKYO", ""],
+"ChIJa98Meu2SGGARaRUbLALTP1w":["AW2X6t4_HrU", "Behind the Counter at a local Japanese Fried Food Sozai Shop", "Paolo fromTOKYO", ""],
+"ChIJ__3gK5WLGGARS6fT-Z8b880":["0GcMaQUerr0", "Behind the Counter at a local Japanese Hamburger Shop", "Paolo fromTOKYO", ""],
+"ChIJFU4edgCNGGARwgcpWpzbeSI":["oA0oIWqNLnQ", "Behind the Counter at the ONLY Tokyo Yatai Ramen Cart Shibuya", "Paolo fromTOKYO", ""],
+"ChIJLbdEi_qKGGARKJEQMCXejHI":["F0TlrUG9BRU", "Behind the Counter at the Freshest Chicken Shop in Japan", "Paolo fromTOKYO", ""],
+"ChIJ2-UAe0fuGGARhybu2ln-4Ws":["-7F2ofLUQRQ", "Behind the Counter at a Japanese Fisherman's Seafood Izakaya Restaurant", "Paolo fromTOKYO", ""],
+"ChIJE2wPgzzvGGARSN11duU4wmY":["xSpRplOKSsU", "Behind the Counter at a Japanese Mom and Daughter Teishoku Restaurant", "Paolo fromTOKYO", ""],
+"ChIJmymAuvBcGGAR3nCeCqOcFes":["8unoWycMo_g", "Behind the Counter at a #1 Japanese Pizza Restaurant", "Paolo fromTOKYO", ""],
+"ChIJRTl246RcGGARbUlhxCLk3aE":["CZymg7GgFd4", "Behind the Counter at a Japanese Woman's Chinese Restaurant", "Paolo fromTOKYO", ""],
+"ChIJq176uo88GGARw68q2RNpEwQ":["PP720v9Zhuo", "Behind the Counter at a local Japanese Portside Tuna Restaurant", "Paolo fromTOKYO", ""],
+"ChIJ06QhYNSTGGAREMLmN25LBBg":["V2pARScobU8", "Behind the Counter at a Japanese Ramen Yatai Stand", "Paolo fromTOKYO", "Filmed at its ramen truck, not the shop."],
+"ChIJ7cT7I1CJGGAR4KpacB6AWdg":["uHP7qqUYcGw", "人形町 洋食【小春軒】のカツ丼 Katsudon of KOHARUKEN in Ningyocho.【飯動画】", "高尾てんぐ。Takao Tengu", ""],
+"ChIJnyTC-k-JGGARm69TMK-EaFA":["bnsY5yyUyaQ", "【 懐かしい味 】 甘味処 初音 Hatsune | Tokyo’s oldest confectionery shop", "PLAY TOKYO", ""],
+"ChIJT_Ud20-JGGARRJLcQ7IRIjM":["t21JrWYgUSs", "大正3年創業 上質な抹茶、自家焙煎ほうじ茶を練り込んだクレープ職人　森乃園カラオケ茶屋 japanese street food - creamy crepe compilation ASMR 飯テロ", "JAPAN プロセス 〜最高の職人技〜", "Shows its tea crepes."],
+"ChIJPe37zheJGGARa2m0dAcshHA":["Qlyj3NNTuGw", "清澄白河【深川釜匠】深川名物「深川めし」と「深川丼ぶり」を食う！Fukagawa-meshi of FUKAGAWA KAMASHO.【飯動画】", "高尾てんぐ。Takao Tengu", ""],
+"ChIJSVji8BaJGGAR6wBjoXyl0yY":["aRn4HrGu7NY", "【清澄白河 fukadaso cafe】築50年の建物が持つ時間を継なぐ", "まちたび", ""],
+"ChIJZy2XZNeJGGARlRcCEKxTyqE":["Ma0GOwsMRAQ", "Iki Roastery & Eatery is the second and more ambitious outlet of the couple behind Iki Espresso", "Cat Love", ""],
+"ChIJ29wd-SeNGGARbYSUp5TodSo":["pgivuhkincE", "巨大えびフライ！巣鴨「ときわ食堂」", "みんなのごはん", "It has several shops in Sugamo, and this may be another one."],
+"ChIJrYFn2HiNGGARfJDDFHiIGX8":["arT8RIre_RU", "【駅から徒歩3歩】焼きそば＆おはぎが大人気!都電荒川線ホームの甘味処「そんなトコロに人気店」『every.特集』", "日テレNEWS", ""],
+"ChIJVynn0aKFGGARr1mTVs-D_Go":["ndBzvK6DPLo", "葛飾柴又【川千家】のうなぎ Eel dishes of KAWACHIYA in Shibamata.【飯動画】", "高尾てんぐ。Takao Tengu", ""],
+"ChIJB74P6hDuGGARnV_bca4fU_I":["RwgpAHI26HQ", "松庵文庫（杉並区松庵）人気の古民家カフェ。綺麗に手入れ・保存された空間で食事やスイーツを楽しめる - japanese cafe", "吉祥寺と全国グルメ巡り", ""],
+"ChIJtQVAEA7uGGARd-8IT7FQ9uk":["C3YJDPjVUcM", "【純喫茶】西荻窪「どんぐり舎」さん：Vlog Vol8", "", ""],
+"ChIJh1lvmA_uGGARtSRMtzSfZkg":["JQbzNV_lNt0", "『それいゆ』老若男女に愛される憩いの場！西荻窪のレトロな喫茶店｜西荻窪喫茶店", "sakawaycoffee", ""],
+"ChIJp3sX1w_uGGARC_SIUITGD_E":["qSkX9IEyYZs", "西荻窪路地裏にある名店で飲る！【やきとり戎西荻窪南口店】西荻窪はしご酒", "きゅうたいむ", ""],
+"ChIJZavgMeD0GGAREgmvMTAUx-0":["u_FI37dxLYk", "自由が丘の古民家カフェ【古桑庵】は女性に大人気！！いつも混み混み", "よだっちチャンネル", ""],
+"ChIJf4gUh9uKGGARrKDd6nCOlNk":["CH8J2x42iCQ", "【武蔵小山】わたし的NO.1ヒレカツ  もち豚とんかつたいよう #Shorts", "Life in Local Tokyo / この街で暮らそう", ""],
+"ChIJlYBDPh_wGGARfeW4JqP-fJ0":["UELooBwf5Vs", "東京都調布市【深大寺そば】手打ちそば湧水Soba Restaurant Yusui, Chofu City, Tokyo [Jindaiji Soba]", "JIJITABI", ""],
+"ChIJ1ZndS-n3ImARiPm-uYl6Zds":["XWbX84SpuY4", "【真っ黒なそば】小堀屋本店＠佐原・名物黒切り蕎麦　何度か通ってメニューをほぼ一通りいただいてみた&メニュー紹介。　千葉県香取市", "じょん / 旅するダイエッター", ""],
+"ChIJBZDodrc6GWARyCpxlbNyA6E":["ha5zIAS9Zmc", "清流ガーデン澤乃井園で自然の中で呑んだくれる#vlog", "C/B channel  〜旅の備忘録〜", ""],
+"ChIJyUqB-w2LImARppp8K9nUKPo":["1hm2T4-_TRM", "滝沢本店　紹介ムービー", "地酒蔵元会", ""],
+"ChIJadR5UwCLImARwHQ4Ziuw2wE":["wRUSBq1eLmM", "赤坂 ふきぬき - 地域情報動画サイト　街ログ", "【公式】えんてれ", "Filmed at its Akasaka shop in Tokyo."],
+"ChIJ4zavsQ2LImARFYQATBMG440":["DHAguBmuxHI", "【千葉Vlog】成田と富里／Chiba vlog in Japan", "あかね的日本語教室", "A day out that includes this cafe."],
+"ChIJsTt10A-LImARVQw4wXBXUZ0":["ISrAqgWa4rc", "千葉県成田市　成田山参道　甘味処　三芳屋の日本庭園", "Taturoi Sakurai", "Shows the garden."],
+"ChIJERNuP9ymH2ARtZj7qf0r5O8":["TQszzKD1c0I", "日光 美味しい蕎麦屋「たくみ庵」の「絶品！鴨せいろ」！那須産 白美人ネギをたっぷり使った美味しい鴨せいろを初体験！日光ランチはここ！", "Come Come NIKKO Channel -カムカム日光チャンネル-", ""],
+"ChIJl4fb48-gH2ARdc92S5ajkzE":["1ydqtxb70LA", "日光駅前で湯葉料理を満喫｜揚げゆばまんじゅうと湯葉刺しと特製ゆば丼", "みるみるランド", ""],
+"ChIJieWYvtumH2AR8SYG1WYdXYE":["R4JUgsf-QWs", "【日光】日光珈琲御用邸通", "MOちゃんねる", ""],
+"ChIJb4uizkZeGWAR2UzE7ksdwc0":["K--hha4dK4o", "【ほうとう不動河口湖北本店】野菜の旨味がじゅんごり滲み出たやさし〜いお汁は感動もんよ！！ほんで短めの麺をぱくり！【埼玉うどん子TV第63回】", "埼玉うどん子TV", ""],
+"ChIJrdgn_9KNGGAR51pQCSVxBbI":["lwZHAoCoPMw", "［東京Vlog☺︎］東京谷中 ひとり朝ごはん。人気のカヤバ珈琲でたまごサンドを。", "ハウオリ", ""],
+"ChIJl0Dxc9GNGGAR4zIf-DuIs38":["bSzuemUFn2o", "#強み引き出し 散歩〜谷中ぎんざTAYORI2〜", "三井豊久", "A 30-second clip of a lunch here."],
+"ChIJcRRPoS6MGGARe-LEXkndq_s":["KGyFENCB6Ww", "【根津 釜竹】石蔵で味わう絶品釜揚げうどん", "まちたび", ""],
+"ChIJOVajM56LGGARz8yztBKxm0I":["WI6Afq9d0bY", "麻布十番【総本家更科堀井】創業２３０年の伝統の蕎麦！Japanese Soba Noodles of SARASHINA-HORII in Motoazabu.【飯動画】", "高尾てんぐ。Takao Tengu", ""],
+"ChIJi0VhQ2-NGGARGsbajebyPVA":["fS5vuHnM1f4", "Must-Visit Anime Store in Tokyo! animate Ikebukuro Flagship Store Guide", "アニメイト公式チャンネル（animate）", "A tour by the shop itself."],
+"ChIJV_mvMGiNGGAR8kbdEsv0AjM":["RR44oLE8-zE", "【東京グルメ】キッチンABC池袋東口店で味わう最高の洋食体験 おススメは特盛りA・B・C", "飲食店応援チャンネル しおラボ", ""],
+"ChIJMftav2iNGGARZZGixN87nNo":["1yllueiwCp4", "池袋で昭和から人気のスイーツカフェ【ミルキーウエイ】星座のパフェがある！双子座を食べた！東京・池袋", "東京ちゃまちゃんねる", ""],
+"ChIJo4391pbyGGARWL1JBYTrZ0w":["u0QdpEw9Q04", "中野で50年愛されるお店　囲炉裏と炭火焼き魚の名店「陸蒸気」", "中野ライフ", ""],
+"ChIJ4zcoSZfyGGARASHfP8sHuMY":["aaDsgVY7RpI", "Must Visit Retro Themed Cafe in TOKYO!", "Tokyo Creative", ""]
+};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vid=(id,n)=>{const f=videos[id];if(!f)return '';const [v,t,c,o,sec,im]=f,ja=/[\u3040-\u30ff\u4e00-\u9fff]/.test(t);
+ return `<a class="yt" href="https://www.youtube.com/watch?v=${v}${sec?`&t=${sec}s`:''}" target="_blank" rel="noopener"><span class="th"><img src="img/yt-${im||v}.webp" width="640" height="360" loading="lazy" decoding="async" alt="Video about ${esc(n)}"></span><span class="tx"><b${ja?' lang="ja"':''}>${esc(t)}</b><span>${c?esc(c)+' on YouTube':'On YouTube'}${o?'. '+esc(o):''}</span></span></a>`};
+const pic=(id,n)=>{const f=photos[id];if(!f)return '';const [s,w,h,c,a,l,lu,pg,cr]=f;
+ return `<figure class="ph${h>w?' tall':''}"><img src="img/${s}.webp" width="${w}" height="${h}" loading="lazy" decoding="async" alt="${n}: ${c.replace(/\.$/,'')}"><figcaption>${c.replace(/\.$/,'')}. <span>Photo: <a href="${pg}" target="_blank" rel="noopener">${a}</a>, ${lu?`<a href="${lu}" target="_blank" rel="noopener">${l}</a>`:l}${cr?', cropped':''}</span></figcaption></figure>`};
+const film='<svg viewBox="0 0 18 16" style="width:18px;height:16px" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 0h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm5 4v8l6-4Z"/></svg>';
+const mapBtn=(p,t=photos[p[1]]?'Open in Maps':'Photos and map')=>`<a class="btn" href="${place(p)}" target="_blank" rel="noopener" aria-label="${t}: ${p[0]} in Google Maps">${pin}${t}</a>`;
+const onMap=(k,n)=>`<a class="maplink" href="#map-${k}" aria-label="See ${n} on the map">See on map</a>`;
+const link=(u,t)=>`<a class="txt" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const T=['Keisei-Narita Station','ChIJ-3nRFQ2LImARHxunovQr_4k'];
+const H=['Asakusabashi Station','ChIJr-AfyrOOGGARWBazD9OfYeg'];
+
+// Days with nm (a name) have no letter. pre and post: facts shown before and after the stops. map: the places Whole day in Maps shows, when not all of them.
+// Days with l (a label): from and to replace the Tokyo start, and no weekday strip is drawn.
+// a: 1 = an anime shop, so it also shows in the Anime tab, and under Anime in its area.
+// at: the words after the day's name on a second choice's tag. v: a page with the scene, for an anime spot.
+// c: f = food, s = something to see, - = only in its day, not in the Food and Places lists. r: area. k: facts, shown everywhere. d: advice for that day only. o: shown only in the Food and Places lists.
+const days=[
+{k:'A',t:'Asakusa breakfast, then Tokyo Station',names:'Haruchan, Savoy pizza or Tamahide, Motosue egg sweets, KITTE roof garden, Sagamiya mochi, Okashi Land, Ramen Street',wk:'Any day but Monday',on:'0111111',why:'Savoy is closed on Mondays. With lunch at Tamahide instead, Monday works too.',
+ out:['Leave about 8:00 AM. Toei Asakusa line, direct to Asakusa. About 23 minutes to the door.'],
+ s:[
+ {h:'8:30 AM',p:['Asakusa Onigiri Haruchan','ChIJeSEin_ePGGARnrdldpYk3Bc'],n:'Haruchan',r:'asa',c:'f',w:'Rice balls made to order, with pork miso soup',k:'Opens at 8 AM every day.',d:'Two fillings is plenty, because pizza is next.',l:['About 10 minutes on foot. There is time to wander first.','walking']},
+ {h:'11:30 AM',p:['Pizzeria Savoy Kaminarimon','ChIJrV3mBjGPGGARbaYjGsgUBnQ'],n:'Savoy Kaminarimon',r:'asa',c:'f',w:'Neapolitan pizza for lunch',k:'Closed Monday. It is small, so arrive right at opening. Lunch runs to 3 PM.',l:['Ginza line from Asakusa to Kanda, then JR one stop to Tokyo. About 27 minutes.','transit'],x:{t:'Or, for chicken and egg over rice',p:['Tamahide Ningyocho','ChIJIyYtIVCJGGARJnLripp1uEk'],n:'Tamahide',r:'tok',c:'f',w:'Oyakodon, chicken and soft egg over rice, at the old Ningyocho restaurant known as its birthplace',k:'Lunch 11:30 AM to 2:30 PM, but join the line by 1:30 PM. Bowls from 1,650 yen. You can only book the 4,200 yen lunch set, by phone. It has no fixed closing day, so check that week.',d:'Expect a line, so be there by about 11 AM. Take the Toei Asakusa line from Asakusa to Ningyocho, about 27 minutes in all. KITTE is about 24 minutes from there by subway.'}},
+ {h:'1:00 PM',p:['Motosue Gransta Tokyo','ChIJIRa8RwCLGGARKg6p3v-rckY'],n:'Motosue',r:'tok',c:'f',w:'Kyoto egg sweets. The custard puff is only sold at this station.',k:'Inside the JR gates. Open 8 AM to 10 PM, Sunday to 9 PM. Custard puffs are 480 yen, 100 a day. The fresh egg bread, 840 yen, is sold at 10 AM, 2 PM and 7 PM, and you need a numbered ticket from the shop, handed out before each sale.',d:'Dessert after the pizza. You arrive by JR, so stay inside the gates and it costs nothing extra. If the puffs are gone, there is egg pudding for 520 yen. If you had lunch at Tamahide, you arrive by subway, so save this for the train home.',l:['Leave by the Marunouchi underground gates. About 8 minutes, up to the roof.','walking']},
+ {h:'1:45 PM',p:['KITTE Garden','ChIJtZRvRvqLGGARdS57rQP2NEk'],n:'KITTE Garden',r:'tok',c:'s',w:'Free roof garden looking over the red-brick station',k:'On the 6th floor. Opens at 11 AM.',l:['Next block, in the basement of the Marunouchi Building. About 7 minutes.','walking']},
+ {h:'2:30 PM',p:['Inarizushi Sagamiya Marunouchi Building','ChIJqeYgJl2LGGARXLvPuyCBOV0'],n:'Sagamiya',r:'tok',c:'f',w:'Mochi inari, warm soft rice cake inside a sweet fried tofu pocket',k:'Outside the gates, no ticket needed. Open 11 AM to 9 PM, Sunday to 8 PM. Two pieces are 650 yen, and the cheese and seaweed one is 470 yen. Expect a line, and it often sells out by evening.',d:'Share one plate, because ramen comes later. There are a few seats by the counter.',x:{t:'Or, for something sweet on the same floor',p:['BUTTER Biei Marunouchi Building','ChIJ0TUQMf-LGGARGckAvNCVZZ8'],n:'BUTTER',r:'tok',c:'f',w:'A soft roll with sweet bean paste and a thick slice of butter made in the shop',k:'Outside the gates. Shop open 10 AM to 8 PM, Sunday to 7 PM. The roll is 648 yen to take away. The cafe has pancakes, but often a wait.'},l:['Through the station by the free passage, no ticket needed. About 8 minutes.','walking']},
+ {h:'After that',p:['Tokyo Character Street','ChIJGeYlX_mLGGARx_4HVNDXOxA'],n:'Character Street',r:'tok',c:'s',a:1,w:'Shops for Ghibli, Pokemon and other characters',k:'Open 10 AM to 8:30 PM, underground.',l:['Next door.','walking']},
+ {h:'A small snack',p:['Tokyo Okashi Land','ChIJESNWC_yLGGARctOSTpDcc8Q'],n:'Tokyo Okashi Land',r:'tok',c:'f',w:'Four big Japanese snack makers, with some snacks made while you watch',k:'Outside the gates, no ticket needed. Open 9 AM to 9 PM. Try the Koeda chocolate churro, 390 yen at Morinaga, or the chewy rice flour doughnut, 380 yen at Happy Turn.',d:'One to share is enough before ramen.',l:['About a minute on foot.','walking']},
+ {h:'Dinner',p:['Tokyo Ramen Street','ChIJGeYlX_mLGGARwsJahMe-XZg'],n:'Tokyo Ramen Street',r:'tok',c:'f',w:'A row of ramen shops under the station',k:'Open until 11 PM.',d:'For takeaway food instead, Gransta is inside the JR ticket gates.',x:{t:'Or pick up food at',p:['Gransta Tokyo','ChIJoYwA2fuLGGARrTNyOELGyV8'],n:'Gransta Tokyo',r:'tok',c:'f',w:'Food hall inside the JR gates, 8 AM to 10 PM, Sunday to 9 PM'}}],
+ back:'JR Yamanote or Keihin-Tohoku line to Akihabara, then the JR Sobu line one stop. About 19 minutes.'},
+{k:'B',t:'Tsukiji, a garden lunch and Ginza',names:'Tsukiji Market, Bento Kawano, Hama-rikyu Gardens, Nitto Corner',wk:'Monday, Tuesday, Thursday or Friday',on:'1101100',why:'The market is closed on Wednesdays and Sundays, and Bento Kawano on weekends.',
+ out:['Leave about 8:35 AM. Toei Asakusa line, direct to Higashi-Ginza, then walk. About 23 minutes.'],
+ s:[
+ {h:'9:00 AM',p:['Tsukiji Outer Market','ChIJW2cLzSGLGGARXAKXv6EkbqI'],n:'Tsukiji Outer Market',r:'gin',c:'fs',w:'Seafood stalls and small bites to share',k:'Busiest from 9 AM to 1 PM.',d:'Leave room for lunch.',o:'Closed Wednesday and Sunday.',l:['About 25 minutes on foot, or look up a train.','transit']},
+ {h:'11:15 AM',p:['Bento Kawano','ChIJDT0iUsGLGGARcX-NV-uhp5g'],n:'Bento Kawano',r:'gin',c:'f',w:'Lunch boxes to take away. Fried chicken is the favourite.',k:'Cash only and takeaway only. Weekdays 10:30 AM to 2:30 PM, so go before the noon rush.',l:['About 10 minutes on foot.','walking']},
+ {h:'12:00 PM',p:['Hama-rikyu Gardens','ChIJwfegutyLGGARGjiY-L2eSps'],n:'Hama-rikyu Gardens',r:'gin',c:'s',w:'Eat your lunch on a bench, then have tea on the pond',k:'300 yen. Open 9 AM to 5 PM, last entry 4:30 PM.',l:['About 20 minutes on foot into Ginza.','walking']},
+ {h:'2:30 PM',p:['GINZA SIX','ChIJAQAsR--LGGAR_AmB8WMDy88'],n:'Ginza shops',r:'gin',c:'s',w:'A slow walk through the shops. The map button goes to Ginza Six.',k:'Ginza Six opens 10:30 AM to 8:30 PM and has a bookshop and a free roof garden. Tokyo Tower is on Day F.',l:['About 10 minutes on foot.','walking']},
+ {h:'5:30 PM',p:['Ginza Nitto Corner 1948','ChIJP4PzMueLGGARahB8bMfAsfc'],n:'Ginza Nitto Corner 1948',r:'gin',c:'f',w:'Old-style cabbage rolls and hamburger steak',k:'Dinner from 5:30 PM, Monday to Saturday.'}],
+ back:'Toei Asakusa line from Takaracho, direct. About 17 minutes.',
+ ch:'Kamekou, the oden place in the first plan, is listed as permanently closed. Nitto Corner was the other choice there. The stops are also further apart than first planned, about an hour of walking in all.'},
+{k:'C',t:'Skytree, the Sumida River and Asakusa food',names:'Kameido Tenjin, Skytree, SAMBA bakery, Asahi building, Sumida River Walk, Sumida Park, Paichi or Yoroiya, Kappabashi, Tonsho',wk:'Wednesday or Saturday',on:'0010010',why:'SAMBA bakes on Tuesday, Wednesday and Saturday, and Tonsho is closed on Tuesdays.',
+ out:['Leave about 8:35 AM. JR Sobu line, direct to Kameido, then 14 minutes on foot from the north exit. About 21 minutes.'],
+ s:[
+ {h:'9:00 AM',p:['Kameido Tenjin Shrine','ChIJsYT-eNGIGGARrtlQxrayK0M'],n:'Kameido Tenjin',r:'asa',c:'s',w:'Shrine with red arched bridges over a pond of turtles and carp, and a view of Skytree',k:'Free, and the grounds never close. The main hall is open 6 AM to 5 PM. Its famous wisteria blooms in April, so expect green leaves instead of flowers after that.',d:'About 20 minutes is enough to see it all. Leave by 9:30 to be at Skytree for 10.',l:['About 24 minutes on foot, and mostly flat. To walk less, take the bus for Ueno Park (上26) from the street by the main gate, about a 10 minute ride.','walking']},
+ {h:'10:00 AM',p:['Tokyo Skytree','ChIJ35ov0dCOGGARKvdDH7NPHX0'],n:'Tokyo Skytree',r:'asa',c:'s',w:'The view from the tallest tower in Japan',k:'Book ahead. Opens at 10 AM on weekdays and 9 AM on weekends.',l:['About 12 minutes on foot.','walking']},
+ {h:'11:45 AM',p:['Mochiyori Pan SAMBA','ChIJfQK7y8yPGGARGsxeZVChAqA'],n:'SAMBA',r:'asa',c:'f',w:'Neighbourhood bakery run by older women. Buy one thing to share.',k:'Wednesday from 8:30 AM, Saturday from 11:30 AM. Listings differ on Saturday, so check its Instagram the day before.',d:'Leave by about 12:10.',l:['Toei Asakusa line from Oshiage, one stop, then a short walk. About 17 minutes.','transit']},
+ {h:'12:30 PM',p:['Asahi Group Headquarters Building','ChIJq5Q0n8WOGGARQLT5IMk9AMM'],n:'Asahi building and the golden flame',r:'asa',c:'s',w:'A gold tower shaped like a glass of beer, foam and all, beside a giant golden flame',k:'Free to see from outside. The Flamme d\'Or beer hall under the flame is open 11:30 AM to 10 PM.',d:'The best photo is from the red Azumabashi bridge, or from Sumida Park across the river.',l:['About 5 minutes on foot, north along the river.','walking']},
+ {h:'12:40 PM',p:['Sumida River Walk','ChIJhdlgYmmPGGARQLJt3cGn6pk'],n:'Sumida River Walk',r:'asa',c:'s',w:'Footbridge beside the railway, 160 metres long, with trains rolling past you',k:'Free. Open 7 AM to 10 PM every day.',d:'You cross from the Skytree side to the Asakusa side.',l:['A few minutes on foot, straight across.','walking']},
+ {h:'12:45 PM',p:['Sumida Park','ChIJZ4oTScOOGGAR16BfN7ADXMk'],n:'Sumida Park',r:'asa',c:'s',w:'Riverside path and benches, with Skytree across the water',k:'Free, and always open. Weekdays are calm, and weekend afternoons are the busy time.',l:['About 11 minutes on foot.','walking']},
+ {h:'1:15 PM',p:['Paichi','ChIJp_0xu8COGGARuuzCbV6aic8'],n:'Paichi',r:'asa',c:'f',w:'Beef stew in a hot iron pot',k:'Last lunch order is 2 PM. Closed Sunday.',l:['About 10 minutes on foot.','walking'],x:{t:'Or, if you want ramen',p:['Asakusa Yoroiya','ChIJ-Ww7OsGOGGAR2HJo6XQShOU'],n:'Yoroiya',r:'asa',c:'f',w:'Ramen all day, until 8:30 PM. From 11 AM on weekdays, 10 AM on weekends.'}},
+ {h:'2:30 PM',p:['Kappabashi Dougu Street','ChIJXYV-6JWOGGAR85vIZbM1RCE'],n:'Kappabashi kitchen street',r:'asa',c:'s',w:'Knives, bowls and plastic food samples',k:'Most shops close around 5 PM.',l:['About 20 minutes on foot.','walking']},
+ {h:'5:30 PM',p:['Tonkatsu Tonsho','ChIJQfBNd-qOGGARUqXtc7Z8KW0'],n:'Tonsho',r:'asa',c:'f',w:'Family pork cutlet shop since 1972',k:'Dinner 5 to 9 PM. Closed Tuesday.'}],
+ back:'Walk to Asakusa, then the Toei Asakusa line, direct. About 24 minutes.',
+ ch:'Yoroiya stopped serving breakfast in November 2026, so Yoroiya is now a lunch choice. Kameido Tenjin is the new first stop, about an hour earlier than before, and nothing after it moved. The Asahi building, Sumida River Walk and Sumida Park are new, and they take the place of one train stop.'},
+{k:'D',t:'Hongo, Akihabara and Kanda',names:'Tokyo University, Morikawa, Suzume bridge, Kanda Myojin, Akihabara, Radio Kaikan, Eorzea Cafe, Isegen',wk:'Tuesday to Saturday',on:'0111110',why:'Isegen is closed on Sundays and Mondays, and Morikawa on Sundays.',
+ out:['Leave about 10:15 AM. JR Sobu line two stops to Ochanomizu, then a short bus ride to the campus. About 26 minutes.'],
+ s:[
+ {h:'10:45 AM',p:['Yasuda Auditorium','ChIJBZwsRNGNGGARCBlk1ZEOMPY'],n:'Tokyo University campus',r:'aki',c:'s',w:'The clock tower, old brick halls and a hidden pond',k:'Free to walk around. Sanshiro Pond is a few minutes behind the tower.',l:['About 6 minutes on foot.','walking']},
+ {h:'11:30 AM',p:['Shokudo Morikawa','ChIJa-izlDCMGGARwxFZ1VV-UL4'],n:'Shokudo Morikawa',r:'aki',c:'f',w:'Set meals where the students eat',k:'Lunch 11 AM to 2 PM, closed Sunday. You can ask for half rice.',d:'Leave by about 12:35.',l:['About 25 minutes on foot.','walking']},
+ {h:'1:00 PM',p:['Hijiribashi Bridge Ochanomizu','ChIJi3JUZACNGGARXyYn0j7sCkE'],n:'Hijiri-bashi, the Suzume bridge',r:'aki',c:'s',w:'Where Suzume leaps, with trains crossing the river below',k:'About 10 minutes is enough for photos. Free, and always open.',v:'https://mikehattsu.blogspot.com/2022/11/suzume-ochanomizu-station.html',l:['About 7 minutes on foot.','walking']},
+ {h:'1:20 PM',p:['Kanda Myojin Shrine','ChIJ7RsWzB6MGGARi3xBv7bkl_M'],n:'Kanda Myojin',r:'aki',c:'s',w:'Bright red shrine that looks after Akihabara',k:'Free, and open all day. The Love Live! steps are behind it.',v:'https://mikehattsu.blogspot.com/2015/06/love-live-shrine.html',l:['About 7 minutes on foot.','walking']},
+ {h:'2:00 PM',p:['Akihabara Electric Town','ChIJzdWdgh2MGGARh4kg2pVZL3c'],n:'Akihabara',r:'aki',c:'s',a:1,w:'Anime, game and gadget shops',k:'',d:'About half an hour here before Radio Kaikan.',o:'One stop from Asakusabashi on the JR Sobu line.',l:['About 4 minutes on foot.','walking']},
+ {h:'2:30 PM',p:['Akihabara Radio Kaikan','ChIJ__-AdayOGGAR6EGPwvcpzTA'],n:'Radio Kaikan',r:'aki',c:'s',w:'The Steins;Gate building, with ten floors of figures, cards and models',k:'The building in the show was torn down and rebuilt, so the outside looks newer.',v:'https://mikehattsu.blogspot.com/2015/06/steinsgate-akihabara-revisit.html',l:['About 3 minutes on foot.','walking']},
+ {h:'3:00 PM',p:['Final Fantasy Eorzea Cafe','ChIJVcpNJx2MGGAR6YJ9fgeqVMY'],n:'Eorzea Cafe',r:'aki',c:'f',w:'Final Fantasy XIV food and drinks',k:'Book a time slot ahead. Open 10:45 AM to 11 PM. You keep a coaster with each order.',l:['About 5 minutes on foot.','walking']},
+ {h:'5:00 PM',p:['Isegen','ChIJywjRNAOMGGARCM7IpPYytRQ'],n:'Isegen',r:'aki',c:'f',w:'Monkfish hotpot in an old wooden house',k:'Set meals run 9,000 to 22,000 yen, plus 10% after 4 PM. The hotpot is a winter dish, so ask if it is on before you book.',o:'Closed Sunday and Monday.'}],
+ back:'Walk to Akihabara, then the JR Sobu line one stop. About 15 minutes.',
+ ch:'Isegen opens at 5 PM on some Saturdays, not 4 PM. The Suzume bridge and Radio Kaikan are new.'},
+{k:'E',t:'Shibuya, Nakameguro and Ebisu',names:'Zoff glasses, Burger Factory, Meguro River, Daikanyama, Hiiragi, Yebisu Brewery, Toriyoshi',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'Hiiragi is closed on Mondays and the brewery on Tuesdays. Weekends work too, but they are busier.',
+ out:['Leave about 10:20 AM. Toei Asakusa line to Nihombashi, then the Ginza line to its last stop, Shibuya. You walk over the famous crossing on the way. About 40 minutes.'],
+ s:[
+ {h:'11:00 AM',p:['Zoff Grand Tokyo Shibuya Store','ChIJU1hXqm2NGGARJjg2C-uyLhk'],n:'Zoff eyeglasses',r:'nak',c:'s',w:'Eyeglass shop where you can often get new prescription glasses the same day',k:'Open 11 AM to 9 PM. Frames with lenses from 5,500 yen, and the eye test is free. Glasses can be ready 30 minutes after you pay, but some prescriptions take days, and progressive lenses take about 10 days.',d:'Go in right at opening, and leave by about 12:10. Interpreters on a video screen cover English. If your glasses need longer, come back for them later, because Nakameguro is only two stops away. The Miffy frames came out in November 2026, so they may be gone by the time you go.',l:['Tokyu Toyoko line from Shibuya, two stops to Nakameguro. About 20 minutes with the walks.','transit']},
+ {h:'12:30 PM',p:['Burger Factory Nakameguro','ChIJZ4CwIF2LGGARmQxY4nX33rs'],n:'Burger Factory',r:'nak',c:'f',w:'More than 50 burgers',k:'Lunch to 3:30 PM on weekdays. It closes early if it sells out.',l:['About 10 minutes on foot.','walking']},
+ {h:'1:45 PM',p:['Naka-Meguro Station','ChIJW9fE3UiLGGAR_HkDv9w9nvY'],n:'Meguro River',r:'nak',c:'s',w:'Leafy canal with small shops on both sides',k:'The map button goes to Naka-Meguro Station, where the river passes under the tracks. Follow the water north.',l:['About 10 minutes on foot, uphill.','walking']},
+ {h:'2:15 PM',p:['Daikanyama T-Site','ChIJla_VyE-LGGARrCE9vCxYtus'],n:'Daikanyama T-Site',r:'nak',c:'s',w:'Beautiful bookshop with a cafe and trees',k:'Open 7 AM to 11 PM.',l:['About 20 minutes on foot.','walking']},
+ {h:'3:00 PM',p:['Taiyaki Hiiragi','ChIJIUoGgmqLGGARyIUX7kCvFVM'],n:'Hiiragi',r:'nak',c:'f',w:'Fish-shaped red bean cakes, thin and crisp',k:'Closed Monday. Open from 10 AM until 6 PM or sold out.',l:['About 10 minutes on foot.','walking']},
+ {h:'3:30 PM',p:['Yebisu Brewery Tokyo','ChIJY24wMRSLGGARdbDv6D2KdHE'],n:'Yebisu Brewery',r:'nak',c:'fs',w:'Beer museum and tap room',k:'Closed Tuesday. Opens at noon on weekdays.',l:['Hibiya line from Ebisu to Nakameguro, one stop.','transit']},
+ {h:'5:00 PM',p:['Toriyoshi Nakameguro','ChIJIet-TkiLGGARXCtjpLWwA8M'],n:'Toriyoshi',r:'nak',c:'f',w:'Grilled chicken skewers from a master in their 70s',k:'No bookings, and bring cash. The full set was about 12,000 yen each.',x:{t:'Or, for a cheaper dinner',p:['Taruya Shibuya','ChIJUzYoiqmMGGARQkAcUH4NpTk'],n:'Taruya, Shibuya',r:'nak',c:'f',w:'Savoury pancakes from about 750 yen. Closed Sunday, book ahead, and people may smoke inside.'}}],
+ back:'Hibiya line to Higashi-Ginza, then the Toei Asakusa line. About 40 minutes.',
+ ch:'Zoff is new, so lunch and the afternoon stops are about an hour later than before. Skip it and the day still works.'},
+{k:'F',t:'Nezu, Yanaka and Tokyo Tower',names:'Nezu Shrine, Kayaba Coffee, Yanaka Ginza, TAYORI, Hie Shrine, Tokyo Tower, Sarashina Horii, Takeshiba deck',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'Kayaba is closed on Mondays and TAYORI on Mondays and Tuesdays. Weekends work too, but Yanaka Ginza is busier.',
+ out:['Leave about 8:25 AM. JR Sobu line two stops to Ochanomizu, a short walk to Shin-Ochanomizu, then the Chiyoda line to Nezu. About 30 to 35 minutes.'],
+ s:[
+ {h:'9:00 AM',p:['Nezu Shrine','ChIJ-X4hzjKMGGARDSsGeHOACgw'],n:'Nezu Shrine',r:'yan',c:'s',w:'A leafy old shrine with a tunnel of small red gates',k:'Free. Open 6 AM to 5 PM.',d:'Early on a weekday the gate path is calmest.',l:['About 17 minutes on foot.','walking']},
+ {h:'10:00 AM',p:['Kayaba Coffee','ChIJrdgn_9KNGGAR51pQCSVxBbI'],n:'Kayaba Coffee',r:'yan',c:'f',w:'Egg sandwiches and coffee in an old wooden corner house',k:'Open 8 AM to 6 PM. Closed Monday.',d:'Upstairs has tatami seats. Share a sandwich, because lunch is two hours away.',l:['About 14 minutes on foot.','walking']},
+ {h:'11:15 AM',p:['Yanaka Ginza','ChIJPYwFnNGNGGARYEeXwiYQPe8'],n:'Yanaka Ginza',r:'yan',c:'s',w:'Old-fashioned shopping lane with about 60 small shops and snack stalls',k:'Free to wander. Calmest on a weekday before lunch, busy on weekend afternoons.',d:'The snack to try is menchi katsu, a hot fried meat patty from the butchers.',l:['About 1 minute on foot, down a side alley.','walking']},
+ {h:'12:00 PM',p:['TAYORI Yanaka','ChIJl0Dxc9GNGGAR4zIf-DuIs38'],n:'TAYORI',r:'yan',c:'f',w:'Set meals with lots of vegetables, in a quiet alley',k:'Opens at noon Wednesday to Saturday, 11 AM Sunday. Closed Monday and Tuesday. About 1,000 to 2,000 yen each.',l:['Chiyoda line from Sendagi, direct to Kokkai-gijido-mae, then walk. About 27 minutes.','transit'],x:{t:'Or, for udon by a garden',p:['Nezu Kamachiku','ChIJcRRPoS6MGGARe-LEXkndq_s'],n:'Nezu Kamachiku',r:'yan',c:'f',w:'Thick handmade noodles in a 1910 storehouse. Lunch 11:30 AM to 2:30 PM every day. It is by Nezu Station, on the same Chiyoda line.'}},
+ {h:'2:15 PM',p:['Hie Shrine','ChIJF0MR5MSmH2ARj3x0ov0aQ-8'],n:'Hie Shrine',r:'tow',c:'s',w:'Hilltop shrine among office towers, with a long stair of red gates on one side',k:'Free. Open 6 AM to 5 PM. An outdoor escalator goes up, so nobody has to climb.',d:'Weekday afternoons are calmer than weekends.',l:['Chiyoda line one stop to Kasumigaseki, then the Hibiya line to Kamiyacho, then walk. About 22 minutes.','transit']},
+ {h:'3:45 PM',p:['Tokyo Tower','ChIJCewJkL2LGGAR3Qmk0vCTGkg'],n:'Tokyo Tower',r:'tow',c:'s',w:'The red and white tower, with a viewing deck at 150 metres',k:'1,500 yen for the main deck. 9 AM to 11 PM, last entry 10:30 PM.',d:'This is before the sunset crowd. It gets dark at about 7 PM, so you see the tower lit up from the last stop, after dinner.',l:['About 22 minutes on foot, or about the same by bus.','walking']},
+ {h:'5:30 PM',p:['Sarashina Horii','ChIJOVajM56LGGARz8yztBKxm0I'],n:'Sarashina Horii',r:'tow',c:'f',w:'Fine white soba and tempura, from a shop that began in 1789',k:'Weekdays 11:30 AM to 3:30 PM and 5 to 8:30 PM. Weekends 11 AM to 8:30 PM. About 2,000 to 3,000 yen each.',d:'It can have a line, so book if you can. Leave by about 6:35 PM to catch the last light at the next stop.',l:['Oedo line from Azabu-Juban to Daimon, then about 6 minutes on foot. About 17 to 20 minutes.','transit']},
+ {h:'7:00 PM',p:['Hamamatsucho Station Takeshiba Pier Pedestrian Deck','ChIJ06vkVaKLGGARBXghQBDKzB8'],n:'Takeshiba deck',r:'tow',c:'s',w:'Raised walkway by Hamamatsucho Station, where trains and the Shinkansen pass right in front of Tokyo Tower',k:'Free, no booking. It is a public walkway, and no closing hours are listed.',d:'Take the lift or escalator to the top level and stand at the station end. The sun sets at about 6:50 PM and it is dark by about 7:20, so you get both the blue sky and the lit tower. The station next to it is being rebuilt, with a new passage over the tracks due in spring 2027, so look at recent photos on the map before you go.'}],
+ back:'About 6 minutes on foot to Daimon, then the Toei Asakusa line, direct. About 20 minutes.',
+ post:[['Walking','About 7 to 8 km over the day. A taxi from Hie Shrine to Tokyo Tower takes about 12 minutes if you want a rest.']]},
+{k:'G',t:'Ikebukuro and Nakano Broadway',names:'Pokémon Center, animate, Kitchen ABC, Mister Donut, Nakano Broadway, Okajoki',wk:'Monday, Tuesday, Thursday or Friday',on:'1101100',why:'Some Nakano shops close on Wednesdays, and both areas are much busier on weekends.',
+ out:['Leave about 9:30 AM. JR Sobu line, then the Yurakucho line to Higashi-Ikebukuro. About 37 minutes.'],
+ s:[
+ {h:'10:10 AM',p:['Sunshine City','ChIJU9ZPE2-NGGARwiJyx0Id61E'],n:'Sunshine City and the Pokémon Center',r:'ike',c:'s',a:1,w:'Big indoor mall with the Pokémon Center Mega Tokyo on the second floor of its shops',k:'Shops open 10 AM to 8 PM. The Pokémon Center can change its hours, so check that week.',d:'Go right at opening, before it fills up.',l:['About 7 minutes on foot.','walking']},
+ {h:'11:15 AM',p:['animate Ikebukuro Flagship Store','ChIJi0VhQ2-NGGARGsbajebyPVA'],n:'animate',r:'ike',c:'s',a:1,w:'One of the biggest anime shops in the world, floor after floor of manga and character goods',k:'Open 10 AM to 9 PM. Weekday mornings are calmest.',l:['About 9 minutes on foot.','walking'],x:{t:'Or, for somewhere calm',p:['Jiyu Gakuen Myonichikan','ChIJwd8fs1yNGGARq4MyvrPEIZI'],n:'Jiyu Gakuen Myonichikan',r:'ike',c:'s',w:'A low, elegant 1921 school by Frank Lloyd Wright, on the other side of the station. Tuesday to Sunday, 10 AM to 4 PM. It hosts weddings, so check that day.'}},
+ {h:'12:15 PM',p:['Kitchen ABC Ikebukuro Higashiguchi','ChIJV_mvMGiNGGAR8kbdEsv0AjM'],n:'Kitchen ABC',r:'ike',c:'f',w:'Old-style Japanese diner plates, like black curry, cutlets and croquettes',k:'Open 11 AM to 9:30 PM every day. Cash only, no bookings. About 1,000 to 2,000 yen each.',l:['About 10 minutes on foot, across to the west side of the station.','walking'],x:{t:'Or, for a pretty parfait',p:['Milky Way Cafe Ikebukuro','ChIJMftav2iNGGARZZGixN87nNo'],n:'Milky Way Cafe',r:'ike',c:'f',w:'A parfait for each star sign, and simple lunches. Kaneki and Rize\'s date in Tokyo Ghoul, episode 1, is set here. From 11:30 AM on weekdays, closed Tuesday.'}},
+ {h:'1:10 PM',p:['Mister Donut Ikebukuro Metropolitan Exit','ChIJiwocAF2NGGAR4PCOQ5LQgTE'],n:'Mister Donut',r:'ike',c:'f',w:'A much-loved doughnut chain, best known for the Pon de Ring, a soft and chewy ring of little balls',k:'Open 9 AM to 9 PM every day, no booking. A Pon de Ring or a French cruller is about 185 yen, and most others are under 200 yen.',d:'It is by the Metropolitan exit, on your way to the train. Seats can fill up, so take a box with you if it is busy. Leave by 1:30 PM for Nakano.',l:['JR from Ikebukuro to Shinjuku, then the Chuo line to Nakano. About 30 minutes.','transit']},
+ {h:'2:00 PM',p:['Nakano Broadway','ChIJg-7dspDyGGARvvDv4E5-tuE'],n:'Nakano Broadway',r:'nkn',c:'s',a:1,w:'Floors of small shops for manga, figures and old toys. More relaxed than Akihabara.',k:'Most shops open noon to 8 PM. Some close on Wednesday.',d:'Mandarake, the best known, has shops all over the building and opens every day.',l:['About 3 minutes on foot.','walking']},
+ {h:'5:00 PM',p:['Okajoki Nakano','ChIJo4391pbyGGARWL1JBYTrZ0w'],n:'Okajoki',r:'nkn',c:'f',w:'Whole fish grilled around a big open hearth',k:'Dinner 4 to 9 PM every day. Book ahead, above all Friday to Sunday.',d:'Ask for the ground floor counter, around the hearth.'}],
+ back:'JR Sobu line from Nakano, direct to Asakusabashi. About 35 minutes.'},
+{k:'N',nm:'Nikko',t:'Nikko: a quiet villa, a river path and the great shrines',names:'Tamozawa Villa, soba and yuba, Kanmangafuchi, Taiyuin, Toshogu',wk:'Wednesday, Thursday or Friday',on:'0011100',why:'You start on the calm west side and leave the famous shrine for late afternoon, when it empties a little.',
+ pre:[['Best days','Wednesday, Thursday or Friday. The villa and the soba shop close on Tuesday, the coffee house on Monday, and weekends are busiest.'],
+  ['Reserve','Seats on the SPACIA X express, both ways. They go on sale one month before, and every seat is reserved. The Nikko Pass World Heritage Area (3,000 yen each, bring passports) covers the basic train fare and the town buses. The express ticket is extra, 1,940 yen each way.'],
+  ['Hard to avoid','Toshogu is the one busy stop. The other places are much calmer on a weekday.']],
+ out:['Leave about 7:20 AM. Toei Asakusa line to Asakusa, walk to the Tobu station, then SPACIA X 1 at 7:50 AM. It reaches Tobu-Nikko at 9:39 AM. About 2 hours 15 minutes in all.'],
+ s:[
+ {h:'9:40 AM',p:['Sakaeya Nikko','ChIJl4fb48-gH2ARdc92S5ajkzE'],n:'Sakaeya',r:'nik',c:'f',w:'Hot fried buns with tofu skin and sweet bean, in front of the station',k:'Opens at 9:30 AM. A bun is a few hundred yen.',l:['Bus toward Chuzenji from the station to Tamozawa, about 10 minutes. The pass covers it.','transit']},
+ {h:'10:20 AM',p:['Nikko Tamozawa Imperial Villa Memorial Park','ChIJCzJYqt2mH2ARUD_73pkGbCM'],n:'Tamozawa Imperial Villa',r:'nik',c:'s',w:'The emperor\'s old summer house, 106 rooms of wood and paper, with a garden',k:'600 yen. 9 AM to 5 PM, last entry 4 PM. Closed Tuesday.',l:['About 3 minutes on foot.','walking']},
+ {h:'11:30 AM',p:['Takumi-an Nikko','ChIJERNuP9ymH2ARtZj7qf0r5O8'],n:'Takumi-an',r:'nik',c:'f',w:'Handmade soba with duck, tempura or yuba, Nikko\'s tofu skin',k:'11 AM to 2 PM, closed Tuesday. No bookings. About 1,000 to 2,000 yen each.',l:['About 12 minutes on foot, across the river.','walking']},
+ {h:'12:30 PM',p:['Kanmangafuchi Abyss','ChIJFfI0Q1enH2ARMTHALzNWE4Y'],n:'Kanmangafuchi river path',r:'nik',c:'s',w:'A mossy row of about 70 stone Jizo beside a rushing river',k:'Free, and always open. Usually quiet on weekdays.',d:'The path can be slippery after rain.',l:['About 18 minutes on foot, back over the river.','walking']},
+ {h:'1:45 PM',p:['Nikko Coffee Goyotei-dori','ChIJieWYvtumH2AR8SYG1WYdXYE'],n:'Nikko Coffee',r:'nik',c:'f',w:'Coffee and cake in an old merchant house',k:'10 AM, last order 5 PM. Closed Monday and some Tuesdays. Cash only.',l:['About 10 minutes on foot, uphill.','walking']},
+ {h:'2:45 PM',p:['Rinnoji Taiyuin','ChIJJUq5YsOmH2ARDWfKwpesiUE'],n:'Taiyuin',r:'nik',c:'s',w:'A shogun\'s black and gold resting place, deep in the cedars',k:'550 yen. 8 AM to 5 PM, last entry about 4:30 PM. There are several flights of stone steps.',d:'It is as grand as Toshogu, with far fewer people.',l:['About 8 minutes on foot.','walking']},
+ {h:'3:30 PM',p:['Nikko Toshogu','ChIJNSAhU8WmH2ARlA7wenFbUKs'],n:'Toshogu',r:'nik',c:'s',w:'The famous carved and gilded shrine, with the three wise monkeys',k:'1,600 yen. 9 AM to 5 PM from April to October, last entry 4:30 PM.',d:'The inner tomb is 207 steep steps up. It is easy to leave out. On the way down you pass the red Shinkyo bridge.',l:['About 30 minutes on foot, downhill, or a short bus ride from the bridge.','transit']},
+ {h:'5:25 PM',p:['Tobu-Nikko Station','ChIJdVAR-c-gH2ARirLeed-igZs'],n:'Tobu-Nikko Station',r:'nik',c:'-',w:'SPACIA X 12 leaves at 5:44 PM',k:'Be on the platform by 5:35 PM.'}],
+ back:'The train reaches Asakusa at 7:35 PM, then it is the Toei Asakusa line to Asakusabashi. Yoroiya ramen in Asakusa, from Day C, is open until 8:30 PM.',
+ post:[['Last way back','The 6:41 PM express is the last easy one. It gets you to Asakusabashi at about 9 PM.'],
+  ['Walking','About 6 km over the day, part of it uphill, with many stone steps at Taiyuin and Toshogu. Buses on the main road can replace most of the road walking.'],
+  ['If it rains','Still a good day. The villa is indoors and the cedars look lovely wet. Leave out the river path if it pours.'],
+  ['Cost for two','About 26,000 yen, or $230 Canadian. Trains and buses 14,500, tickets 5,500, lunch and snacks 6,000. Dinner is extra.'],
+  ['Check again','Train times are from the March 2026 timetable. A new one usually starts in spring.']],
+ note:'Google Maps draws the whole day as a walk. Where this page says bus or train, use that step\'s Directions.'},
+{k:'FU',o:'富',nm:'Fuji',t:'Mount Fuji from the quiet side of Lake Kawaguchi',names:'Oishi Park, kimono museum, hoto noodles, cedar shrine',wk:'Monday, Thursday or Friday',on:'1001100',why:'This is the closest big view of Mount Fuji with a direct bus from Akihabara, one stop from Asakusabashi. The north shore is calmer than the station side.',
+ pre:[['Will you see it?','About a coin toss. In ten years of 8 AM records from Fuji City, some of the mountain showed on about half of late spring and early summer days. All of it showed on far fewer. Mornings are best.'],
+  ['Best days','Monday, then Thursday or Friday. The kimono museum closes on Tuesdays and Wednesdays, and weekends are crowded.'],
+  ['If it is cloudy','Thursday and Friday suit both this trip and Nikko. Check the forecast two days before and swap the two if you can. Changing booked seats can cost a little.'],
+  ['Reserve','The 7:20 AM bus (2,200 yen each, only one a day) and the 4:48 PM Fuji Excursion train (4,200 yen each). Both open one month before, and the train can sell out.']],
+ out:['Leave about 6:55 AM. JR Sobu line, one stop to Akihabara.'],
+ s:[
+ {h:'7:10 AM',p:['Akihabara Station','ChIJvX0g5KeOGGARnjE-E50wgL0'],n:'Akihabara Station, highway bus',r:'aki',c:'-',w:'The bus to Kawaguchiko Station leaves at 7:20 AM',k:'The stop is outside the Central Ticket Gate.',d:'If the bus is full, the Fuji Excursion 3 train leaves Kinshicho, two stops east of Asakusabashi, at 7:07 AM.',l:['The bus arrives at 9:18 AM. Sit back, there is no change.','transit']},
+ {h:'9:20 AM',p:['Kawaguchiko Station','ChIJV3dIuoJgGWAR7bQ0vq8DlE0'],n:'Kawaguchiko Station',r:'fuj',c:'-',w:'Change to the Red Line sightseeing bus',k:'Buses run every 15 to 30 minutes from 9 AM. A day pass is 1,500 yen each.',l:['Red Line bus to the last stop, Oishi Park. About 30 minutes.','transit']},
+ {h:'10:00 AM',p:['Oishi Park Kawaguchiko','ChIJlSsLjKZfGWARBCllOgtTLqI'],n:'Oishi Park',r:'fuj',c:'s',w:'Lakeside flower gardens with Mount Fuji across the water',k:'Free, and always open. The lavender usually starts in late June.',d:'It is popular, but there is room to spread out and weekday mornings are calmer.',l:['A few minutes on the Red Line bus, or 26 minutes on foot by the lake.','transit'],x:{t:'Or, if Mount Fuji is hidden or it rains',p:['Kawaguchiko Music Forest Museum','ChIJv5BWRU9eGWARdUrfJXihWsw'],n:'Music Forest Museum',r:'fuj',c:'s',w:'Giant antique music boxes and a rose garden, near the noodle lunch. About 1,800 yen or more, 10 AM to 5:30 PM. Check that it is open that day.'}},
+ {h:'11:15 AM',p:['Kubota Itchiku Art Museum','ChIJqRQSrFReGWAR3GDrOTZ81ac'],n:'Itchiku Kubota Art Museum',r:'fuj',c:'s',w:'Glowing silk kimono that form one long landscape, in a forest garden',k:'1,500 yen. 10 AM to 5 PM, last entry 4:30 PM. Closed Tuesdays and Wednesdays.',d:'There is a tearoom with matcha if you want to sit down.',l:['About 11 minutes by bus, or 21 minutes on foot.','transit']},
+ {h:'1:00 PM',p:['Hoto Fudo Kawaguchiko North','ChIJb4uizkZeGWAR2UzE7ksdwc0'],n:'Hoto Fudo',r:'fuj',c:'f',w:'Thick local noodles with pumpkin, in an iron pot',k:'11 AM to 8 PM, or until sold out. Cash only. About 1,000 to 2,000 yen each.',d:'The pots are big, so one with a side dish may be enough for two.',l:['About 15 minutes on foot.','walking']},
+ {h:'2:15 PM',p:['Kawaguchi Asama Shrine','ChIJ94E8hlxeGWARvvvz8F49t3I'],n:'Kawaguchi Asama Shrine',r:'fuj',c:'s',w:'A quiet shrine under seven giant cedars, one about 1,200 years old',k:'Free.',d:'Skip this one if you are tired. The well-known gate with a view is a steep half hour further up, so leave it out.',l:['About 45 minutes. Walk 20 minutes down to the lake, then take the bus. A taxi takes about 15 minutes.','transit']},
+ {h:'3:40 PM',p:["Fuji Cafe CUP'S",'ChIJzec194ZfGWARx0WT2gsT3sg'],n:"Fuji Cafe CUP'S",r:'fuj',c:'f',w:'Coffee and matcha drinks with one last look at Mount Fuji',k:'10 AM to 6 PM every day. On the third floor, close to the station.',l:['A few minutes on foot.','walking']},
+ {h:'4:35 PM',p:['Kawaguchiko Station','ChIJV3dIuoJgGWAR7bQ0vq8DlE0'],n:'Kawaguchiko Station, train home',r:'fuj',c:'-',w:'Fuji Excursion 44 leaves at 4:48 PM',k:'It goes straight to Shinjuku, with no change.'}],
+ map:[['Kawaguchiko Station','ChIJV3dIuoJgGWAR7bQ0vq8DlE0'],['Oishi Park Kawaguchiko','ChIJlSsLjKZfGWARBCllOgtTLqI'],['Kubota Itchiku Art Museum','ChIJqRQSrFReGWAR3GDrOTZ81ac'],['Hoto Fudo Kawaguchiko North','ChIJb4uizkZeGWAR2UzE7ksdwc0'],['Kawaguchi Asama Shrine','ChIJ94E8hlxeGWARvvvz8F49t3I'],["Fuji Cafe CUP'S",'ChIJzec194ZfGWARx0WT2gsT3sg'],['Kawaguchiko Station','ChIJV3dIuoJgGWAR7bQ0vq8DlE0']],
+ back:'The train reaches Shinjuku at 6:48 PM. Then the JR Sobu line runs direct to Asakusabashi. You are back at about 7:20 PM.',
+ post:[['Last way back','The last direct train is at 5:41 PM. A bus to Akihabara leaves at 6:15 PM, and buses to Shinjuku run until about 8:15 PM.'],
+  ['Walking','About an hour in all if you take the bus between the lake stops, mostly gentle.'],
+  ['Cost for two','About 24,600 yen, or $218 Canadian. Trains and buses 16,600, museum 3,000, food 5,000. Coming home on the 6:15 PM bus instead saves about 4,000 yen.'],
+  ['Check again','Bus and train times are from the 2026 timetables, so look again when booking opens.']],
+ note:'Whole day in Maps starts at Kawaguchiko Station and draws a walk. Where this page says bus or train, use that step\'s Directions.'},
+{k:'IZ',o:'伊',nm:'Izu',t:'Izu: a ropeway over the bay, then old Shuzenji',names:'Izu Panorama Park, soba with fresh wasabi, bamboo path, matcha, Shuzenji Temple, footbath',wk:'Monday or Friday',on:'1000100',why:'The view comes first, because mornings are the best time for it. Then you have a slow afternoon in a small hot spring town, where everything is on foot.',
+ pre:[['A long day','About 11 and a half hours door to door, and about 6 of them go to getting around. It is long but not rushed, because the whole afternoon is in one small town.'],
+  ['Best days','Monday or Friday. The tea house closes Tuesday to Thursday, the soba shop on Tuesday, and weekends are busiest.'],
+  ['Will you see Mount Fuji?','About a coin toss. The numbers are on the Fuji day. Here it stands about 40 km away behind the bay, so it is a different view from the lake, and a second chance if that day was cloudy.'],
+  ['Reserve','Nothing you have to. The shinkansen has seats without a reservation, so you can decide the evening before, once you know the weather. Look for the cars marked non-reserved, because their numbers can change. Ropeway tickets cost 500 yen less each when you buy them online for a weekday.']],
+ out:['Leave about 7:15 AM. JR to Akihabara and on to Tokyo Station, then the 7:57 AM Kodama shinkansen to Mishima, at 8:50 AM. Change to the 9:00 AM Izuhakone line train. About 2 hours in all.'],
+ s:[
+ {h:'9:21 AM',p:['Izu-Nagaoka Station','ChIJ-Sd3qJOTGWARRZUSgICytPw'],n:'Izu-Nagaoka Station',r:'izu',c:'-',w:'Change to the 9:35 AM bus, in front of the station',k:'280 yen each. Suica works on the bus but not on the Izuhakone train, so tap a bank card or buy a ticket there.',d:'The station is dressed in Love Live! Sunshine!! characters. A taxi to the ropeway takes about 10 minutes.',l:['Bus to the City Hall stop, about 10 minutes, then 2 minutes on foot.','transit']},
+ {h:'9:50 AM',p:['Izu Panorama Park','ChIJT50LSbCTGWARGhm5fMHWeRM'],n:'Izu Panorama Park',r:'izu',c:'s',v:'https://animecosplayjapan.com/?p=2925',w:'A 7-minute ropeway to a terrace 452 m up, with a mirror pool, a free hot footbath and Mount Fuji across the bay',k:'3,500 yen each online on weekdays, 4,000 yen at the counter. 9 AM to 5:30 PM, last ride up at 5 PM.',d:'You have a bit over an hour at the top. Do the terrace first, then the footbath.',x:{t:'At the top, stop for a coffee',at:', at the top',p:['Katsuragi Coffee','ChIJTeqpdDWTGWAReH1qXA7foAM'],n:'Katsuragi Coffee',r:'izu',c:'f',w:'Coffee, Izu tiramisu and soft serve beside the terrace. 9 AM to 5:30 PM.'},l:['Ride down by about 11:20 AM. Take the 11:30 AM bus from the City Hall stop back to Izu-Nagaoka, the train to Shuzenji Station, then the 12:10 PM bus to Shuzenji Onsen. About 50 minutes. The last change is only 3 minutes. If you miss it, a taxi takes about 5. A taxi all the way from the ropeway takes about 15 minutes, for an estimated 4,000 yen.','transit']},
+ {h:'12:25 PM',p:['独鈷そば大戸','ChIJe68zHdDsGWAR8Ircc6BbC6I'],n:'Tokko Soba Odo',r:'izu',c:'f',w:'Handmade soba with a whole wasabi root that you grate yourself',k:'11 AM to 3 PM, last order 2:30 PM. Closed Tuesday. Cash only. About 1,000 to 2,000 yen each.',d:'There are only two dishes, cold or hot. It is popular, so there may be a line even on a weekday.',x:{t:'Or, if the line is long',p:['禅風亭なゝ番','ChIJizc4-s_sGWARHaqNfK6Ya2w'],n:'Zenputei Nanaban',r:'izu',c:'f',w:'Soba with fresh wasabi, almost next door. 10 AM to 2:30 PM, closed Thursday.'},l:['About 7 minutes on foot, along the river.','walking']},
+ {h:'1:20 PM',p:['Bamboo Forest Path Shuzenji','ChIJfat0otDsGWARb7bGHnT_u6Y'],n:'Bamboo path',r:'izu',c:'s',w:'A stone path through tall bamboo, with red bridges over the river',k:'Free, and always open. About 300 m long.',d:'Lie back on the round bamboo bench and look up.',l:['About 8 minutes on foot. The last part is uphill.','walking']},
+ {h:'2:00 PM',p:['茶庵 芙蓉','ChIJu82y8dbsGWARaFH70Ot26jg'],n:'Chaan Fuyo',r:'izu',c:'f',w:'Matcha and sweets in a 100-year-old house on the hill, looking over the town',k:'10 AM to 4 PM. Closed Tuesday to Thursday, and now and then on other days. Matcha with a sweet is about 930 yen.',d:'Ring the gong at the door, then take off your shoes.',x:{t:'Or, if it is closed',p:['Shuzenji Purin Shop','ChIJQ3oNgLztGWARg6e-nk6gBk4'],n:'Shuzenji Purin Shop',r:'izu',c:'f',w:'Custard puddings and coffee in the middle of town. 10 AM to 5 PM, closed on the second and fourth Tuesday.'},l:['About 8 minutes on foot, downhill.','walking']},
+ {h:'2:55 PM',p:['Shuzenji Temple','ChIJOwdW99DsGWARousj-05vNbQ'],n:'Shuzenji Temple',r:'izu',c:'s',w:'The 1,200-year-old temple that the town grew up around',k:'Free. The gates close at 5 PM. The small treasure hall is open 8:30 AM to 4:30 PM, about 300 yen.',l:['A minute or two on foot, down to the river.','walking']},
+ {h:'3:20 PM',p:['Tokko no Yu','ChIJn0gjVaXsGWARz4QuXtmvIlU'],n:'Tokko-no-yu and the river footbath',r:'izu',c:'s',w:'The town\'s first hot spring, on a rock in the river, with a free footbath beside it',k:'Free. The footbath is called Sugino-yu, and Google lists it as open 6 AM to 11 PM. The old spring itself is only for looking.',d:'Bring a small towel each.',x:{t:'Or, for a real bath',p:['Hakoyu Shuzenji','ChIJI6tVetDsGWAR62f8bOnIEXE'],n:'Hakoyu',r:'izu',c:'s',w:'The public hot spring bath, in cypress, with a free lookout tower beside it. 800 yen each. 10 AM to 9 PM.'},l:['About 5 minutes on foot to the Shuzenji Onsen stop, then the 4:23 PM bus. It takes 8 minutes and costs 300 yen each.','transit']},
+ {h:'4:31 PM',p:['Shuzenji Station','ChIJn0gjVaXsGWAR9NeShIGbWbg'],n:'Shuzenji Station, train home',r:'izu',c:'-',w:'The train to Mishima leaves at 4:35 PM',k:'The next one is at 4:51 PM, if you miss it.',d:'At Mishima, change to the Kodama shinkansen at 5:24 PM.'}],
+ map:[['Izu-Nagaoka Station','ChIJ-Sd3qJOTGWARRZUSgICytPw'],['Izu Panorama Park','ChIJT50LSbCTGWARGhm5fMHWeRM'],['独鈷そば大戸','ChIJe68zHdDsGWAR8Ircc6BbC6I'],['Bamboo Forest Path Shuzenji','ChIJfat0otDsGWARb7bGHnT_u6Y'],['茶庵 芙蓉','ChIJu82y8dbsGWARaFH70Ot26jg'],['Shuzenji Temple','ChIJOwdW99DsGWARousj-05vNbQ'],['Tokko no Yu','ChIJn0gjVaXsGWARz4QuXtmvIlU'],['Shuzenji Station','ChIJn0gjVaXsGWAR9NeShIGbWbg']],
+ back:'The shinkansen reaches Tokyo Station at 6:18 PM, and you are back at about 6:40 PM. Tokyo Ramen Street, from Day A, is right there for dinner.',
+ post:[['No changes','The Odoriko 10 express leaves Shuzenji at 3:39 PM and goes straight to Tokyo Station, at 5:48 PM. It costs about the same, but every seat is reserved. Take the 3:29 PM bus and leave out the footbath.'],
+  ['Last way back','The last bus from the onsen town is at 7:39 PM. It gets you to Tokyo Station at 9:48 PM.'],
+  ['Walking','About 3 km in all, mostly flat, with one hill up to the tea house.'],
+  ['If it rains','Swap with a Tokyo day if you can, since nothing is booked. If not, leave out the ropeway, which saves 7,000 yen, and go straight to Shuzenji for the bath, the soba and the temple. The ropeway runs in light rain, but it stops for strong wind or thunder.'],
+  ['Cost for two','About 35,200 yen, or $312 Canadian. Trains and buses 22,200, ropeway 7,000, lunch, coffee and matcha 6,000. Dinner is extra.'],
+  ['Check again','Train and bus times are from the timetables of late 2026. The coming Izuhakone fare rise is counted here. The ropeway lists no closing days yet, so look at its site that week.']],
+ note:'Google Maps draws the whole day as a walk. Where this page says bus or train, use that step\'s Directions.'},
+{k:'NA',l:'Narita 1',o:'1',t:'Narita: sake tasting and grilled eel',names:'Chomeisen sake shop, the old shopping street, Fukinuki',wk:'First Narita day',why:'A slow afternoon in an old temple town, a short train ride from the airport.',
+ out:['Leave by 11:00 AM with your bags. Some Toei Asakusa line trains from Asakusabashi go all the way, in about 1 hour 30 minutes. With one change it is about 1 hour 10 minutes. About 980 yen each.'],
+ s:[
+ {h:'12:45 PM',p:T,n:'Keisei-Narita Station, bags down',r:'nar',c:'-',w:'Drop your bags, then have a light lunch',k:'Your room may not be ready yet, so ask them to hold your bags.',d:'For lunch, Hashira Deli & Cafe is a short walk away and open until 4:30 PM. It is also the breakfast stop on the second day.',l:['About 12 minutes on foot. Rest first if you like.','walking']},
+ {h:'4:00 PM',p:['Chomeisen sake shop','ChIJyUqB-w2LImARppp8K9nUKPo'],n:'Chomeisen',r:'nar',c:'f',w:'Local sake brewery shop where you can taste by the glass',k:'Open 10 AM to 6 PM every day. The coin-operated tasting machine stops at 5:30 PM.',d:'The old shopping street runs from here to dinner, so take your time.',l:['About 8 minutes on foot, down the old shopping street.','walking']},
+ {h:'5:30 PM',p:['Fukinuki Narita','ChIJadR5UwCLImARwHQ4Ziuw2wE'],n:'Fukinuki',r:'nar',c:'f',w:'Grilled eel over rice',k:'Open Wednesday to Sunday, 10 AM to 8 PM, last order 7 PM. The larger sets are about 7,000 yen each. You can book by phone.'}],
+ from:['From Asakusabashi',H,'transit'],to:['Back to Keisei-Narita Station',T,'walking'],
+ back:'About 20 minutes on foot, back up the old street.',
+ note:'Everything in Narita is on foot, so Whole day in Google Maps shows the real walk.'},
+{k:'NB',l:'Narita 2',o:'2',t:'Narita: a quiet park and old sweets',names:'Hashira cafe, Naritasan Park, calligraphy museum, Miyoshiya sweets',wk:'Second Narita day',why:'An easy morning on foot, with the train to the airport at the end.',
+ out:['Check out first, and ask them to keep your bags. The cafe is a short walk away.'],
+ s:[
+ {h:'8:30 AM',p:['Hashira Deli & Cafe','ChIJ4zavsQ2LImARFYQATBMG440'],n:'Hashira Deli & Cafe',r:'nar',c:'f',w:'Coffee and breakfast in an old soba house',k:'Open Tuesday to Saturday, 8 AM to 4:30 PM.',l:['About 20 minutes on foot, down the old shopping street.','walking']},
+ {h:'10:00 AM',p:['Naritasan Park','ChIJge--oxqLImARCzp9br5fQ44'],n:'Naritasan Park',r:'nar',c:'s',w:'Ponds, a waterfall and shady paths behind the big temple',k:'Free, and always open.',d:'The temple in front is the busy part. The park is calmer, above all on a weekday morning.',l:['A few minutes on foot, inside the park.','walking'],x:{t:'Or, for hydrangeas instead',p:['Sogo Reido','ChIJTbdXC-WLImARfiY4emH0RyU'],n:'Sogo Reido',r:'nar',c:'s',w:'About 7,000 hydrangeas, usually best in early to mid June. Two stops from Keisei-Narita to Sogosando, then 20 minutes on foot. It takes the place of the park and museum.'}},
+ {h:'11:00 AM',p:['Naritasan Museum of Calligraphy','ChIJVedlARqLImARDJLhOEl7qPc'],n:'Calligraphy museum',r:'nar',c:'s',w:'Small, quiet museum by the pond',k:'800 yen. 9 AM to 4 PM, last entry 3:30 PM. Closed Monday.',d:'Check its calendar, because it closes between shows.',l:['About 13 minutes on foot.','walking']},
+ {h:'12:15 PM',p:['Miyoshiya','ChIJsTt10A-LImARVQw4wXBXUZ0'],n:'Miyoshiya',r:'nar',c:'f',w:'Japanese sweets beside a mossy garden',k:'Open 10 AM to 5 PM, closed Wednesday. The favourite is cream anmitsu, jelly with ice cream and fruit.',l:['About 17 minutes on foot, back up the old street.','walking']},
+ {h:'2:15 PM',p:T,n:'Keisei-Narita Station, with your bags',r:'nar',c:'-',w:'Pick up your bags, then take the train',k:'Trains to the airport run 3 or 4 times an hour.'}],
+ from:['From Keisei-Narita Station',T,'walking'],to:['To the airport',['Narita International Airport','ChIJVze90XnzImARoRp3YqEpbtU'],'transit'],
+ back:'Keisei Main line to Narita Airport, about 9 minutes, 280 yen. Check your terminal before you get off.',
+ note:'Everything before the airport train is on foot, so Whole day in Google Maps shows the real walk.'}
+];
+
+
+const anime=[
+['Close to a day you already have',[
+ {a:'Suzume',p:['Hijiribashi Bridge Ochanomizu','ChIJi3JUZACNGGARXyYn0j7sCkE'],n:'Hijiri-bashi bridge, Ochanomizu',r:'aki',s:'Suzume leaps from this bridge to go after Sota. His flat is near the same station.',t:'A 1927 arch over the Kanda River, with trains crossing the water below you.',g:'JR Sobu line two stops to Ochanomizu. About 10 minutes.',q:'Quiet outside rush hour.',f:'D',v:['https://mikehattsu.blogspot.com/2022/11/suzume-ochanomizu-station.html','Stills from the trailer next to photos of the real bridge.'],u:'https://ciatr.jp/topics/321932'},
+ {a:'Steins;Gate',p:['Akihabara Radio Kaikan','ChIJ__-AdayOGGAR6EGPwvcpzTA'],n:'Radio Kaikan, Akihabara',r:'aki',s:'The time machine crashes into the top of this building.',t:'Ten floors of figures, cards and models. The building in the show was torn down and rebuilt, so the outside looks newer.',g:'JR Sobu line one stop to Akihabara. About 10 minutes.',q:'Opens at 10 AM. Weekday mornings are calmest.',f:'D',v:['https://mikehattsu.blogspot.com/2015/06/steinsgate-akihabara-revisit.html','A still from episode 1 next to photos of the building.'],u:'https://mipon.org/steins-gate-pilgrimage/'},
+ {a:'Love Live!',p:['Kanda Myojin Shrine','ChIJ7RsWzB6MGGARi3xBv7bkl_M'],n:'Kanda Myojin and the Otokozaka steps',r:'aki',s:'Nozomi works at this shrine, and the group trains by running up the steep steps behind it.',t:'A working shrine with Love Live! prayer plaques. Already a stop on Day D.',g:'JR Sobu line to Ochanomizu, then a short walk.',q:'It is a place of prayer, so keep voices low and leave the steps clear.',f:'D',v:['https://mikehattsu.blogspot.com/2015/06/love-live-shrine.html','A still of the steps next to a photo of the real ones.'],u:'https://www.locationbox.metro.tokyo.lg.jp/english/?p=355'},
+ {a:'Weathering With You',p:['Asahi Inari Shrine Ginza','ChIJAQDEyOaLGGARzPai8Z_1q8I'],n:'Asahi Inari Shrine, on a Ginza roof',r:'gin',s:'Hina prays at a rooftop shrine and gains her power over the weather.',t:'A tiny real rooftop shrine that inspired it. The building in the film has been torn down.',g:'Toei Asakusa line, direct to Higashi-Ginza, then a short walk.',q:'Open 10 AM to 3 PM. Lift to the 8th floor, then a few stairs. A place of prayer.',i:1,f:'B',v:['https://tabimaniajapan.com/japan-trip/kanto/tokyo/weathering-with-you-real-life-locations-explore-tokyos-stunning-anime-spots','The film\'s rooftop shrine and a photo of the real one. Scroll to number 3.'],u:'https://www.tsunagujapan.com/movie-tennkinoko-real-life-locations/'},
+ {a:'Demon Slayer',p:['Ryounkaku Asakusa','ChIJ9fKfLwCPGGAR0FozCw3d5pA'],n:'Asakusa Rokku, by the old tower site',r:'asa',s:'Tanjiro first meets Muzan in the bright streets of 1910s Asakusa, below a tall brick tower.',t:'The tower fell in the 1923 earthquake. A marker shows where it stood, close to Haruchan.',g:'Toei Asakusa line, direct to Asakusa, then a walk. About 23 minutes.',q:'Go before 10 AM, because Asakusa fills up later.',i:1,f:'A',v:['https://kimamanidance.hatenablog.com/entry/2021/09/12/180000','A still of the lit-up street and tower, with photos of the area. In Japanese.'],u:'https://irohameguri.jp/play/kimetsu-seichi/'},
+ {a:'Jujutsu Kaisen',p:['Shibuya Scramble Crossing','ChIJK9EM68qLGGARacmu4KJj5SA'],n:'Shibuya Crossing and Shibuya 109',r:'nak',s:'The Shibuya Incident, when the whole district is sealed off on Halloween night.',t:'The famous crossing, with 109 at the top of the street.',g:'You walk over it on the way to Zoff, the first stop of Day E.',q:'Very busy from late morning to night. Around 7 AM is the calm time.',c:1,f:'E',v:['https://furaba-animeseichi.blog.jp/archives/34701794.html','Episode 31 stills next to photos of the crossing and 109. A long page, in Japanese.'],u:'https://realsound.jp/movie/2023/12/post-1529097_2.html'}]],
+['A short ride from Asakusabashi',[
+ {a:'Durarara!!',p:['Sunshine 60 Street','ChIJRbbZ1meNGGAR7t4gCcQnO0E'],n:'Sunshine 60 Street, Ikebukuro',r:'ike',s:'The whole story is set in Ikebukuro. These are the streets where Kida first shows Mikado around.',t:'A lively shopping street between the station and Sunshine City.',g:'JR Sobu line, then the Marunouchi or Yurakucho line. About 35 minutes.',q:'Very busy on weekends. Weekday mornings are calm.',c:1,f:'G',v:['https://myanimelist.net/featured/325/Anime_in_Real_Life__Ikebukuro','Stills from several shows next to photos of Ikebukuro. Look for Durarara!! and Tokyo Ghoul.'],u:'https://livejapan.com/en/in-tokyo/in-pref-tokyo/in-ikebukuro/article-a0000122'},
+ {a:'Your Name',p:['Suga Shrine Stairs Yotsuya','ChIJFZmQijCNGGARTGdM5ATq-aw'],n:'The Suga Shrine steps, Yotsuya',r:'tow',s:'The last scene, where Taki and Mitsuha pass on the steps and turn around.',t:'The same red handrail and view, almost exactly as drawn.',g:'JR Sobu line, direct, then 14 minutes on foot. About 30 minutes.',q:'People live along the steps, so keep quiet and let them pass. Weekday mornings are best.',v:['https://mikehattsu.blogspot.com/2018/06/your-name-suga-shrine-revisit.html','Stills from the last scene next to photos of the steps.'],u:'https://atlasobscura.com/places/suga-shrine-staircase'},
+ {a:'Weathering With You',p:['Tabata Station South Exit','ChIJa2gwksKNGGARs6kJw2wJ04g'],n:'The slope at Tabata Station south exit',r:'yan',s:'Hodaka and Hina meet on this slope above the tracks, and the film comes back to it.',t:'A tiny exit and a plain hillside road with a wide view over the trains.',g:'JR Sobu line to Akihabara, then the Keihin-Tohoku line. About 21 minutes.',q:'Usually quiet. It is one stop from the rose garden in Sugamo and Kyu-Furukawa.',f:'quiet',v:['https://mikehattsu.blogspot.com/2020/04/weathering-with-you-tabata.html','Trailer stills of Hodaka and Hina next to photos of the slope.'],u:'https://www.tsunagujapan.com/movie-tennkinoko-real-life-locations/'},
+ {a:'March Comes in Like a Lion',p:['Chuo-Ohashi Bridge','ChIJGQd8_z-JGGARYzyvCC7TphM'],n:'Chuo-Ohashi bridge, Tsukuda',r:'gin',s:'Rei crosses this bridge between his flat and the Kawamoto sisters\' home.',t:'A wide river view, and the little red Tsukuda bridge nearby.',g:'Toei Asakusa line, then the Hibiya line to Hatchobori. About 30 minutes.',q:'Quiet all day.',v:['https://manganews2017.blogspot.com/2016/11/feature-anime-vs-real-life-march-comes.html','Anime and real views in pairs. The bridges are near the end.'],u:'https://www.locationbox.metro.tokyo.lg.jp/english/?p=376'},
+ {a:'Sailor Moon',p:['Azabu Hikawa Shrine','ChIJrc8uugqLGGAReqUdO373pGU'],n:'Azabu Hikawa Shrine and Azabu-Juban',r:'tow',s:'Rei\'s home, the Hikawa Shrine, takes after this one. Usagi\'s neighbourhood is Azabu-Juban, down the hill.',t:'A small, leafy shrine, then a street of old sweet shops.',g:'Toei Asakusa line, then the Oedo line to Azabu-Juban. About 40 minutes.',q:'Quiet. Open 9 AM to 4 PM. A place of prayer.',i:1,v:['https://www.tuxedounmasked.com/how-similar-is-the-sailor-moon-world-to-the-actual-azabu-juban/','Anime and real views of the Azabu-Juban streets. It does not show the shrine.'],u:'https://www.tokyoweekender.com/art_and_culture/entertainment-art_and_culture/movies-tv/8-sailor-moon-real-life-locations-in-tokyo/'}]],
+['Half a day or more',[
+ {a:'Love Live! Sunshine!!',p:['Izu Panorama Park','ChIJT50LSbCTGWARGhm5fMHWeRM'],n:'Izu Panorama Park ropeway',r:'izu',s:'Season 2, episode 10 opens with young Mari and Kanan riding this ropeway, on a trip to see shooting stars.',t:'The ropeway up Mount Katsuragi, with Mount Fuji behind it on a clear day. Izu-Nagaoka Station, on the way, is dressed in the characters.',g:'Shinkansen to Mishima, then a local train and a bus. About 2 hours 30 minutes.',q:'Weekday mornings are calmest. It stops in strong wind.',f:'IZ',v:['https://animecosplayjapan.com/?p=2925','Stills from the episode with a view of each real place. The ropeway comes first. In Japanese.'],u:'https://www.panoramapark.co.jp/'},
+ {a:'Spirited Away',p:['Edo-Tokyo Open Air Architectural Museum','ChIJh5F6GpuNGGARZ6dHiggrfyQ'],n:'Edo-Tokyo Open Air Museum, Koganei',r:'nkn',s:'The old stationery shop\'s wall of small drawers inspired Kamaji\'s boiler room. The street and bathhouse fed into the spirit town.',t:'Real old shops and houses that you can walk into.',g:'JR Sobu line, then the Chuo line and a bus. About 1 hour 5 minutes.',q:'Closed Monday. Weekdays are calm. 400 yen.',i:1,f:'quiet',v:['https://www.ghibli.jp/works/chihiro/','Official Ghibli stills. Kamaji is picture 13 and the bathhouse is 11. Compare them with the photos in Maps.'],u:'https://artscape.jp/artscape/eng/focus/1410_02.html'},
+ {a:'Whisper of the Heart',p:['Iroha-zaka Seiseki-Sakuragaoka','ChIJmbzCFl_jGGAR98V28VrP0QI'],n:'Iroha-zaka hill, Seiseki-Sakuragaoka',r:'out',s:'Shizuku follows the cat up this winding road to the antique shop at the top.',t:'The hill road, the roundabout and a small shrine, on a free walking map.',g:'JR Sobu line, then the Keio line from Shinjuku. About 1 hour.',q:'Quiet and very hilly. These are people\'s homes, so stay on the street.',v:['https://osha-kimi.com/go/japan-travel/mimisuma/','Film stills under photos of the hill road, steps and roundabout. In Japanese.'],u:'https://tsunagujapan.com/tokyo-tama-city-seiseki-sakuragaoka-whisper-of-the-heart'},
+ {a:'My Neighbor Totoro',p:['Kurosuke\'s House Tokorozawa','ChIJ81dz1XHeGGAR5FaMpzmXTxw'],n:'Kurosuke\'s House, Tokorozawa',r:'out',s:'The Sayama Hills around here are the countryside the film is set in.',t:'An old farmhouse with a big Totoro sitting inside.',g:'About 1 hour 25 minutes by train and bus.',q:'Book ahead. Open Tuesday, Wednesday and Saturday, 10 AM to noon and 1 to 3 PM. 500 yen in cash. Photos are fine, but they ask you not to post them online.',i:1,v:['https://www.ghibli.jp/works/totoro/','Official Ghibli stills of the house and countryside. Compare them with the photos in Maps.'],u:'https://www.totoro.or.jp/kurosuke/'},
+ {a:'Slam Dunk',p:['Kamakurakokomae Station','ChIJIRZ85hZPGGARffzavFo4QRk'],n:'The sea crossing at Kamakura',r:'out',s:'Hanamichi waits at this rail crossing in the opening credits, with the sea behind.',t:'A little green train, a level crossing and the ocean.',g:'About 1 hour 40 minutes.',q:'Very busy most of the day, so go early on a weekday. Stay off the road and tracks, and use the photo area at Koshigoe Rakko Park.',c:1,v:['https://kimamanidance.hatenablog.com/entry/2019/12/09/180000','The opening credits still right under a photo of the crossing. In Japanese.'],u:'https://onedayawaytravel.com/kamakura-slam-dunk/'},
+ {a:'Lucky Star',p:['Washinomiya Shrine','ChIJQSDrYJu4GGARD_broFBjNUM'],n:'Washinomiya Shrine, Saitama',r:'out',s:'The gate in the opening credits, and the shrine where the Hiiragi twins live.',t:'An old country shrine. The gate from the show fell in 2018 and was replaced.',g:'About 1 hour 30 minutes, then 8 minutes on foot.',q:'Quiet on weekdays. A long ride for one stop, so only if you love the show.',v:['https://mikehattsu.blogspot.com/2016/12/lucky-star-shrine-revisit.html','A still from the opening credits next to a photo of the gate.'],u:'https://en.wikipedia.org/wiki/Washinomiya_Shrine'}]]
+];
+
+// a 1 at the end of a place marks it as food, so it shows in the Food tab too
+const quiet=[
+['Ningyocho','Old food street','Monday, or Wednesday to Friday','Toei Asakusa line, direct. About 11 minutes.',[
+ ['Koharuken','ChIJ7cT7I1CJGGAR4KpacB6AWdg','Pork cutlet bowl, since 1912','Weekdays 11 AM to 1:30 PM and 5 to 7:30 PM. Closed Sunday.',1],
+ ['Hatsune','ChIJnyTC-k-JGGARm69TMK-EaFA','Old-style sweets, since 1837','Closed Tuesday. Cash only.',1],
+ ['Ningyocho Imahan','ChIJLy_B0U-JGGARz9GeTk7MajA','Sukiyaki, the treat meal','Lunch from 11 AM. The lunch set is 3,850 yen.',1],
+ ['Morinoen','ChIJT_Ud20-JGGARRJLcQ7IRIjM','Roasted green tea soft serve','Takeaway only.',1]]],
+['Kiyosumi-Shirakawa','Pond garden, old Edo street and coffee','Friday to Sunday','JR Sobu line to Ryogoku, then the Oedo line. About 25 minutes.',[
+ ['Kiyosumi Gardens','ChIJ_SvuyD-JGGARUQZhJInwMIc','Stepping stones around a big pond, with irises in early June','9 AM to 5 PM, last entry 4:30 PM. 150 yen.'],
+ ['Fukagawa Edo Museum','ChIJ05k3KRaJGGARSFT1UW8wxkw','A full-size 1800s street, built indoors','9:30 AM to 5 PM. 400 yen. Good for rain.'],
+ ['Fukagawa Kamasho','ChIJPe37zheJGGARa2m0dAcshHA','Clam rice, the local dish','Closed Monday. Cash only.',1],
+ ['fukadaso cafe','ChIJSVji8BaJGGAR6wBjoXyl0yY','Pancakes in an old apartment block','From 1 PM. Closed Tuesday and Wednesday.',1],
+ ['iki Roastery & Eatery','ChIJZy2XZNeJGGARlRcCEKxTyqE','Early breakfast and good coffee','From 8 AM. Closed Wednesday.',1]]],
+['Sugamo and Kyu-Furukawa','Roses and a local shopping street','Any day but Tuesday','JR Sobu line to Akihabara, then the Keihin-Tohoku line. About 31 minutes.',[
+ ['Kyu-Furukawa Gardens','ChIJBy_FCJGNGGAR7ZWKW8_39Ew','Stone mansion above rose terraces','9 AM to 5 PM, last entry 4:30 PM. 150 yen.'],
+ ['Sugamo Tokiwa Shokudo','ChIJ29wd-SeNGGARbYSUp5TodSo','Everyday set meals, known for fried prawns','From 10 AM. No cards.',1],
+ ['Ippukutei','ChIJrYFn2HiNGGARfJDDFHiIGX8','Sweet rice cakes on a tram platform','Closed Tuesday. Cash only.',1]]],
+['Shibamata and Horikiri','Old temple town, tea by a garden and irises','Any day but Tuesday','Toei Asakusa line, some trains direct. About 40 minutes.',[
+ ['Horikiri Iris Garden','ChIJiWd9zwiPGGARJmcJZt1mhps','About 6,000 irises, best in early to mid June','9 AM to 5 PM. Free. Go early on a weekday.'],
+ ['Shibamata Taishakuten','ChIJc9SsLaOFGGARl68K2sCQClU','Carved wooden walls and an old shopping lane','From 9 AM. 400 yen for the carvings and garden.'],
+ ['Yamamoto-tei','ChIJcXRhn7yFGGARP7NiGrqRYOw','1920s house, matcha facing the garden','100 yen, tea set 1,000 yen in cash.'],
+ ['Kawachiya','ChIJVynn0aKFGGARr1mTVs-D_Go','Long-running eel restaurant','Closed Tuesday. About 4,400 yen at lunch.',1]]],
+['West on the Chuo line','Old houses, coffee and small streets','Thursday to Sunday','JR Sobu line, then the Chuo line to Ogikubo. About 44 minutes.',[
+ ['Tekigaiso','ChIJy7wZAgnyGGARrSwI0a54d70','Restored home of a 1930s prime minister','Closed Wednesday. 300 yen.'],
+ ['Otaguro Park','ChIJ8wC7hgnyGGAR8C6o2s7eKzA','Small Japanese garden near Tekigaiso','Closed Wednesday. 9 AM to 5 PM.'],
+ ['Shoan Bunko','ChIJB74P6hDuGGARnV_bca4fU_I','Lunch in an old wooden house','Book ahead. Thursday and Friday from 11 AM, weekends from 8:30 AM.',1],
+ ['Donguri-sha','ChIJtQVAEA7uGGARd-8IT7FQ9uk','1974 coffee house that roasts its own beans','Closed Wednesday. Cash only.',1],
+ ['Coffee House Soleil','ChIJh1lvmA_uGGARtSRMtzSfZkg','Old coffee house with slow cold-drip coffee','10 AM to 8 PM every day. Cash only.',1],
+ ['Yakitori Ebisu Nishi-Ogikubo','ChIJp3sX1w_uGGARC_SIUITGD_E','Easy local skewers','From noon. Closed Monday. Cash only.',1],
+ ['Edo-Tokyo Open Air Architectural Museum','ChIJh5F6GpuNGGARZ6dHiggrfyQ','Old shops and houses you can walk into','Closed Monday. 400 yen. Bus from Musashi-Koganei.']]],
+['Todoroki and Jiyugaoka','Green valley, tea house and covered shopping','Tuesday, Saturday or Sunday','Toei Asakusa line, then the Oimachi line. About 1 hour 5 minutes.',[
+ ['Todoroki Valley','ChIJL1aj31b0GGAR5izpt9nJOS4','Shaded walk beside a stream','Go before 11 AM, and skip it after heavy rain.'],
+ ['Kosoan','ChIJZavgMeD0GGAREgmvMTAUx-0','Matcha in an old house with a garden','Until 5:30 PM. Closed Wednesday, and some Thursdays.',1],
+ ['Musashi-Koyama Palm','ChIJXXfFm9uKGGAR6A66FaNUyFQ','800 metres of covered local shops','Good for rain.'],
+ ['Tonkatsu Taiyo','ChIJf4gUh9uKGGARrKDd6nCOlNk','Pork cutlet in the Michelin guide','Closed Monday and Friday. Cash only.',1]]],
+['Jindaiji','Temple in the trees, soba and a rose garden','Tuesday, Wednesday or Friday','JR Sobu and Chuo lines to Mitaka, then a bus. About 1 hour 10 minutes.',[
+ ['Jindaiji Temple','ChIJgfU5LiLwGGARCeLsYGYXInI','Spring-fed ponds and a thatched gate','Go in the morning.'],
+ ['Yusui','ChIJlYBDPh_wGGARfeW4JqP-fJ0','Handmade soba','Closed Thursday. No bookings, so go before 11 AM or after 1:30 PM.',1],
+ ['Jindai Botanical Gardens','ChIJM3jOmB_wGGARS9cS8IFcfYc','Big rose garden next door','Closed Monday. Last entry 4 PM. 500 yen.']]],
+['Day trip: Sawara','Canal town of old merchant houses','A weekday','About 1 hour 40 minutes, in Chiba.',[
+ ['Sawara Machiyakan','ChIJJQZo1Q_3ImAR2o9rYaAH6bc','Start of the old town, by the canal','River boats 10 AM to 4:30 PM, 1,300 yen.'],
+ ['Suigo Sawara Ayame Park','ChIJPWWDju1XImAROa1Hmvm1i5c','A huge iris park','The 2026 festival ran May 23 to June 21. 800 yen.'],
+ ['Koboriya Honten Sawara','ChIJ1ZndS-n3ImARiPm-uYl6Zds','Soba in an old shop','Lunch only, 11 AM to 1:30 PM.',1]]],
+['Day trip: Sawai','Riverside garden of an old sake brewery','Any day but Monday','About 80 minutes from Shinjuku.',[
+ ['Sawanoi-en','ChIJBZDodrc6GWARyCpxlbNyA6E','Tofu dishes and tastings by the glass','10 AM to 5 PM. Tours at 1 and 2 PM, 700 yen.',1]]]
+];
+
+const food=[
+['tok',[
+ ['The Little BAKERY Tokyo','ChIJc4o1DACLGGARoA3lDUwOKQo','Big American-style doughnuts. The black matcha one says Tokyo on it.','Inside the JR gates. 8 AM to 10 PM, Sunday to 9 PM. Doughnuts are about 430 to 600 yen.'],
+ ['ÉRIE T.','ChIJ_ZDiKACLGGARw5htG2_ujAQ','Cream Berliner, a fried pastry full of custard','Inside the JR gates. 540 yen. You need a ticket from the shop, handed out 15 minutes before the 8 AM, 11 AM, 2 PM, 5 PM and 7 PM sales.'],
+ ['Fortnum & Mason','ChIJq1s_QQuLGGARD4d2JOoFewQ','Milk tea and scones to take away','Inside the JR gates. 8 AM to 10 PM, Sunday to 9 PM. Milk tea from 649 yen, tea with scones 1,296 yen.'],
+ ['Juch-pie-m','ChIJWxYpZQCLGGARZBla9kJRwaE','Horseshoe-shaped pies with chocolate or strawberry, by the German-style bakery Juchheim','Inside the JR gates. 8 AM to 10 PM, Sunday to 9 PM. 594 yen each, with five counter seats.'],
+ ['Yoku Moku','ChIJubIuDfyLGGARgEpBh1vqqmE','Rolled butter cookies, and a cookie shake sold only here','Outside the gates. 9 AM to 8:30 PM. The shake, Couche, comes back on January 15 in chocolate for a limited time, 920 yen, so it may be over by the time you go. It needs a ticket from the shop on the LINE app, given out at 7 PM the evening before.'],
+ ['Kayanoya','ChIJC73LZPmLGGAROIH6I7VPq1A','Hot cups of Japanese soup stock to go','Outside the gates. 9 AM to 9 PM. Onion soup is 250 yen, egg soup is 400 yen.']]],
+['nkn',[
+ ['Coffee Zingaro','ChIJ4zcoSZfyGGARASHfP8sHuMY','Retro cafe by the artist Takashi Murakami, inside Nakano Broadway','Opens at noon. Closed Tuesday.']]],
+['asa',[
+ ['Tansoan Kenjiro','ChIJu2F89eqOGGARAMSvhE4Q90M','Handmade soba','Book ahead. Tuesday is dinner only. Closed Sunday and Monday.'],
+ ['Asahi Asakusa','ChIJZwAbaeqOGGARTNuBY8FCCdc','Old-school Chinese food','Closed Monday. Cash only.']]],
+['Waseda and Okubo',[
+ ['Yahatazushi Waseda','ChIJEUNJfxmNGGARU_4tAXZut5M','Sushi','Book ahead. Closed Sunday.'],
+ ['Iseya Shokudo Okubo','ChIJ9wkGD0ONGGARNSbVDoFbSc8','Breakfast or early lunch','5 AM to 2 PM. Closed Wednesday and Sunday.']]],
+['Jujo',[
+ ['Kamataya Jujo','ChIJs-xzqe2SGGARPFBis8Q-e4A','Rice balls from early morning','6:30 AM to 2 PM. Closed Monday.'],
+ ['Aisaika Jujo','ChIJa98Meu2SGGARaRUbLALTP1w','Fried food to take away','11 AM to 9 PM every day.']]],
+['nak',[
+ ['Chillmatic Shibuya','ChIJ__3gK5WLGGARS6fT-Z8b880','Burgers and a small bistro','11:30 AM to 9 PM every day.'],
+ ['Ramen cart Shibuya','ChIJFU4edgCNGGARwgcpWpzbeSI','Street ramen stall','Few recent reviews, so it may not be there.'],
+ ['Shinanoya Gotanda','ChIJLbdEi_qKGGARKJEQMCXejHI','Takeaway food','9 AM to 6:30 PM. Closed Sunday.']]],
+['Kichijoji',[
+ ['Uo Hide Kichijoji','ChIJ2-UAe0fuGGARhybu2ln-4Ws','Fish dinners','Book ahead. Dinner only.'],
+ ['Shifuku Shokudo Kichijoji','ChIJE2wPgzzvGGARSN11duU4wmY','Everyday set meals','11:30 AM to 9 PM.']]],
+['Further out',[
+ ['Sisiliya Yokohama','ChIJmymAuvBcGGAR3nCeCqOcFes','Pizza in Yokohama','Book ahead. Dinner, Tuesday to Saturday. Cash only.'],
+ ['Eiraiken Yokohama','ChIJRTl246RcGGARbUlhxCLk3aE','Family-style Chinese food in Yokohama','Closed Monday and Tuesday. Cash only.'],
+ ['Kurobatei Misaki','ChIJq176uo88GGARw68q2RNpEwQ','Tuna by the port in Misaki','11 AM to 8 PM. Closed Wednesday.'],
+ ['Menya Miyabi Kawaguchi','ChIJ06QhYNSTGGAREMLmN25LBBg','Grilled miso ramen in Kawaguchi','Closed Tuesday. Cash only.']]]
+];
+
+// Area tabs. id, tab name, heading, what is around, then the names of the quiet and food groups that belong here.
+// Day stops and anime spots join by r. Each place id shows once: anime first, then food, then places.
+const zones=[
+['asa','Asakusa','Asakusa and Skytree','The Sumida River, Skytree and the kitchen street',['asa']],
+['tok','Tokyo Station','Tokyo Station and Ningyocho','The station and its shops, then an old food street nearby',['tok','Ningyocho']],
+['gin','Ginza','Ginza and Tsukiji','The fish market, a pond garden, shops and the Tsukuda riverside',['gin']],
+['aki','Akihabara','Akihabara, Kanda and Hongo','Anime shops, a red shrine and the university',['aki']],
+['yan','Yanaka','Yanaka, Nezu and Sugamo','Old lanes and shrines, then roses at Kyu-Furukawa',['yan','Sugamo and Kyu-Furukawa']],
+['tow','Tokyo Tower','Tokyo Tower, Akasaka and Azabu','The tower, a hilltop shrine and the streets on each side',['tow']],
+['ike','Ikebukuro','Ikebukuro, Waseda and Jujo','Anime shops and diners, with Waseda, Okubo and Jujo a short ride away',['ike','Waseda and Okubo','Jujo']],
+['nak','Nakameguro','Nakameguro, Ebisu and Shibuya','A leafy canal, Shibuya Crossing and the green valley at Todoroki',['nak','Todoroki and Jiyugaoka']],
+['nkn','Nakano','Nakano and west Tokyo','Nakano, then further along the Chuo line to Nishi-Ogikubo, Kichijoji, Koganei and Jindaiji',['nkn','West on the Chuo line','Kichijoji','Jindaiji']],
+['kiy','Kiyosumi','Kiyosumi-Shirakawa','Pond garden, old Edo street and coffee',['Kiyosumi-Shirakawa']],
+['shi','Shibamata','Shibamata and Horikiri','Old temple town, tea by a garden and irises',['Shibamata and Horikiri']],
+['nik','Nikko','Nikko','The day trip north, shrines in the cedars',['nik']],
+['fuj','Mount Fuji','Mount Fuji and Lake Kawaguchi','The day trip to the quiet side of the lake',['fuj']],
+['izu','Izu','Izu and Shuzenji','The day trip south, a ropeway over the bay and an old hot spring town',['izu']],
+['nar','Narita','Narita and Sawara','An old temple town, and a canal town nearby',['nar','Day trip: Sawara']],
+['out','Further out','Further out','Kamakura, Yokohama, Misaki, Sawai and Saitama. Each one is a trip of its own.',['Day trip: Sawai','Further out']]
+];
+
+// Places added later live in added.js. Each one joins the lists of its area as an extra idea.
+const sights={},addedIds=new Set();
+(self.ADDED||[]).forEach(a=>{const z=zones.find(z=>z[0]===a.area);if(!z||addedIds.has(a.id))return;addedIds.add(a.id);
+ const t=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),p=[t(a.name),a.id,t(a.what),t(a.know)],f=a.kind==='food',own=z[4].includes(z[0])||z[0]==='out',at=z[0]==='out'?'Further out':z[0];
+ if(own&&!f){(sights[z[0]]=sights[z[0]]||[]).push(p);return}
+ if(own){let g=food.find(g=>g[0]===at);if(!g)food.push(g=[at,[]]);g[1].push(p);return}
+ const q=quiet.find(g=>g[0]===z[4][0]);if(q)q[4].push(f?[...p,1]:p)});
+const tabs=days.map(d=>['day-'+d.k.toLowerCase(),d.l||d.nm||d.k]);
+const bi=p=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const bar=[['home','Days','<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>','D'],['map','Map','<path d="M12 21s7-6 7-11.5A7 7 0 0 0 5 9.5C5 15 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/>','B'],['food','Food','<path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.600A8 8 0 0 1 4 11ZM9 8V5M12 8V3.500M15 8V5"/>','food'],['places','Places','<path d="M4 6h16M3 10h18M7 6v14M17 6v14"/>','places'],['anime','Anime','<path d="m12 3 2.600 5.600 6 .7-4.500 4.100 1.200 6L12 16.400l-5.300 3 1.200-6L3.400 9.300l6-.7Z"/>','anime']];
+const col=v=>v.startsWith('day-')?v.slice(4).toUpperCase():v;
+const $=i=>document.getElementById(i);
+$('tabs').innerHTML=tabs.map(([v,t])=>`<li><a href="#${v}" style="--c:var(--${col(v)})" ${t.length<2?`class="d" aria-label="Day ${t}"`:''}><span>${t}</span></a></li>`).join('');
+$('bar').innerHTML=bar.map(([v,t,p,c])=>`<li><a href="#${v}" style="--c:var(--${c})">${bi(p)}<span>${t}</span></a></li>`).join('');
+$('atabs').innerHTML=zones.map(z=>`<li><a href="#area-${z[0]}">${z[1]}</a></li>`).join('');
+$('areas').innerHTML=zones.map(z=>`<li><a href="#area-${z[0]}">${z[1]}</a></li>`).join('');
+$('start2').innerHTML=mapBtn(T);
+$('start').innerHTML=mapBtn(H)+link(`${G}dir/?api=1&origin=${e('Narita International Airport')}&destination=${e(H[0])}&destination_place_id=${H[1]}&travelmode=transit`,'Trains from Narita');
+const band=(v,o,t,a,b)=>`<a class="band" href="#${v}" style="--c:var(--${col(v)})"><div class="w"><span class="o" style="margin:0;font-size:22px" aria-hidden="true">${o}</span><div><b>${t}</b><span>${a}</span><span class="wk">${b}</span></div><i class="go"></i></div></a>`;
+const areas=[['asa','Asakusa and Skytree'],['tok','Tokyo Station'],['gin','Tsukiji and Ginza'],['aki','Hongo, Akihabara and Kanda'],['nak','Nakameguro, Ebisu and Shibuya'],['yan','Nezu and Yanaka'],['tow','Akasaka and Tokyo Tower'],['ike','Ikebukuro'],['nkn','Nakano'],['nik','Nikko'],['fuj','Lake Kawaguchi, by Mount Fuji'],['izu','Izu and Shuzenji'],['nar','Narita']];
+// every day stop, then its second choice where it has one, as one flat list
+const stops=days.flatMap(d=>d.s.flatMap((x,i)=>[{x,d,i},...(x.x?[{x:x.x,d,i,alt:1}]:[])]));
+const inDay=c=>stops.filter(o=>o.x.c.includes(c));
+const near=['Ningyocho','Kiyosumi-Shirakawa','Sugamo and Kyu-Furukawa','Jujo','Waseda and Okubo','Kichijoji','West on the Chuo line','Shibamata and Horikiri','Todoroki and Jiyugaoka','Jindaiji','Day trip: Sawara','Day trip: Sawai','Further out'];
+const more=[...quiet.map(a=>[a[0],a[4].filter(p=>p[4])]),...food.filter(a=>!areas.some(b=>b[0]===a[0]))].sort((a,b)=>near.indexOf(a[0])-near.indexOf(b[0]));
+const extra=r=>(food.find(a=>a[0]===r)||[0,[]])[1];
+const extraFood=[...more,...food.filter(a=>areas.some(b=>b[0]===a[0]))].reduce((n,a)=>n+a[1].length,0);
+$('bands').innerHTML=days.map(d=>band('day-'+d.k.toLowerCase(),d.o||d.k,d.t,d.names,d.wk)).join('')
+ +band('food','食','Food','Every restaurant, cafe and bakery, by area',`${inDay('f').length} in your days, ${extraFood} extra ideas`)
+ +band('places','景','Places','Every garden, view, shrine and shop, by area',`${inDay('s').length} in your days, then quieter spots`)
+ +band('anime','ア','Anime places','Suzume, Your Name, Spirited Away, Steins;Gate, Totoro','17 real spots')
+ +band('quiet','静','Quieter spots','Ningyocho, Kiyosumi, Shibamata, Jindaiji, Sawara','9 areas away from the crowds');
+
+const row=([n,id,w,k])=>`<li><div><h3>${n}</h3><p>${w}</p><p class="k">${k}</p></div>${mapBtn([n,id],photos[id]?'Map':'Photos')}${pic(id,n)}${vid(id,n)}</li>`;
+const it=(p,n,w,k,tag)=>{const f=photos[p[1]];
+ return `<li>${f?`<img src="img/t/${f[0]}.webp" width="92" height="92" loading="lazy" decoding="async" alt="">`:''}<h3>${n}</h3><p>${w}</p>${k?`<p class="k">${k}</p>`:''}${vid(p[1],n)}<div class="acts">${tag}${mapBtn(p,f?'Google Maps':'Photos')}${onMap('p-'+p[1],n)}</div></li>`};
+const dayIt=({x,d,i,alt})=>it(x.p,x.n,x.w,[x.o,x.k].filter(Boolean).join(' '),`<a class="tag" style="--c:var(--${d.k})" href="#day-${d.k.toLowerCase()}-${i+1}">${d.l||d.nm||'Day '+d.k}${alt?(x.at||', other choice'):/\d/.test(d.s[i].h)?', '+d.s[i].h:d.s[i].h==='Dinner'?', dinner':''}</a>`);
+const exIt=([n,id,w,k],g)=>it([n,id],n,w,k,`${addedIds.has(id)?'<span class="tag" style="--c:var(--D)">New</span>':''}<span class="tag ex">Extra idea${g&&typeof g==='string'?', '+g:''}</span>`);
+const gates='<p class="note"><b>Inside the JR gates</b> means you need a train ticket or an IC card like Suica to get in. Coming or going by JR, stop there on the way. Otherwise a platform ticket is 160 yen and lasts 2 hours.</p>';
+const group=(v,c)=>areas.map(([r,t])=>`<h2 class="grp" id="${v}-${r}">${t}</h2>${c==='f'&&r==='tok'?gates:''}<ul class="it">${inDay(c).filter(o=>o.x.r===r).map(dayIt).join('')}${(c==='f'?extra(r):sights[r]||[]).map(exIt).join('')}</ul>`).join('');
+const jump=(v,l)=>`<ul class="jump" aria-label="Jump to an area">${l.map(([r,t])=>`<li><a href="#${r.length>3?r:v+'-'+r}">${t}</a></li>`).join('')}</ul>`;
+const short=[['asa','Asakusa'],['tok','Tokyo Station'],['gin','Ginza'],['aki','Akihabara'],['nak','Nakameguro'],['yan','Yanaka'],['tow','Tokyo Tower'],['ike','Ikebukuro'],['nkn','Nakano'],['nik','Nikko'],['fuj','Mount Fuji'],['izu','Izu'],['nar','Narita']];
+const credits=l=>`<details class="cr"><summary><b>Photo credits</b><span>Photos in this list are cropped to a square.</span></summary><ul>${[...new Map(l.filter(a=>photos[a[1]]).map(a=>[a[1],a[0]]))].map(([id,n])=>{const f=photos[id];return `<li>${n}: <a href="${f[7]}" target="_blank" rel="noopener">${f[4]}</a>, ${f[6]?`<a href="${f[6]}" target="_blank" rel="noopener">${f[5]}</a>`:f[5]}</li>`}).join('')}</ul></details>`;
+const stop=(x,i,d)=>{
+ const nx=d.s[i+1];
+ return `<li class="stop" id="day-${d.k.toLowerCase()}-${i+1}"><p class="time">${x.h}</p><h3>${x.n}</h3><p class="what">${x.w}</p>${pic(x.p[1],x.n)}${vid(x.p[1],x.n)}<p class="know">${[x.k,x.d].filter(Boolean).join(' ')}</p><div class="acts">${x.v?`<a class="btn sc" href="${x.v}" target="_blank" rel="noopener" aria-label="See the scene: ${x.n}">${film}See the scene</a>`:''}${mapBtn(x.p)}${onMap(d.k.toLowerCase()+'-'+(i+1),x.n)}</div>${x.x?`<div class="or"><p class="time">${x.x.t}</p><h3>${x.x.n}</h3><p>${x.x.w}</p>${pic(x.x.p[1],x.x.n)}${vid(x.x.p[1],x.x.n)}${x.x.k?`<p class="know">${[x.x.k,x.x.d].filter(Boolean).join(' ')}</p>`:''}<div class="acts">${mapBtn(x.x.p)}${onMap(d.k.toLowerCase()+'-'+(i+1)+'x',x.x.n)}</div></div>`:''}</li>`
+ +(nx?`<li class="leg"><p>${x.l[0]}</p>${link(dir(x.p,nx.p,x.l[1]),'Directions')}</li>`:'');
+};
+const facts=l=>l?`<ul class="dates facts">${l.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join('')}</ul>`:'';
+const W=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const dayView=d=>{const st=d.s.map(x=>x.p);
+ return `<section data-v="day-${d.k.toLowerCase()}" id="day-${d.k.toLowerCase()}" style="--c:var(--${d.k})" hidden><div class="head"><div class="w"><span class="o" aria-hidden="true">${d.o||d.k}</span><h1>${d.t}</h1>
+ ${d.l?`<p><b>${d.wk}</b></p>`:`<ul class="days" aria-label="Works on: ${d.wk}">${W.map((w,i)=>`<li class="${+d.on[i]?'y':'n'}">${w}</li>`).join('')}</ul>`}<p>${d.why}</p>
+ <div class="acts"><a class="btn map" href="#map-${d.k.toLowerCase()}">${pin}Map of this day</a><a class="btn" href="${route(d.map||st)}" target="_blank" rel="noopener">Whole day in Google Maps</a></div></div></div>
+ <div class="w">${facts(d.pre)}<ol class="line"><li class="leg"><p><b style="color:var(--ink)">${d.from?d.from[0]:'From Asakusabashi Station'}</b><br>${d.out[0]}</p>${link(dir(d.from?d.from[1]:H,st[0],d.from?d.from[2]:'transit'),'Directions')}</li>
+ ${d.s.map((x,i)=>stop(x,i,d)).join('')}
+ <li class="leg"><p><b style="color:var(--ink)">${d.to?d.to[0]:'Back to Asakusabashi Station'}</b><br>${d.back}</p>${link(dir(st[st.length-1],d.to?d.to[1]:H,d.to?d.to[2]:'transit'),'Directions')}</li></ol>${facts(d.post)}
+ ${d.ch?`<p class="note"><b>Changed from the first plan.</b> ${d.ch}</p>`:''}<p class="note">${d.note||"Google Maps draws the whole day as a walk. Where this page says train, use that step's Directions."}</p></div></section>`};
+const inStop=new Set(stops.map(o=>o.x.p[1]));
+const dayOf=k=>days.find(d=>d.k===k);
+const fitName={quiet:'Near a quieter area'};
+const an=x=>`<li class="an"><h3>${x.a}</h3><p class="at">${x.n}</p><p>${x.s}</p>${pic(x.p[1],x.n)}
+ <div class="see"><a class="btn sc" href="${x.v[0]}" target="_blank" rel="noopener" aria-label="See the scene: ${x.a}, ${x.n}">${film}See the scene</a>${mapBtn(x.p)}</div><p class="sm cap">${x.v[1]}</p>
+ <p class="know"><b>Today:</b> ${x.t}</p><p>${x.g}</p><p class="sm">${x.q}</p>
+ <div class="tags">${x.c?'<span class="tag crowd">Crowded</span>':''}${x.i?'<span class="tag" style="--c:var(--food)">Inspiration, not an exact copy</span>':''}${x.f?`<a class="tag" style="--c:var(--${x.f})" href="#${dayOf(x.f)?'day-'+x.f.toLowerCase():x.f}">${fitName[x.f]||(dayOf(x.f).nm?'In the '+dayOf(x.f).nm+' day':inStop.has(x.p[1])?'In Day '+x.f:'Fits Day '+x.f)}</a>`:''}</div>
+ <div class="acts">${link(dir(H,x.p,'transit'),'Directions')}${link(x.u,'More about this place')}</div></li>`;
+const head=(v,o,t,p)=>`<section data-v="${v}" id="${v}" style="--c:var(--${v})" hidden><div class="head"><div class="w"><span class="o" aria-hidden="true">${o}</span><h1>${t}</h1><p>${p}</p></div></div><div class="w">`;
+const animeAll=anime.flatMap(g=>g[1]),count=(n,a,b)=>`${n} ${n===1?a:b}`;
+const zone=([z,,,,gs])=>{
+ const seen=new Set(),once=(id,h)=>seen.has(id)?[]:(seen.add(id),[h]);
+ const mine=stops.filter(o=>o.x.r===z&&o.x.c!=='-');
+ const qs=quiet.filter(g=>gs.includes(g[0])),ex=(l,g)=>l.flatMap(p=>once(p[1],exIt(p,g.replace('Day trip: ',''))));
+ const A=[...animeAll.filter(x=>x.r===z).flatMap(x=>once(x.p[1],an(x))),...mine.filter(o=>o.x.a).flatMap(o=>once(o.x.p[1],`<li class="shop">${dayIt(o).slice(4)}`))];
+ const F=[...mine.filter(o=>o.x.c.includes('f')).flatMap(o=>once(o.x.p[1],dayIt(o))),...food.filter(g=>gs.includes(g[0])).flatMap(g=>ex(g[1],g[0].length>3?g[0]:'')),...qs.flatMap(g=>ex(g[4].filter(p=>p[4]),g[0]))];
+ const P=[...mine.flatMap(o=>once(o.x.p[1],dayIt(o))),...ex(sights[z]||[],''),...qs.flatMap(g=>ex(g[4],g[0]))];
+ return {A,F,P,qs,days:[...new Set(mine.map(o=>o.d))],ids:[...seen]}};
+const zoneView=z=>{const [id,,t,w]=z,{A,F,P,qs,days:ds,ids}=zone(z);
+ const L=[['p','Places',P,'place','places'],['f','Food',F,'food spot','food spots'],['a','Anime',A,'anime spot','anime spots']].filter(s=>s[2].length);
+ return `<section class="zone" data-v="area-${id}" id="area-${id}" hidden><div class="head"><div class="w"><h1>${t}</h1><p>${w}</p><p><b>${L.map(s=>count(s[2].length,s[3],s[4])).join(', ')}</b></p></div></div><div class="w">
+ <ul class="jump" aria-label="Jump to">${L.map(s=>`<li><a href="#area-${id}-${s[0]}">${s[1]} ${s[2].length}</a></li>`).join('')}</ul>
+ ${ds.length?`<div class="tags in"><b>In your days</b>${ds.map(d=>`<a class="tag" style="--c:var(--${d.k})" href="#day-${d.k.toLowerCase()}">${d.l||d.nm||'Day '+d.k}</a>`).join('')}</div>`:''}
+ ${L.map(s=>`<h2 class="grp" id="area-${id}-${s[0]}">${s[1]}</h2>${id==='tok'&&s[0]==='f'?gates:''}<ul class="it">${s[2].join('')}</ul>`).join('')}
+ ${qs.length?`<h2 class="grp">Getting to the extra ideas</h2>${facts(qs.map(g=>[g[0].replace('Day trip: ',''),`${g[3]} Best: ${g[2].replace(/^(Any|A) /,m=>m.toLowerCase())}.`]))}`:''}
+ ${credits(ids.map(i=>[nameOf[i],i]))}</div></section>`};
+const nameOf=Object.fromEntries([...quiet.flatMap(g=>g[4]),...food.flatMap(g=>g[1]),...Object.values(sights).flat()].map(p=>[p[1],p[0]]).concat(animeAll.map(x=>[x.p[1],x.n]),stops.map(o=>[o.x.p[1],o.x.n])));
+$('views').innerHTML=days.map(dayView).join('')
+ +head('anime','ア','Anime places','The photos show the real places. See the scene opens a page with the picture from the anime. Suzume, Steins;Gate and Love Live! are in Day D, and Love Live! Sunshine!! is in the Izu day.')+anime.map(([g,l])=>`<h2 class="grp">${g}</h2><ul>${l.map(an).join('')}</ul>`).join('')
+ +`<h2 class="grp">Anime shops and a cafe in your days</h2><ul class="it">${stops.filter(o=>o.x.a||o.x.n==='Eorzea Cafe').map(dayIt).join('')}</ul>`
+ +credits(stops.filter(o=>o.x.a).map(o=>[o.x.n,o.x.p[1]]))+'</div></section>'
+ +head('food','食','Food',`${inDay('f').length} places are in your days. Tap the coloured day tag to open that stop. The rest are extra ideas. Tap a video picture to watch it on YouTube.`)
+ +jump('food',[...short,['food-more','More areas']])+group('food','f')
+ +`<h2 class="grp" id="food-more">More areas, extra ideas only</h2><p class="note">Nearest to Asakusabashi first. Tap an area to see its food.</p>`
+ +more.map(([n,l])=>`<details><summary><b>${n}</b><span>${l.map(p=>p[0]).join(', ')}</span></summary><ul class="pl">${l.map(row).join('')}</ul></details>`).join('')
+ +credits(inDay('f').map(o=>[o.x.n,o.x.p[1]]))
+ +'<p class="note" style="padding-top:14px">Kaminote is left out, because it may have moved and does not show on Google Maps.</p></div></section>'
+ +head('places','景','Places',`${inDay('s').length} places are in your days. Tap the coloured day tag to open that stop. Quieter spots come after them.`)
+ +jump('places',[...short,['quiet','Quieter spots']])+group('places','s')
+ +`<h2 class="grp" id="quiet">Quieter spots, extra ideas</h2><p class="note">Half a day to a day each, nearest first. None of these are in a day yet.</p>${quiet.map(([n,w,b,g,l])=>`<details><summary><b>${n}</b><span>${w}</span><span>Best: ${b}</span></summary><p>${g}</p>${link(dir(H,l[0],'transit'),'Directions from Asakusabashi')}<ul class="pl">${l.map(row).join('')}</ul></details>`).join('')}`
+ +credits(inDay('s').map(o=>[o.x.n,o.x.p[1]]))+'</div></section>'
+ +zones.map(zoneView).join('');
+
+// A link can name a tab or anything inside one. Going back returns to where they were on that tab.
+const pos={};let cur='',tapped=true;
+try{history.scrollRestoration='manual'}catch{}
+addEventListener('click',ev=>{if(ev.target.closest('a[href^="#"]'))tapped=true},true);
+addEventListener('scroll',()=>{if(cur)pos[cur]=scrollY},{passive:true});
+// The map's own code loads the first time it is opened
+window.TRIP={days,food,quiet,sights,addedIds,anime,zones,photos,videos,pic,vid,esc,place,dir,H};
+let mapCode=null;
+const openMap=h=>{mapCode=mapCode||new Promise((ok,no)=>{const x=document.createElement('script');x.src='map.js';x.onload=ok;x.onerror=()=>{mapCode=null;x.remove();$('map').innerHTML='<p style="padding:24px">The map did not load. Check your connection and tap Map again.</p>';no()};document.head.append(x)});
+ mapCode.then(()=>tripMap.open(h)).catch(()=>0)};
+// The top bar steps aside while reading down, and comes back on the way up
+let last=0;
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-last)<8)return;document.querySelector('nav.top').classList.toggle('away',y>last&&y>160);last=y},{passive:true});
+const show=()=>{
+ const hash=location.hash.slice(1),isMap=/^map(-|$)/.test(hash),el=isMap?null:$(hash),sec=isMap?$('map'):el&&el.closest('[data-v]')||$('home'),v=sec.dataset.v,back=pos[v];
+ cur='';
+ document.querySelectorAll('[data-v]').forEach(s=>s.hidden=s!==sec);
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+v;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  if(on){const u=a.closest('ul');u.scrollLeft=a.offsetLeft-u.clientWidth/2+a.offsetWidth/2}});
+ document.documentElement.classList.toggle('onmap',isMap);document.querySelector('nav.top').classList.remove('away');
+ if(isMap){openMap(hash);cur='';tapped=false;return}
+ self.tripMap&&tripMap.close();
+ if(!tapped&&back!==undefined)scrollTo(0,back);
+ else if(el&&el!==sec)el.scrollIntoView();
+ else scrollTo(0,0);
+ cur=v;tapped=false;
+};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
