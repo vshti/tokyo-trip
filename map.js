@@ -170,7 +170,7 @@ const out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}<
 const tag=t=>'https://www.tiktok.com/tag/'+encodeURIComponent(t),tube=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent(t);
 const areaAt=p=>{const l=(window.VIRALAREAS||[]).map(a=>[meters(p,[a[3],a[2]]),a]).sort((a,b)=>a[0]-b[0])[0];return l&&l[0]<12000?l[1]:null};
 const liveRow=p=>{const a=p&&areaAt(p);if(!a)return '';const [en,ja]=a;
- return `<p class="mlive"><b>Search ${esc(en)}</b>${out(tag(ja+'グルメ'),'TikTok food')}${out(tag(ja+'カフェ'),'TikTok cafes')}${out(tag(en.toLowerCase().replace(/[^a-z]/g,'')),'TikTok in English')}${out(tube(ja+' グルメ'),'YouTube')}</p>`};
+ return `<div class="mlive"><h3>On TikTok now: ${esc(en)}</h3><p>${out(tag(ja+'グルメ'),'Food')}${out(tag(ja+'カフェ'),'Cafes')}${out(tag(en.toLowerCase().replace(/[^a-z]/g,'')),'In English')}${out(tube(ja+' グルメ'),'YouTube')}</p></div>`};
 // These follow the map: the area around you under Near me, else the area in the middle of the map
 const liveBox=()=>`<div class="mlb">${liveRow(nearMe&&fromMe()?me.at:ready?eye():day?inDay(day)[0].at:base().at)}</div>`;
 const videosOf=t=>`<p class="mvids">Videos of it: ${out('https://www.tiktok.com/search?q='+encodeURIComponent(t),'TikTok')} ${out(tube(t),'YouTube')}</p>`;
